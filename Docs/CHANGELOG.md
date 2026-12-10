@@ -9,6 +9,27 @@ builds released so far. The three earlier builds were first published as 0.1.0, 
 0.2.1; they are listed below under their new numbers 0.1.1, 0.1.2 and 0.1.3. Settings
 files from any of them load unchanged.
 
+## [0.1.6-beta] — 2026-12-10
+
+Builds with no errors or warnings. Nothing in this version has been tested in a game yet.
+
+### Added
+- **Brand identity.** New `Brand/` folder with the P.E.M logo as exact vectors (SVG) and
+  images (PNG) in every variant (dark and light backgrounds, one-color), app and installer
+  icons, the GitHub social preview, a README banner and a brand guide (`Brand/README.md`:
+  construction, clear space, colors, contrast, type, usage). `Brand/tools/BrandKit`
+  regenerates every file from one vector.
+
+### Changed
+- **New logo** in the main window and the installer header, drawn from the same vector as
+  the brand files.
+- **New icons** for P.E.M (program, windows, tray) and the installer (with a download badge).
+- **Brand colors** across the app and the installer: Drive Blue `#0062FD` replaces `#1E6BFF`,
+  Signal Cyan `#00E3FD` replaces `#00D1FF`, including their lighter, darker and translucent
+  versions.
+- **User guide** shows the logo, a page icon and the brand colors.
+- **README** starts with the P.E.M banner.
+
 ## [0.1.5-beta] — 2026-12-09
 
 Builds with no errors or warnings. Nothing in this version has been tested in a game yet;

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 273" width="512" height="273" role="img" aria-label="P.E.M">
+  <title>P.E.M</title>
+  <g transform="translate(0 0)">
+    <path fill="#FFFFFF" fill-rule="evenodd" d="M0,0 L154,0 L205,51 L205,111 L154,162 L51,162 L51,235 L13,273 L0,273 Z M51,51 L137,51 L153,67 L153,95 L137,111 L101,111 L51,161 Z"/>
+    <path fill="#00E3FD" d="M226,112 L307,112 L307,162 L205,162 L205,222 L320,222 L358,273 L154,273 L154,184 L163,184 L226,121 Z"/>
+    <path fill="#0062FD" d="M185,0 L319,0 L390,95 L461,0 L512,0 L512,273 L499,273 L461,235 L461,84 L390,179 L294,51 L225,51 L225,40 Z"/>
+  </g>
+</svg>

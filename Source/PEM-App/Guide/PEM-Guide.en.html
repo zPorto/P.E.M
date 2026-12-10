@@ -4,11 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>P.E.M user guide</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Crect width='1024' height='1024' rx='225' fill='%23101218'/%3E%3Cg transform='translate(112.640 299.060) scale(1.560000)'%3E%3Cpath fill='%23FFFFFF' fill-rule='evenodd' d='M0,0 L154,0 L205,51 L205,111 L154,162 L51,162 L51,235 L13,273 L0,273 Z M51,51 L137,51 L153,67 L153,95 L137,111 L101,111 L51,161 Z'/%3E%3Cpath fill='%2300E3FD' d='M226,112 L307,112 L307,162 L205,162 L205,222 L320,222 L358,273 L154,273 L154,184 L163,184 L226,121 Z'/%3E%3Cpath fill='%230062FD' d='M185,0 L319,0 L390,95 L461,0 L512,0 L512,273 L499,273 L461,235 L461,84 L390,179 L294,51 L225,51 L225,40 Z'/%3E%3C/g%3E%3C/svg%3E">
 <style>
-  :root { --bg:#07090d; --card:#11151e; --line:#222a3a; --fg:#f2f5fa; --fg1:#c4cbd8; --fg2:#8a93a6; --cyan:#22d3ee; --blue:#3b82f6; --warn:#ffb347; --good:#34d399; }
+  :root { --bg:#07090d; --card:#11151e; --line:#222a3a; --fg:#f2f5fa; --fg1:#c4cbd8; --fg2:#8a93a6; --cyan:#00e3fd; --blue:#0062fd; --warn:#ffb347; --good:#34d399; }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--bg); color:var(--fg1); font:15px/1.6 "Segoe UI", system-ui, sans-serif; }
   header { padding:40px 24px 24px; border-bottom:1px solid var(--line); background:linear-gradient(180deg,#0c1220,#07090d); }
+  header .logo { display:block; height:52px; width:auto; margin:0 0 18px; }
+  .tribar { height:4px; background:linear-gradient(90deg,#ffffff 0 33.33%,#00e3fd 33.33% 66.66%,#0062fd 66.66%); }
   header h1 { margin:0; color:var(--fg); font-size:30px; letter-spacing:.5px; }
   header p { margin:6px 0 0; color:var(--fg2); }
   main { max-width:920px; margin:0 auto; padding:24px; }
@@ -33,10 +36,12 @@
 <body>
 <header>
   <main style="padding:0 24px">
+    <svg class="logo" viewBox="0 0 512 273" role="img" aria-label="P.E.M"><path fill="#FFFFFF" fill-rule="evenodd" d="M0,0 L154,0 L205,51 L205,111 L154,162 L51,162 L51,235 L13,273 L0,273 Z M51,51 L137,51 L153,67 L153,95 L137,111 L101,111 L51,161 Z"/><path fill="#00E3FD" d="M226,112 L307,112 L307,162 L205,162 L205,222 L320,222 L358,273 L154,273 L154,184 L163,184 L226,121 Z"/><path fill="#0062FD" d="M185,0 L319,0 L390,95 L461,0 L512,0 L512,273 L499,273 L461,235 L461,84 L390,179 L294,51 L225,51 L225,40 Z"/></svg>
     <h1>P.E.M user guide</h1>
-    <p>Mouse and keyboard as a virtual Xbox controller · version 0.1.5 beta · <a href="PEM-Guide.pt-BR.html">Versão em português</a></p>
+    <p>Mouse and keyboard as a virtual Xbox controller · version 0.1.6 beta · <a href="PEM-Guide.pt-BR.html">Versão em português</a></p>
   </main>
 </header>
+<div class="tribar"></div>
 <main>
 
 <nav class="toc">
@@ -277,6 +282,6 @@
 <p>For scripts: <code>PEMSetup.exe /install /only=vigem /quiet</code> or <code>/uninstall /only=interception /quiet</code>. Parts: <code>dotnet</code>, <code>vigem</code>, <code>interception</code>, <code>app</code> (comma-separated). Exit code 0 = done, 3010 = restart Windows, 1 = failed, 2 = nothing done.</p>
 
 </main>
-<footer>P.E.M 0.1.5 beta</footer>
+<footer>P.E.M 0.1.6 beta</footer>
 </body>
 </html>

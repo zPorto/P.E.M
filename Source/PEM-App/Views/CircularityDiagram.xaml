@@ -9,7 +9,7 @@
             <Ellipse Canvas.Left="10" Canvas.Top="10" Width="180" Height="180" Stroke="{StaticResource Fg2Brush}" StrokeThickness="1" Opacity="0.5"/>
             <Rectangle x:Name="SquareShape" Canvas.Left="10" Canvas.Top="10" Width="180" Height="180"
                        Stroke="{StaticResource Fg2Brush}" StrokeThickness="1.5" StrokeDashArray="3 3"/>
-            <Path x:Name="Band" Fill="#1A00D1FF"/>
+            <Path x:Name="Band" Fill="#1A00E3FD"/>
             <Ellipse x:Name="MaxRing" Stroke="{StaticResource GoodBrush}" StrokeThickness="2"/>
             <Ellipse x:Name="MinRing" Stroke="{StaticResource WarnBrush}" StrokeThickness="2" Fill="#22FFB347"/>
             <Ellipse Canvas.Left="97" Canvas.Top="97" Width="6" Height="6" Fill="{StaticResource Fg2Brush}"/>

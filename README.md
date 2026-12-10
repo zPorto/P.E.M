@@ -1,3 +1,5 @@
+<p align="center"><img src="Brand/social/readme-banner.png" alt="P.E.M: mouse and keyboard as a virtual Xbox controller" width="100%"></p>
+
 # P.E.M
 
 P.E.M turns your mouse and keyboard into a virtual Xbox controller. The game sees a
@@ -7,7 +9,7 @@ controller, while you play with mouse and keyboard.
 
 ## For players
 
-1. Get `PEMSetup-v0.1.5-BETA-win-x64.zip`, unzip it and run `PEMSetup.exe`.
+1. Get `PEMSetup-v0.1.6-BETA-win-x64.zip`, unzip it and run `PEMSetup.exe`.
 2. Pick your language and install folder, then click **Install**. The installer adds
    the .NET 8 runtime, the ViGEmBus driver (virtual controller) and the Interception
    driver (mouse and keyboard reader) when they are missing.
@@ -93,7 +95,7 @@ um controle, enquanto você joga com mouse e teclado.
 
 ## Para quem vai jogar
 
-1. Pegue o `PEMSetup-v0.1.5-BETA-win-x64.zip`, descompacte e rode o `PEMSetup.exe`.
+1. Pegue o `PEMSetup-v0.1.6-BETA-win-x64.zip`, descompacte e rode o `PEMSetup.exe`.
 2. Escolha o idioma e a pasta de instalação e clique em **Instalar**. O instalador
    coloca o runtime do .NET 8, o driver ViGEmBus (controle virtual) e o driver
    Interception (leitor de mouse e teclado) quando estiverem faltando.

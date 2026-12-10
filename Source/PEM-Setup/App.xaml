@@ -7,26 +7,13 @@
             <ResourceDictionary Source="Strings/Strings.en.xaml"/>
         </ResourceDictionary.MergedDictionaries>
 
-        <!-- Setup logo: the P.E.M letters in the installer palette (green E, cyan M)
-             with a download arrow, so it is told apart from the app logo. -->
+        <!-- P.E.M logo (Brand/README.md), same path data as Brand/svg/pem-logo.svg -->
         <DrawingImage x:Key="SetupLogo">
             <DrawingImage.Drawing>
                 <DrawingGroup>
-                    <GeometryDrawing Brush="White"
-                        Geometry="M 0,0 L 36,0 C 50,0 56,8 56,20 C 56,32 50,40 36,40 L 12,40 L 12,60 L 0,60 Z M 12,10 L 12,30 L 34,30 C 40,30 44,26 44,20 C 44,14 40,10 34,10 Z"/>
-                    <GeometryDrawing Brush="#5DD39E"
-                        Geometry="M 66,0 L 110,0 L 110,10 L 78,10 L 78,24 L 104,24 L 104,34 L 78,34 L 78,50 L 110,50 L 110,60 L 66,60 Z"/>
-                    <GeometryDrawing Brush="#00D1FF"
-                        Geometry="M 120,0 L 134,0 L 150,34 L 166,0 L 180,0 L 180,60 L 170,60 L 170,18 L 156,46 L 144,46 L 130,18 L 130,60 L 120,60 Z"/>
-                    <GeometryDrawing Brush="#5DD39E" Geometry="M 220,30 A 22,22 0 1 1 219.99,30 Z"/>
-                    <GeometryDrawing>
-                        <GeometryDrawing.Pen>
-                            <Pen Brush="#07090F" Thickness="5" StartLineCap="Round" EndLineCap="Round" LineJoin="Round"/>
-                        </GeometryDrawing.Pen>
-                        <GeometryDrawing.Geometry>
-                            <PathGeometry Figures="M 220,18 L 220,40 M 210,31 L 220,41 L 230,31"/>
-                        </GeometryDrawing.Geometry>
-                    </GeometryDrawing>
+                    <GeometryDrawing Brush="#FFFFFF" Geometry="F0 M0,0 L154,0 L205,51 L205,111 L154,162 L51,162 L51,235 L13,273 L0,273 Z M51,51 L137,51 L153,67 L153,95 L137,111 L101,111 L51,161 Z"/>
+                    <GeometryDrawing Brush="#00E3FD" Geometry="M226,112 L307,112 L307,162 L205,162 L205,222 L320,222 L358,273 L154,273 L154,184 L163,184 L226,121 Z"/>
+                    <GeometryDrawing Brush="#0062FD" Geometry="M185,0 L319,0 L390,95 L461,0 L512,0 L512,273 L499,273 L461,235 L461,84 L390,179 L294,51 L225,51 L225,40 Z"/>
                 </DrawingGroup>
             </DrawingImage.Drawing>
         </DrawingImage>
@@ -42,10 +29,10 @@
         <SolidColorBrush x:Key="Fg0"      Color="#FFFFFF"/>
         <SolidColorBrush x:Key="Fg1"      Color="#C6CCDA"/>
         <SolidColorBrush x:Key="Fg2"      Color="#8089A1"/>
-        <SolidColorBrush x:Key="Accent"   Color="#1E6BFF"/>
-        <SolidColorBrush x:Key="AccentHi" Color="#3D83FF"/>
-        <SolidColorBrush x:Key="AccentLo" Color="#1555D4"/>
-        <SolidColorBrush x:Key="Cyan"     Color="#00D1FF"/>
+        <SolidColorBrush x:Key="Accent"   Color="#0062FD"/>
+        <SolidColorBrush x:Key="AccentHi" Color="#2B7CFF"/>
+        <SolidColorBrush x:Key="AccentLo" Color="#0050D6"/>
+        <SolidColorBrush x:Key="Cyan"     Color="#00E3FD"/>
         <SolidColorBrush x:Key="Good"     Color="#5DD39E"/>
         <SolidColorBrush x:Key="GoodDim"  Color="#153425"/>
         <SolidColorBrush x:Key="Warn"     Color="#FFB347"/>
@@ -54,8 +41,8 @@
         <SolidColorBrush x:Key="DangerDim" Color="#3A1515"/>
 
         <LinearGradientBrush x:Key="HeaderGradient" StartPoint="0,0" EndPoint="1,0">
-            <GradientStop Color="#00D1FF" Offset="0"/>
-            <GradientStop Color="#1E6BFF" Offset="1"/>
+            <GradientStop Color="#00E3FD" Offset="0"/>
+            <GradientStop Color="#0062FD" Offset="1"/>
         </LinearGradientBrush>
 
         <SolidColorBrush x:Key="BorderHi"   Color="#2E3950"/>

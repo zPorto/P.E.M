@@ -3,7 +3,7 @@
        Numbering: 0.1.N BETA, where N counts the builds released so far.
        2-BUILD.cmd reads InformationalVersion from here for the zip names. -->
   <PropertyGroup>
-    <PemVersion>0.1.5</PemVersion>
+    <PemVersion>0.1.6</PemVersion>
     <PemStage>beta</PemStage>
     <Version>$(PemVersion)</Version>
     <AssemblyVersion>$(PemVersion).0</AssemblyVersion>

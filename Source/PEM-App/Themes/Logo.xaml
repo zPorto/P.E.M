@@ -1,7 +1,7 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <!-- P.E.M logo as a vector. Used in the window header and the setup banner.
-         White P, cyan E (sharp block style), blue M (angular). -->
+    <!-- P.E.M logo (Brand/README.md): 512 x 273 grid, stroke 51. White P, Signal Cyan E, Drive Blue M.
+         Path data is the same as Brand/svg/pem-logo.svg. -->
     <Style x:Key="PemLogoStyle" TargetType="Viewbox">
         <Setter Property="Stretch" Value="Uniform"/>
     </Style>
@@ -9,24 +9,9 @@
     <DrawingImage x:Key="PemLogo">
         <DrawingImage.Drawing>
             <DrawingGroup>
-                <!-- P (white) -->
-                <GeometryDrawing Brush="White">
-                    <GeometryDrawing.Geometry>
-                        <PathGeometry Figures="M 0,0 L 36,0 C 50,0 56,8 56,20 C 56,32 50,40 36,40 L 12,40 L 12,60 L 0,60 Z M 12,10 L 12,30 L 34,30 C 40,30 44,26 44,20 C 44,14 40,10 34,10 Z"/>
-                    </GeometryDrawing.Geometry>
-                </GeometryDrawing>
-                <!-- E (cyan) -->
-                <GeometryDrawing Brush="#00D1FF">
-                    <GeometryDrawing.Geometry>
-                        <PathGeometry Figures="M 66,0 L 110,0 L 110,10 L 78,10 L 78,24 L 104,24 L 104,34 L 78,34 L 78,50 L 110,50 L 110,60 L 66,60 Z"/>
-                    </GeometryDrawing.Geometry>
-                </GeometryDrawing>
-                <!-- M (electric blue) -->
-                <GeometryDrawing Brush="#1E6BFF">
-                    <GeometryDrawing.Geometry>
-                        <PathGeometry Figures="M 120,0 L 134,0 L 150,34 L 166,0 L 180,0 L 180,60 L 170,60 L 170,18 L 156,46 L 144,46 L 130,18 L 130,60 L 120,60 Z"/>
-                    </GeometryDrawing.Geometry>
-                </GeometryDrawing>
+                <GeometryDrawing Brush="#FFFFFF" Geometry="F0 M0,0 L154,0 L205,51 L205,111 L154,162 L51,162 L51,235 L13,273 L0,273 Z M51,51 L137,51 L153,67 L153,95 L137,111 L101,111 L51,161 Z"/>
+                <GeometryDrawing Brush="#00E3FD" Geometry="M226,112 L307,112 L307,162 L205,162 L205,222 L320,222 L358,273 L154,273 L154,184 L163,184 L226,121 Z"/>
+                <GeometryDrawing Brush="#0062FD" Geometry="M185,0 L319,0 L390,95 L461,0 L512,0 L512,273 L499,273 L461,235 L461,84 L390,179 L294,51 L225,51 L225,40 Z"/>
             </DrawingGroup>
         </DrawingImage.Drawing>
     </DrawingImage>
