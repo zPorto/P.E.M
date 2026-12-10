@@ -1,0 +1,36 @@
+===========================================================
+  P.E.M - START HERE / COMECE AQUI
+===========================================================
+
+JUST WANT TO PLAY? / SO QUER JOGAR?
+  Use Release\PEMSetup-v0.1.5-BETA-win-x64.zip -> PEMSetup.exe
+  Use o Release\PEMSetup-v0.1.5-BETA-win-x64.zip -> PEMSetup.exe
+  Windows warning? See README.txt in that zip.
+  Aviso do Windows? Veja o README.txt dentro desse zip.
+
+BUILDING IT YOURSELF? / VAI MONTAR VOCE MESMO?
+  Double-click these in order / Dois cliques nesses, em ordem:
+
+  1-CHECK.cmd    Is this PC ready? / Este PC esta pronto?
+  2-BUILD.cmd    Builds everything / Monta tudo
+  3-RUN.cmd      Runs P.E.M without installing
+                 Roda o P.E.M sem instalar
+
+  Optional / Opcional:
+  0-INSTALL-INTERCEPTION.cmd  Driver only, run as administrator
+                              So o driver, rodar como administrador
+  4-PREFLIGHT.cmd             Diagnostic check / Diagnostico
+  5-CLEAN.cmd                 Deletes build output / Apaga a montagem
+
+WHAT EACH FOLDER IS / O QUE E CADA PASTA
+  Source\PEM-App     the P.E.M program / o programa P.E.M
+  Source\PEM-Setup   the installer / o instalador
+  Source\Preflight   the diagnostic tool / o diagnostico
+  Drivers            files from other projects (see README.txt there)
+                     arquivos de outros projetos (veja o README.txt la)
+  Docs               changelog and credits / historico e creditos
+  Build              made by 2-BUILD.cmd, safe to delete / pode apagar
+  Release            zips to share / zips para compartilhar
+
+More details: README.md / Mais detalhes: README.md
+===========================================================

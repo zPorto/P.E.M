@@ -1,0 +1,112 @@
+<UserControl x:Class="CodKbmBridge.Views.LiveMonitor"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <!-- 150 px stick well; the dot moves up to 63 px from center -->
+        <Style x:Key="StickWell" TargetType="Grid">
+            <Setter Property="Width" Value="150"/>
+            <Setter Property="Height" Value="150"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,16,0,12"/>
+        </Style>
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+            <TextBlock Style="{StaticResource PageTitle}" Text="{DynamicResource S.Nav.Monitor}"/>
+            <TextBlock Style="{StaticResource PageHint}" Text="{DynamicResource S.Mon.Hint}"/>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="14"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="14"/>
+                    <ColumnDefinition Width="1.2*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Left stick -->
+                <Border Grid.Column="0" Style="{StaticResource Card}" ToolTip="{DynamicResource S.Tip.MonLeft}">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource CardTitle}" Text="{DynamicResource S.Mon.LeftStick}"/>
+                        <Grid Style="{StaticResource StickWell}">
+                            <Ellipse Fill="{StaticResource Bg2Brush}" Stroke="{StaticResource DividerBrush}" StrokeThickness="1"/>
+                            <Line X1="75" Y1="8" X2="75" Y2="142" Stroke="{StaticResource DividerBrush}"/>
+                            <Line X1="8" Y1="75" X2="142" Y2="75" Stroke="{StaticResource DividerBrush}"/>
+                            <Ellipse Width="20" Height="20" Fill="{StaticResource AccentGradient}">
+                                <Ellipse.RenderTransform>
+                                    <TranslateTransform X="{Binding LiveLeftX, Converter={StaticResource StickToPixels}, ConverterParameter=63}"
+                                                        Y="{Binding LiveLeftY, Converter={StaticResource StickToPixels}, ConverterParameter=-63}"/>
+                                </Ellipse.RenderTransform>
+                            </Ellipse>
+                        </Grid>
+                        <UniformGrid Columns="2">
+                            <TextBlock Style="{StaticResource ValueText}" TextAlignment="Center" Text="{Binding LiveLeftX, StringFormat='X {0}'}"/>
+                            <TextBlock Style="{StaticResource ValueText}" TextAlignment="Center" Text="{Binding LiveLeftY, StringFormat='Y {0}'}"/>
+                        </UniformGrid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Right stick -->
+                <Border Grid.Column="2" Style="{StaticResource Card}" ToolTip="{DynamicResource S.Tip.MonRight}">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource CardTitle}" Text="{DynamicResource S.Mon.RightStick}"/>
+                        <Grid Style="{StaticResource StickWell}">
+                            <Ellipse Fill="{StaticResource Bg2Brush}" Stroke="{StaticResource DividerBrush}" StrokeThickness="1"/>
+                            <Line X1="75" Y1="8" X2="75" Y2="142" Stroke="{StaticResource DividerBrush}"/>
+                            <Line X1="8" Y1="75" X2="142" Y2="75" Stroke="{StaticResource DividerBrush}"/>
+                            <Ellipse Width="20" Height="20" Fill="{StaticResource AccentGradient}">
+                                <Ellipse.RenderTransform>
+                                    <TranslateTransform X="{Binding LiveRightX, Converter={StaticResource StickToPixels}, ConverterParameter=63}"
+                                                        Y="{Binding LiveRightY, Converter={StaticResource StickToPixels}, ConverterParameter=-63}"/>
+                                </Ellipse.RenderTransform>
+                            </Ellipse>
+                        </Grid>
+                        <UniformGrid Columns="2">
+                            <TextBlock Style="{StaticResource ValueText}" TextAlignment="Center" Text="{Binding LiveRightX, StringFormat='X {0}'}"/>
+                            <TextBlock Style="{StaticResource ValueText}" TextAlignment="Center" Text="{Binding LiveRightY, StringFormat='Y {0}'}"/>
+                        </UniformGrid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Triggers + last input -->
+                <Border Grid.Column="4" Style="{StaticResource Card}" ToolTip="{DynamicResource S.Tip.MonTriggers}">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource CardTitle}" Text="{DynamicResource S.Mon.Triggers}"/>
+
+                        <DockPanel Margin="0,18,0,6">
+                            <TextBlock DockPanel.Dock="Right" Style="{StaticResource ValueText}"
+                                       Text="{Binding LiveLT, Converter={StaticResource TriggerToPct}}"/>
+                            <TextBlock Style="{StaticResource FieldLabel}" Margin="0" Text="{DynamicResource S.Mon.LT}"/>
+                        </DockPanel>
+                        <ProgressBar Minimum="0" Maximum="255" Value="{Binding LiveLT, Mode=OneWay}"/>
+
+                        <DockPanel Margin="0,16,0,6">
+                            <TextBlock DockPanel.Dock="Right" Style="{StaticResource ValueText}"
+                                       Text="{Binding LiveRT, Converter={StaticResource TriggerToPct}}"/>
+                            <TextBlock Style="{StaticResource FieldLabel}" Margin="0" Text="{DynamicResource S.Mon.RT}"/>
+                        </DockPanel>
+                        <ProgressBar Minimum="0" Maximum="255" Value="{Binding LiveRT, Mode=OneWay}"/>
+
+                        <Border Style="{StaticResource CardDivider}" Margin="0,22,0,14"/>
+
+                        <TextBlock Style="{StaticResource FieldLabel}" Text="{DynamicResource S.Mon.LastInput}"/>
+                        <Border Background="{StaticResource Bg2Brush}" CornerRadius="8" Padding="12,9" ToolTip="{DynamicResource S.Tip.MonLast}">
+                            <TextBlock x:Name="LastInput" Style="{StaticResource ValueText}" TextAlignment="Left"
+                                       Text="{Binding LastInputText}"/>
+                        </Border>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Buttons -->
+            <Border Style="{StaticResource Card}" Margin="0,14,0,0" ToolTip="{DynamicResource S.Tip.MonButtons}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource CardTitle}" Text="{DynamicResource S.Mon.Buttons}"/>
+                    <TextBlock Style="{StaticResource CardHint}" Text="{DynamicResource S.Mon.ButtonsHint}"/>
+                    <WrapPanel x:Name="ButtonChips" Margin="0,14,0,0"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

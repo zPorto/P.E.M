@@ -1,0 +1,33 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- P.E.M logo as a vector. Used in the window header and the setup banner.
+         White P, cyan E (sharp block style), blue M (angular). -->
+    <Style x:Key="PemLogoStyle" TargetType="Viewbox">
+        <Setter Property="Stretch" Value="Uniform"/>
+    </Style>
+
+    <DrawingImage x:Key="PemLogo">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <!-- P (white) -->
+                <GeometryDrawing Brush="White">
+                    <GeometryDrawing.Geometry>
+                        <PathGeometry Figures="M 0,0 L 36,0 C 50,0 56,8 56,20 C 56,32 50,40 36,40 L 12,40 L 12,60 L 0,60 Z M 12,10 L 12,30 L 34,30 C 40,30 44,26 44,20 C 44,14 40,10 34,10 Z"/>
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+                <!-- E (cyan) -->
+                <GeometryDrawing Brush="#00D1FF">
+                    <GeometryDrawing.Geometry>
+                        <PathGeometry Figures="M 66,0 L 110,0 L 110,10 L 78,10 L 78,24 L 104,24 L 104,34 L 78,34 L 78,50 L 110,50 L 110,60 L 66,60 Z"/>
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+                <!-- M (electric blue) -->
+                <GeometryDrawing Brush="#1E6BFF">
+                    <GeometryDrawing.Geometry>
+                        <PathGeometry Figures="M 120,0 L 134,0 L 150,34 L 166,0 L 180,0 L 180,60 L 170,60 L 170,18 L 156,46 L 144,46 L 130,18 L 130,60 L 120,60 Z"/>
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+</ResourceDictionary>

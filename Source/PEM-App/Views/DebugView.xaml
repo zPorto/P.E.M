@@ -1,0 +1,33 @@
+<UserControl x:Class="CodKbmBridge.Views.DebugView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DockPanel>
+        <StackPanel DockPanel.Dock="Top">
+            <TextBlock Style="{StaticResource PageTitle}" Text="{DynamicResource S.Nav.Debug}"/>
+            <TextBlock Style="{StaticResource PageHint}" Text="{DynamicResource S.Debug.Hint}"/>
+        </StackPanel>
+
+        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10" LastChildFill="False">
+            <Button x:Name="PauseButton" DockPanel.Dock="Left" MinWidth="96" Click="Pause_Click"
+                    ToolTip="{DynamicResource S.Tip.DebugPause}">
+                <TextBlock x:Name="PauseText" Text="{DynamicResource S.Debug.Pause}"/>
+            </Button>
+            <Button DockPanel.Dock="Left" Margin="8,0,0,0" Click="Clear_Click" Content="{DynamicResource S.Debug.Clear}"
+                    ToolTip="{DynamicResource S.Tip.DebugClear}"/>
+            <Button DockPanel.Dock="Left" Margin="8,0,0,0" Click="Copy_Click" Content="{DynamicResource S.Debug.Copy}"
+                    ToolTip="{DynamicResource S.Tip.DebugCopy}"/>
+            <Button DockPanel.Dock="Left" Margin="8,0,0,0" Click="Save_Click" Content="{DynamicResource S.Debug.Save}"
+                    ToolTip="{DynamicResource S.Tip.DebugSave}"/>
+            <CheckBox x:Name="AutoScroll" DockPanel.Dock="Left" Margin="16,0,0,0" VerticalAlignment="Center" IsChecked="True"
+                      Content="{DynamicResource S.Debug.AutoScroll}" ToolTip="{DynamicResource S.Tip.DebugAutoScroll}"/>
+            <TextBlock x:Name="CountText" DockPanel.Dock="Right" VerticalAlignment="Center" Foreground="{StaticResource Fg2Brush}"/>
+        </DockPanel>
+
+        <Border CornerRadius="10" Background="#05070B" BorderBrush="{StaticResource DividerBrush}" BorderThickness="1" Padding="2">
+            <TextBox x:Name="Terminal" IsReadOnly="True" Background="Transparent" BorderThickness="0"
+                     Foreground="#9FE7C4" FontFamily="Cascadia Mono, Consolas" FontSize="12" Padding="10,8"
+                     TextWrapping="NoWrap" VerticalContentAlignment="Top"
+                     VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"/>
+        </Border>
+    </DockPanel>
+</UserControl>

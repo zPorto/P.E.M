@@ -1,0 +1,50 @@
+# ---- Build output ----
+bin/
+obj/
+Build/
+Release/
+*.user
+*.suo
+*.vs/
+.vs/
+.idea/
+
+# ---- NuGet ----
+*.nupkg
+packages/
+.nuget/
+project.lock.json
+
+# ---- Publish artefacts ----
+publish/
+PublishProfiles/
+
+# ---- Logs & local state ----
+*.log
+*.tlog
+*.binlog
+
+# ---- OS / editor cruft ----
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# ---- VS Code ----
+.vscode/
+
+# ---- Vendor installers (see Drivers/README.txt) ----
+#   Kept out of source control; 2-BUILD.cmd bundles them into the installer.
+Drivers/Driver.exe
+Drivers/ViGEmBus_*.exe
+
+# ---- Local secrets ----
+*.pfx
+*.snk
+
+# ---- Personal notes (never published) ----
+\# Ignore this file # To-Do.txt
+
+# ---- Local AI assistant settings (never published) ----
+.claude/

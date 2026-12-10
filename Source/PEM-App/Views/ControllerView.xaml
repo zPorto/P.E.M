@@ -1,0 +1,94 @@
+<UserControl x:Class="CodKbmBridge.Views.ControllerView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <Style x:Key="ChipKey" TargetType="TextBlock">
+            <Setter Property="Text" Value=""/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Foreground" Value="{StaticResource CyanBrush}"/>
+            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+            <Setter Property="MaxWidth" Value="170"/>
+            <Setter Property="Margin" Value="0,2,0,0"/>
+        </Style>
+        <Style x:Key="ChipName" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="{StaticResource Fg0Brush}"/>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header: title + brand switch -->
+        <DockPanel Grid.Row="0" Margin="0,0,0,8">
+            <Border DockPanel.Dock="Right" Style="{StaticResource SegmentHost}" VerticalAlignment="Center"
+                    ToolTip="{DynamicResource S.Tip.Brand}">
+                <StackPanel Orientation="Horizontal">
+                    <RadioButton Style="{StaticResource Segment}" GroupName="Brand" Content="Xbox"
+                                 IsChecked="{Binding ActiveProfile.IsXbox, Mode=TwoWay}"/>
+                    <RadioButton Style="{StaticResource Segment}" GroupName="Brand" Content="PlayStation"
+                                 IsChecked="{Binding ActiveProfile.IsPlayStation, Mode=TwoWay}"/>
+                </StackPanel>
+            </Border>
+            <StackPanel>
+                <TextBlock Style="{StaticResource PageTitle}" Text="{DynamicResource S.Nav.Controller}"/>
+                <TextBlock Style="{StaticResource PageHint}" Margin="0,4,0,0" Text="{DynamicResource S.Controller.Hint}"/>
+            </StackPanel>
+        </DockPanel>
+
+        <!-- Stage: controller photo in the middle, shoulder chips on the sides -->
+        <Border Grid.Row="1" Background="{StaticResource StageGlow}" CornerRadius="16">
+            <Grid Margin="8,4">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" VerticalAlignment="Top" Margin="0,24,0,0">
+                    <Button x:Name="ChipLT" Style="{StaticResource ShoulderChip}" Tag="False" Click="Hotspot_Click" ToolTipOpening="Hotspot_ToolTipOpening" ToolTip="">
+                        <StackPanel><TextBlock x:Name="ChipLTName" Style="{StaticResource ChipName}"/><TextBlock x:Name="ChipLTKeys" Style="{StaticResource ChipKey}"/></StackPanel>
+                    </Button>
+                    <Button x:Name="ChipLB" Style="{StaticResource ShoulderChip}" Tag="False" Margin="0,12,0,0" Click="Hotspot_Click" ToolTipOpening="Hotspot_ToolTipOpening" ToolTip="">
+                        <StackPanel><TextBlock x:Name="ChipLBName" Style="{StaticResource ChipName}"/><TextBlock x:Name="ChipLBKeys" Style="{StaticResource ChipKey}"/></StackPanel>
+                    </Button>
+                </StackPanel>
+
+                <Viewbox Grid.Column="1" Stretch="Uniform" Margin="16,0">
+                    <Grid x:Name="Stage">
+                        <Image x:Name="PadImage" RenderOptions.BitmapScalingMode="HighQuality" IsHitTestVisible="False"/>
+                        <Canvas x:Name="HotspotLayer"/>
+                    </Grid>
+                </Viewbox>
+
+                <StackPanel Grid.Column="2" VerticalAlignment="Top" Margin="0,24,0,0">
+                    <Button x:Name="ChipRT" Style="{StaticResource ShoulderChip}" Tag="False" Click="Hotspot_Click" ToolTipOpening="Hotspot_ToolTipOpening" ToolTip="">
+                        <StackPanel><TextBlock x:Name="ChipRTName" Style="{StaticResource ChipName}"/><TextBlock x:Name="ChipRTKeys" Style="{StaticResource ChipKey}"/></StackPanel>
+                    </Button>
+                    <Button x:Name="ChipRB" Style="{StaticResource ShoulderChip}" Tag="False" Margin="0,12,0,0" Click="Hotspot_Click" ToolTipOpening="Hotspot_ToolTipOpening" ToolTip="">
+                        <StackPanel><TextBlock x:Name="ChipRBName" Style="{StaticResource ChipName}"/><TextBlock x:Name="ChipRBKeys" Style="{StaticResource ChipKey}"/></StackPanel>
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Footer: macros + where the other settings live -->
+        <DockPanel Grid.Row="2" Margin="0,12,0,0">
+            <Button DockPanel.Dock="Right" Command="{Binding NavCommand}" CommandParameter="Macros" ToolTip="{DynamicResource S.Tip.MacroKeys}">
+                <StackPanel Orientation="Horizontal">
+                    <Path Style="{StaticResource IconPathSmall}" Data="{StaticResource Icon.Bolt}" Margin="0,0,8,0"/>
+                    <TextBlock Text="{DynamicResource S.Controller.MacroKeys}"/>
+                </StackPanel>
+            </Button>
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <Path Style="{StaticResource IconPathSmall}" Data="{StaticResource Icon.Info}" Stroke="{StaticResource Fg2Brush}" Margin="0,0,8,0"/>
+                <TextBlock Style="{StaticResource CardHint}" Margin="0" VerticalAlignment="Center" Text="{DynamicResource S.Controller.Footer}"/>
+            </StackPanel>
+        </DockPanel>
+    </Grid>
+</UserControl>

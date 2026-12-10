@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guia do usuário do P.E.M</title>
+<style>
+  :root { --bg:#07090d; --card:#11151e; --line:#222a3a; --fg:#f2f5fa; --fg1:#c4cbd8; --fg2:#8a93a6; --cyan:#22d3ee; --blue:#3b82f6; --warn:#ffb347; --good:#34d399; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg1); font:15px/1.6 "Segoe UI", system-ui, sans-serif; }
+  header { padding:40px 24px 24px; border-bottom:1px solid var(--line); background:linear-gradient(180deg,#0c1220,#07090d); }
+  header h1 { margin:0; color:var(--fg); font-size:30px; letter-spacing:.5px; }
+  header p { margin:6px 0 0; color:var(--fg2); }
+  main { max-width:920px; margin:0 auto; padding:24px; }
+  nav.toc { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 20px; margin-bottom:28px; }
+  nav.toc ol { margin:6px 0 0; padding-left:22px; columns:2; column-gap:32px; }
+  nav.toc a { color:var(--cyan); text-decoration:none; }
+  h2 { color:var(--fg); font-size:22px; margin:40px 0 10px; padding-top:8px; border-top:1px solid var(--line); }
+  h3 { color:var(--fg); font-size:17px; margin:24px 0 6px; }
+  a { color:var(--cyan); }
+  code, kbd { font-family:"Cascadia Mono", Consolas, monospace; font-size:13px; background:#1a2030; border:1px solid var(--line); border-radius:5px; padding:1px 6px; color:var(--cyan); }
+  .box { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 18px; margin:14px 0; }
+  .tip { border-left:4px solid var(--cyan); }
+  .warn { border-left:4px solid var(--warn); }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:14px; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--fg); background:#0e131c; }
+  .pill { display:inline-block; padding:1px 10px; border-radius:999px; font-size:12px; font-weight:600; }
+  .off { background:#2a2f3a; color:#c4cbd8; } .dis { background:#3a2a12; color:var(--warn); } .arm { background:#0f3326; color:var(--good); }
+  footer { color:var(--fg2); font-size:13px; text-align:center; padding:32px 0 48px; }
+</style>
+</head>
+<body>
+<header>
+  <main style="padding:0 24px">
+    <h1>Guia do usuário do P.E.M</h1>
+    <p>Mouse e teclado como controle virtual de Xbox · versão 0.1.5 beta · <a href="PEM-Guide.en.html">English version</a></p>
+  </main>
+</header>
+<main>
+
+<nav class="toc">
+  <strong style="color:var(--fg)">Conteúdo</strong>
+  <ol>
+    <li><a href="#what">O que o P.E.M faz</a></li>
+    <li><a href="#install">Instalação e os avisos do Windows</a></li>
+    <li><a href="#start">Primeiro uso: ligado, armado, desligado</a></li>
+    <li><a href="#mouse">Escolhendo o mouse</a></li>
+    <li><a href="#controller">Página Controle e teclas</a></li>
+    <li><a href="#aim">Página Mira</a></li>
+    <li><a href="#move">Ângulos de movimento</a></li>
+    <li><a href="#curve">Curva de resposta</a></li>
+    <li><a href="#macros">Macros</a></li>
+    <li><a href="#profiles">Perfis</a></li>
+    <li><a href="#settings">Configurações</a></li>
+    <li><a href="#game">Ajustes recomendados do jogo</a></li>
+    <li><a href="#trouble">Problemas e soluções</a></li>
+    <li><a href="#files">Arquivos, pastas e desinstalação</a></li>
+  </ol>
+</nav>
+
+<h2 id="what">1. O que o P.E.M faz</h2>
+<p>O P.E.M cria um controle virtual de Xbox 360 no Windows. Enquanto o P.E.M está <b>armado</b>, o movimento do mouse vira mira no analógico direito, e as teclas e botões do mouse apertam botões, gatilhos e analógicos do controle. O jogo só enxerga um controle. Com o P.E.M desarmado, mouse e teclado funcionam normalmente no Windows.</p>
+<p>O P.E.M usa dois drivers gratuitos que o instalador configura: <b>ViGEmBus</b> (cria o controle virtual) e <b>Interception</b> (lê o mouse e o teclado antes do Windows).</p>
+
+<h2 id="install">2. Instalação e os avisos do Windows</h2>
+<ol>
+  <li>Primeiro extraia o download inteiro (botão direito › <i>Extrair tudo</i>). O instalador não funciona de dentro do zip.</li>
+  <li>Execute o <code>PEMSetup.exe</code>. A primeira tela pergunta o <b>idioma</b>: ele vira o idioma padrão do P.E.M. Inglês e português são sempre instalados os dois; dá para trocar depois em <i>Configurações › Idioma</i>.</li>
+  <li>Deixe todos os itens marcados e clique em <b>Instalar</b>. Cada item também tem o próprio botão <b>Instalar só isto</b> / <b>Remover só isto</b>, se você quiser cuidar de uma parte sozinha.</li>
+  <li>Reinicie o Windows quando o instalador pedir (o driver Interception precisa disso).</li>
+  <li>Abra o P.E.M pelo menu Iniciar. O menu Iniciar também tem um atalho para este guia.</li>
+</ol>
+<div class="box warn">
+  <b>"O Windows protegeu o computador" e "Fornecedor desconhecido".</b> O P.E.M ainda não tem assinatura digital, então o Windows não sabe quem o fez. Isso aparece a cada versão nova:
+  <ul>
+    <li>Janela azul do SmartScreen: clique em <i>Mais informações</i> e depois em <i>Executar assim mesmo</i>.</li>
+    <li>O pedido de administrador mostra <i>Fornecedor verificado: Desconhecido</i>: clique em <i>Sim</i>. O P.E.M precisa de direitos de administrador para ler mouse e teclado pelo driver.</li>
+    <li>O Controle Inteligente de Aplicativos (Windows 11) pode bloquear sem botão <i>Executar assim mesmo</i>. Só dá para liberar desligando o Controle Inteligente de Aplicativos em <i>Segurança do Windows › Controle de aplicativos e do navegador</i>; leia o aviso do Windows ali antes de decidir.</li>
+    <li>Alguns antivírus marcam ferramentas que instalam drivers de entrada. Use só arquivos da página onde você pegou o P.E.M.</li>
+  </ul>
+</div>
+
+<h2 id="start">3. Primeiro uso: ligado, armado, desligado</h2>
+<p>O P.E.M tem três estados, mostrados na etiqueta no canto superior esquerdo da janela e na dica do ícone da bandeja:</p>
+<table>
+  <tr><th>Estado</th><th>O que significa</th></tr>
+  <tr><td><span class="pill off">DESLIGADO</span></td><td>Não existe controle virtual. O P.E.M não mexe no teclado nem no mouse. A janela pode continuar aberta.</td></tr>
+  <tr><td><span class="pill dis">INATIVO</span> (desarmado)</td><td>O controle virtual está conectado, mas parado. Mouse e teclado funcionam normalmente no Windows.</td></tr>
+  <tr><td><span class="pill arm">ATIVO</span> (armado)</td><td>Mouse e teclado comandam o controle. O jogo enxerga o controle.</td></tr>
+</table>
+<ul>
+  <li><b>Ligar / Desligar</b> (botão no canto superior esquerdo, em <i>Configurações</i> e no menu da bandeja) alterna entre DESLIGADO e ligado. Por padrão o P.E.M liga sozinho ao abrir; mude isso em <i>Configurações › Ligar / desligar o P.E.M</i>.</li>
+  <li>A <b>tecla de ativar</b> (<kbd>Home</kbd> por padrão) arma e desarma enquanto o P.E.M está ligado. Clicar na etiqueta de estado faz o mesmo. Troque a tecla em <i>Configurações</i> ou clicando na tecla mostrada no canto superior direito. Um bipe subindo indica armado e um descendo indica desarmado, para saber o estado com a janela escondida; desligue o som em <i>Configurações › Tecla de ativar</i>.</li>
+  <li>Desarme antes de digitar no chat ou usar outros programas, a não ser que as teclas sem função estejam configuradas para passar ao Windows (veja <a href="#settings">Configurações</a>).</li>
+</ul>
+<div class="box tip">O P.E.M verifica os drivers e arquivos toda vez que abre. Se algo falta ou aguarda reinício do Windows, uma barra laranja <b>O P.E.M não está pronto para usar</b> diz o quê, e o P.E.M fica desligado. <b>Ver o que falta</b> abre <i>Configurações › Requisitos</i> com a solução para cada parte.</div>
+
+<h3>Requisitos</h3>
+<p>O cartão <b>Requisitos</b>, no topo das <i>Configurações</i>, lista o que o P.E.M precisa, com um status verde ou laranja para cada item:</p>
+<table>
+  <tr><th>Parte</th><th>O que faz</th><th>Se não estiver verde</th></tr>
+  <tr><td>Driver ViGEmBus</td><td>Cria o controle virtual.</td><td><b>Instalar</b> roda o instalador dele (que abre a própria janela).</td></tr>
+  <tr><td>Driver Interception</td><td>Lê o mouse e o teclado.</td><td><b>Instalar</b> e depois reinicie o Windows. "Reinício necessário" quer dizer que está instalado, mas o Windows ainda não o carregou.</td></tr>
+  <tr><td>interception.dll</td><td>A ligação do P.E.M com o Interception.</td><td>Rode o <code>PEMSetup.exe</code> do download e clique em <b>Reparar / atualizar</b> no cartão do P.E.M.</td></tr>
+  <tr><td>.NET 8 Desktop Runtime</td><td>Onde o P.E.M roda.</td><td>Sempre verde enquanto o P.E.M está aberto.</td></tr>
+</table>
+<p><b>Remover</b> tira um driver: antes, um aviso diz o que deixa de funcionar (outros programas podem usar o mesmo driver), e o P.E.M desliga antes de o driver ser removido. <b>Abrir instalador</b> abre o instalador guardado com o P.E.M, onde cada parte, o .NET e o próprio P.E.M podem ser removidos um por um. Instalar e Remover precisam desse instalador guardado, então não aparecem quando o P.E.M roda direto do zip.</p>
+
+<h2 id="mouse">4. Escolhendo o mouse</h2>
+<p>Em <i>Configurações › Mouse usado para mirar</i>, escolha o mouse cujo movimento vira mira. Receptores sem fio de headsets e teclados muitas vezes se apresentam como mouse também, e dois receptores do mesmo modelo podem informar o mesmo hardware. O P.E.M pede para cada dispositivo se identificar, então cada item mostra o próprio nome do Windows (por exemplo "Logitech LIGHTSPEED Receiver" e "Logitech G915 X LIGHTSPEED"); nomes que continuam iguais recebem a porta USB em que estão ligados.</p>
+<p>O mouse salvo é encontrado de novo depois de reiniciar, e também quando o receptor muda de porta USB, se ele for o único do tipo. Se não estiver conectado, a lista mostra "(não conectado)"; se o P.E.M não souber qual de dois receptores iguais é o seu, a lista mostra "(não dá para saber qual)" e todos eles miram até você escolher o seu de novo. Um aviso laranja abaixo da lista diz o que fazer.</p>
+<p><b>Encontrar meu mouse</b> é o jeito fácil: ele lista todos os mouses, você move em círculos o mouse com que joga, e o que acende em verde é escolhido com <b>Usar este mouse</b>. Enquanto a busca está aberta, todos os mouses continuam movendo o cursor do Windows.</p>
+<h3>Taxa de atualização (polling)</h3>
+<p>A taxa de polling é quantas vezes por segundo o mouse informa o movimento. <b>O P.E.M não consegue mudá-la</b>: ajuste no software do próprio mouse (por exemplo o Logitech G HUB para um G Pro X Superlight). 1000 Hz é a escolha segura. No P.E.M, escolha o mesmo valor ou deixe em <b>Automático</b> para o P.E.M medir; o valor medido aparece abaixo da lista enquanto o P.E.M está ligado e o mouse se move.</p>
+<p>O P.E.M usa essa taxa para dimensionar a janela do "suavização desligada" e, no Automático, a <b>taxa de atualização do controle</b> (quantas vezes por segundo o estado do controle é enviado ao jogo, entre 250 e 1000).</p>
+
+<h2 id="controller">5. Página Controle e teclas</h2>
+<p>A página <b>Controle</b> mostra um controle de Xbox ou PlayStation (troque no canto superior direito; só os nomes mudam, para o Windows o controle virtual é sempre de Xbox). Passe o mouse sobre um botão, gatilho ou analógico para ver o que ele faz no jogo; clique para abrir a <b>lista de teclas</b> dele.</p>
+<ul>
+  <li>Cada entrada do controle pode ter várias teclas. Quando a mesma tecla aparece em mais de uma lista, vence a linha mais alta da sua lista; mova as linhas para cima e para baixo para escolher.</li>
+  <li>Cada tecla funciona como <b>segurar</b> (apertado enquanto você segura a tecla) ou <b>toque longo</b> (apertado só depois de segurar a tecla por um tempo, 300 ms por padrão). Um toque rápido numa tecla que também tem toque longo continua disparando o atalho normal dela.</li>
+  <li>A página <b>Teclas</b> lista todos os atalhos do perfil numa tabela, com os conflitos marcados.</li>
+</ul>
+
+<h2 id="aim">6. Página Mira</h2>
+<h3>Sensibilidade X / Y</h3>
+<p>O quanto o analógico direito é empurrado para uma dada velocidade do mouse, na horizontal (X) e na vertical (Y). Vincule as duas para mantê-las iguais. Ajuste a velocidade aqui, não no jogo (veja <a href="#game">Ajustes recomendados do jogo</a>).</p>
+<h3>Zona morta</h3>
+<p>Os jogos ignoram movimentos pequenos do analógico (a zona morta deles). O <b>mínimo</b> do P.E.M é onde o empurrão do analógico começa, então até o movimento mais lento do mouse passa da zona morta do jogo; coloque nele a zona morta do jogo. O <b>máximo</b> é onde o empurrão total é atingido. O diagrama mostra o resultado; circular serve para a maioria dos jogos.</p>
+<h3>Suavização</h3>
+<p>Com a <b>suavização ligada</b>, o analógico volta ao centro aos poucos depois que o mouse para; a <i>Velocidade de retorno</i> define o quão rápido (maior = parada mais seca, 35 é o valor inicial). Com a <b>suavização desligada</b>, o analógico segue só o movimento do mouse dos últimos milissegundos (8 a 32 ms, conforme a taxa de polling), então a mira para no instante em que o mouse para. Com a velocidade de retorno padrão, a sensibilidade fica igual nos dois modos.</p>
+
+<h2 id="move">7. Ângulos de movimento</h2>
+<p>Imagine o analógico esquerdo visto de cima, como um relógio. Reto para cima é andar para frente (0°), reto para baixo é andar para trás (180°), direita e esquerda são para o lado (90°). Quando você segura duas teclas juntas, como <kbd>W</kbd> e <kbd>D</kbd>, o P.E.M aponta o analógico <i>entre</i> as duas. Os ângulos dizem o quanto o analógico se inclina para o lado:</p>
+<table>
+  <tr><th>Teclas</th><th>Analógico normal</th><th>Valor personalizado comum</th><th>O que muda</th></tr>
+  <tr><td><kbd>W</kbd>+<kbd>A</kbd> / <kbd>W</kbd>+<kbd>D</kbd></td><td>45°</td><td>60° – 75°</td><td>Maior = mais velocidade para o lado enquanto ainda anda para frente.</td></tr>
+  <tr><td><kbd>A</kbd> ou <kbd>D</kbd> sozinha</td><td>90°</td><td>75° – 90°</td><td>Abaixo de 90 adiciona um pouco de avanço enquanto anda de lado.</td></tr>
+  <tr><td><kbd>S</kbd>+<kbd>A</kbd> / <kbd>S</kbd>+<kbd>D</kbd></td><td>135°</td><td>cerca de 135°</td><td>Menor = mais para o lado, maior = mais para trás.</td></tr>
+</table>
+<p>Ligue <b>Ângulos de movimento personalizados</b> na página Mira para usar seus próprios valores; desligado, as teclas se comportam como um controle normal (diagonais de 45°). <b>Quanto o stick é empurrado</b> (100% = velocidade total) vale para todas as teclas de movimento. As escolhas rápidas definem 45/90/135 (normal), 65/90/135 (equilibrado) ou 75/90/135 (lateral forte). O diagrama ao lado dos controles deslizantes mostra exatamente para onde o analógico aponta em cada combinação de teclas.</p>
+
+<h2 id="curve">8. Curva de resposta</h2>
+<p>A curva decide como a velocidade do mouse (na horizontal) vira empurrão do analógico (na vertical). Ligue <b>Usar curva personalizada</b> e escolha um formato:</p>
+<ul>
+  <li><b>Linear</b>: uma linha reta. O dobro da velocidade do mouse empurra o analógico o dobro. Previsível; um bom começo.</li>
+  <li><b>Exponencial</b>: movimentos pequenos e lentos empurram o analógico só um pouco (mira precisa) e movimentos rápidos empurram bem mais (giros rápidos). O <b>expoente</b> (0,20 a 5,00) define a curvatura: 1,00 é uma linha reta, 1,5 – 2,5 dá mais precisão nos movimentos pequenos, abaixo de 1 faz os movimentos pequenos já empurrarem forte.</li>
+  <li><b>Personalizada</b>: arraste os pontos no gráfico. Mover um ponto de uma curva Linear ou Exponencial a torna Personalizada.</li>
+</ul>
+<h3>A curva do P.E.M e a curva do jogo se combinam</h3>
+<p>O movimento do mouse passa por duas curvas: a do P.E.M (velocidade do mouse → empurrão do analógico) e depois a do jogo (empurrão do analógico → velocidade de giro). Um mouse parece certo quando a visão gira na proporção da velocidade da mão, então as duas curvas juntas devem formar uma linha reta. Se o jogo dobra a resposta para um lado, dobre a curva do P.E.M para o outro. O botão <b>Como escolher a curva</b> na página Mira explica isso com os passos abaixo.</p>
+<h3>Meça qualquer jogo: o teste da distância</h3>
+<ol>
+  <li>Desligue a curva personalizada (o P.E.M manda uma linha reta). Coloque a zona morta do analógico no jogo no mínimo e copie o valor no P.E.M.</li>
+  <li>Passe o mouse devagar por uns 10 cm do mousepad, em uns 2 segundos, e veja quanto a visão gira.</li>
+  <li>Passe a mesma distância com o dobro da velocidade, em cerca de 1 segundo, e veja o giro de novo.</li>
+  <li>r = giro rápido ÷ giro lento. r ≈ 1: o jogo é linear, deixe o P.E.M linear. Senão o expoente do jogo é e = 1 + log₂(r); escolha Exponencial no P.E.M com expoente 1 ÷ e (r = 2 → e = 2 → 0,50).</li>
+</ol>
+<p>Faça as duas passadas mais devagar que a velocidade em que o analógico fica todo empurrado (veja <a href="#dpi">DPI</a>), senão a passada rápida é limitada. Ligue <b>Formato circular</b> quando o jogo aplica a curva ao empurrão total do analógico.</p>
+<div class="box tip"><b>Medido no Call of Duty MW4</b> (dezembro de 2026, sensibilidade do jogo 4, pelo controle virtual do P.E.M): com a curva de resposta do jogo em <i>Linear</i>, a velocidade de giro seguiu o <b>quadrado</b> do empurrão do analógico (expoente 1,96 – 2,00), aplicado ao empurrão total. A <i>Dinâmica</i> foi 1,30× a Linear com empurrão de 0,05, igual em 0,20 e 0,81 – 0,86× de 0,30 a 0,50, então só ajuda em parte a mira lenta. A escala da inclinação da curva não teve efeito na Linear. Melhor ajuste: jogo em Linear, P.E.M com a curva <b>Raiz quadrada</b> embutida, Formato circular, suavização desligada, zonas mortas 0 e 1; a velocidade de giro ficou a até ±9% do proporcional numa faixa de 39× de velocidade da mão. Uma atualização do jogo pode mudar isso; repita o teste depois de patches grandes.</div>
+<h3>Curvas salvas</h3>
+<p>Abaixo do gráfico, <b>Curvas salvas</b> guarda curvas para usar de novo. Digite um nome e clique em <b>Salvar atual</b> para guardar a curva do perfil ativo; escolha uma e clique em <b>Carregar</b> para copiá-la para o perfil ativo. As curvas salvas ficam no <code>config.json</code> e podem ser carregadas em qualquer perfil. A curva <b>Raiz quadrada</b> embutida está sempre lá e não pode ser excluída.</p>
+<h3>Mira mais responsiva: lista</h3>
+<ul>
+  <li>Suavização desligada: a suavização faz a média do movimento recente e adiciona atraso.</li>
+  <li>Zona morta do analógico no jogo no mínimo, com o mesmo valor da zona morta mínima do P.E.M.</li>
+  <li>Curva do jogo: a mais perto de linear; cancele o resto com a curva do P.E.M.</li>
+  <li>DPI × sensibilidade do P.E.M: analógico todo empurrado só um pouco acima do seu movimento mais rápido (veja <a href="#dpi">DPI</a>).</li>
+  <li>A sensibilidade do jogo define a velocidade de giro máxima; aumente só se os movimentos mais rápidos forem lentos demais.</li>
+  <li>Mouse em 1000 Hz, V-Sync desligado, taxa de quadros estável. Mude uma coisa de cada vez.</li>
+</ul>
+
+<h2 id="macros">9. Macros</h2>
+<p>Uma macro aperta entradas do controle por você numa ordem cronometrada: por exemplo "toque A, espere 80 ms, segure B por 300 ms". Cada macro é um arquivo <code>.json</code> na <b>pasta de macros</b> e funciona com todos os perfis. As macros só tocam enquanto o P.E.M está armado.</p>
+<h3>O que inicia uma macro</h3>
+<ul>
+  <li><b>Uma tecla ou botão do mouse</b> próprio (também combinações como <kbd>Shift</kbd>+<kbd>F</kbd>). Se essa tecla também tem atalho na página Controle, apertá-la faz as duas coisas; o editor avisa.</li>
+  <li><b>Uma entrada do controle</b>: a macro começa sempre que essa entrada do controle é apertada por qualquer um dos seus atalhos, por exemplo toda vez que você pula.</li>
+</ul>
+<h3>Como ela toca</h3>
+<table>
+  <tr><th>Modo</th><th>Comportamento</th></tr>
+  <tr><td>Enquanto segura</td><td>Toca enquanto você segura o gatilho; para no instante em que você solta e libera tudo.</td></tr>
+  <tr><td>Aperte para começar, aperte de novo para parar</td><td>Continua sem segurar nada até o próximo aperto.</td></tr>
+  <tr><td>Uma vez por toque</td><td>Cada aperto toca os passos uma vez até o fim. Com <i>Repetir 0</i> repete até o próximo aperto.</td></tr>
+</table>
+<p><b>Repetir</b>: quantas vezes os passos tocam (1 = uma vez, 0 = até parar). <b>Condição</b>: uma regra extra verificada quando a macro começa (só mirando, só atirando, só sem atirar).</p>
+<h3>Passos</h3>
+<p>Os passos tocam de cima para baixo. Cada passo pode <b>esperar</b> (ms antes de começar), depois apertar uma entrada do controle e <b>segurar</b> (ms). Direções de analógico e gatilhos também têm um <b>%</b> (quanto). Marque <b>junto com o passo de cima</b> para apertar várias entradas ao mesmo tempo, e <b>segurar até a macro parar</b> para manter uma entrada apertada enquanto os próximos passos tocam.</p>
+<p>O topo do editor explica a macro em palavras simples e desenha uma <b>linha do tempo</b> de uma execução: cada linha é um passo, cada barra mostra quando a entrada é apertada e por quanto tempo; barras tracejadas continuam seguradas até a macro parar. As alterações são salvas automaticamente.</p>
+<h3>Pasta, JSON e IA</h3>
+<ul>
+  <li>A pasta padrão é <code>C:\ProgramData\PEM\Macros</code>. <b>Abrir</b> mostra a pasta no Explorador, <b>Trocar…</b> escolhe outra pasta (o P.E.M oferece copiar suas macros para lá), <b>Usar a padrão</b> volta, <b>Recarregar</b> lê de novo depois que você copiou arquivos à mão.</li>
+  <li><b>Importar / Exportar</b> copiam arquivos de macro para dentro e para fora. <b>Editar como JSON</b> abre o arquivo; valores fora do intervalo são corrigidos ao aplicar.</li>
+  <li><b>Copiar prompt de IA</b> copia um pedido pronto feito a partir das anotações e do gatilho da macro. Cole num chat de IA, depois cole o JSON que ela devolver em <i>Editar como JSON</i> e clique em <i>Aplicar</i>.</li>
+</ul>
+<h3>Macros de paraquedas incluídas</h3>
+<p>O P.E.M adiciona quatro macros nas setas: enquanto <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> está segurada, o analógico direito é empurrado até o fim naquela direção, então a câmera gira na maior velocidade de olhar com controle do jogo. Isso ajuda onde um jogo deixa o olhar em volta muito lento com mouse, como durante o paraquedas. Altere ou desligue como qualquer outra macro na página Macros.</p>
+
+<h2 id="profiles">10. Perfis</h2>
+<p>Um perfil guarda atalhos, ajustes de mira e a marca do controle. Na página <b>Perfis</b> você pode criar, duplicar, renomear, importar, exportar e excluir perfis.</p>
+<ul>
+  <li><b>Trocar automaticamente para este programa</b>: digite o nome do exe de um jogo (por exemplo <code>cod.exe</code>) e o P.E.M troca para esse perfil quando a janela do jogo vem para a frente.</li>
+  <li><b>Perfil padrão</b>: marque e o P.E.M sempre abre com esse perfil (marcado com ★). Sem padrão, o P.E.M abre com o último perfil usado.</li>
+</ul>
+
+<h2 id="settings">11. Configurações</h2>
+<table>
+  <tr><th>Configuração</th><th>O que faz</th></tr>
+  <tr><td>Requisitos</td><td>Drivers e arquivos de que o P.E.M precisa, com Instalar / Remover para cada driver. Veja <a href="#start">Primeiro uso</a>.</td></tr>
+  <tr><td>Ligar / desligar o P.E.M</td><td>Liga ou desliga; escolhe se o P.E.M liga ao abrir.</td></tr>
+  <tr><td>Mouse, polling, taxa de atualização</td><td>Veja <a href="#mouse">Escolhendo o mouse</a>.</td></tr>
+  <tr><td>Tecla de ativar</td><td>A tecla que arma e desarma. <b>Som ao armar e desarmar</b> toca um bipe subindo ao armar e um descendo ao desarmar (ligado por padrão).</td></tr>
+  <tr><td>Teclas sem função</td><td><b>Ignorar</b> (recomendado): enquanto armado, teclas e botões do mouse sem atalho e sem macro não fazem nada, então o jogo vê só o controle e não troca para os ícones de teclado. <b>Enviar ao Windows como teclas normais</b>: continuam funcionando (chat, push-to-talk, outros programas); alguns jogos trocam o modo de entrada quando veem uma tecla.</td></tr>
+  <tr><td>Ao fechar a janela</td><td><b>Manter o P.E.M rodando na bandeja</b> (um aviso informa, e dá para desligá-lo) ou <b>Fechar o P.E.M</b> (pede confirmação antes). O menu da bandeja sempre tem a opção de sair.</td></tr>
+  <tr><td>Idioma</td><td>Inglês ou português, na hora.</td></tr>
+  <tr><td>Guias</td><td>Ajustes recomendados do jogo (com o guia e a calculadora de DPI) e <i>Abrir o guia do usuário</i> (esta página).</td></tr>
+  <tr><td>Seus arquivos</td><td><b>Abrir pasta</b> mostra a pasta de configuração. <b>Recarregar configurações e macros</b> lê de novo o <code>config.json</code> e a pasta de macros depois que você os editou fora do P.E.M; mudanças ainda não salvas na janela são trocadas pelos arquivos.</td></tr>
+  <tr><td>Avançado › Editar o arquivo de configurações (JSON)</td><td>Abre o <code>config.json</code> (todas as configurações e perfis) num editor que verifica o arquivo antes de aplicar.</td></tr>
+  <tr><td>Avisos de mudança</td><td>Depois que uma mudança é salva, uma mensagem curta no pé da janela diz se ela já funciona ou o que falta fazer (verde: aplicada; âmbar: algo a fazer, como igualar a zona morta do jogo ou trocar o DPI do mouse).</td></tr>
+  <tr><td>Avançado › Modo de depuração</td><td>Adiciona uma página <b>Depuração</b> com um registro ao vivo: teclas e botões, relatórios do mouse por segundo e polling medido, atualizações do controle por segundo e pior atraso, atalhos e macros. Pause, copie ou salve para relatar um problema. Deixe desligado enquanto joga.</td></tr>
+</table>
+
+<h2 id="game">12. Ajustes recomendados do jogo</h2>
+<p>O P.E.M já molda a mira. Configure o jogo para adicionar o mínimo possível por cima; assim só o P.E.M decide como a mira se comporta. A lista completa com explicações está no P.E.M em <i>Ajustes recomendados do jogo</i>; em resumo:</p>
+<table>
+  <tr><th>Configuração do jogo</th><th>Valor</th></tr>
+  <tr><td>Dispositivo de entrada da mira</td><td>Controle</td></tr>
+  <tr><td>Layout dos botões</td><td>Padrão (ou aquele para o qual seu perfil foi feito)</td></tr>
+  <tr><td>Zonas mortas dos gatilhos</td><td>0</td></tr>
+  <tr><td>Zonas mortas dos analógicos</td><td>O mínimo que o jogo permitir; copie o valor para a zona morta mínima do P.E.M</td></tr>
+  <tr><td>Sensibilidade do analógico</td><td>Um valor fixo médio-baixo; ajuste a velocidade no P.E.M</td></tr>
+  <tr><td>Multiplicador de sensibilidade na mira (ADS)</td><td>1,00</td></tr>
+  <tr><td>Curva de resposta da mira</td><td>A mais linear, e cancele o resto no P.E.M (veja <a href="#curve">Curva de resposta</a>; assistência de mira fica a seu critério)</td></tr>
+  <tr><td>Steam Input para o jogo</td><td>Desligado</td></tr>
+  <tr><td>V-Sync</td><td>Desligado; limite o FPS com o limitador do jogo um pouco abaixo do que seu PC sustenta</td></tr>
+  <tr><td>Polling do mouse (software do mouse)</td><td>1000 Hz</td></tr>
+  <tr><td>Sensibilidade de veículo / paraquedas</td><td>Se o jogo tiver, aumente; senão use as macros das setas</td></tr>
+  <tr><td>DPI do mouse (software do mouse)</td><td>1600 (800 também serve); mantenha DPI × sensibilidade do P.E.M ao trocar</td></tr>
+</table>
+<p>Os nomes dos menus mudam entre jogos e versões; onde um jogo não tem a configuração, pule.</p>
+<h3 id="dpi">DPI, sensibilidade do P.E.M e sensibilidade do jogo</h3>
+<ol>
+  <li><b>DPI do mouse × sensibilidade do P.E.M</b> decide quanto o analógico é empurrado para uma velocidade da mão. Só o produto conta: 800 DPI com 1,0 é igual a 1600 DPI com 0,5. O analógico fica todo empurrado a <b>35 000 ÷ (DPI × sensibilidade)</b> polegadas por segundo de velocidade da mão (800 × 1,0 → 44 pol/s); mover mais rápido não gira mais rápido.</li>
+  <li><b>A curva do P.E.M e a curva do jogo</b> decidem como um empurrão entre zero e o máximo vira velocidade de giro (veja <a href="#curve">Curva de resposta</a>).</li>
+  <li><b>A sensibilidade do jogo</b> define a velocidade de giro máxima, com o analógico todo empurrado, e escala todas as velocidades abaixo dela.</li>
+</ol>
+<p>Se até o seu movimento mais rápido gira devagar demais, aumente a sensibilidade do jogo. Se a mira normal está rápida ou lenta demais, mude a sensibilidade do P.E.M. DPI mais alto dá passos menores quando você move devagar, mas a sensibilidade do P.E.M não vai abaixo de 0,5, então o maior DPI que dá para igualar é a sua sensibilidade em 800 DPI × 1600. A velocidade do ponteiro do Windows e "Aumentar precisão do ponteiro" não fazem efeito, porque o P.E.M lê as contagens brutas do mouse.</p>
+<p><i>Ajustes recomendados do jogo</i> no P.E.M tem uma calculadora: digite a sensibilidade, o DPI atual e o DPI novo, e <b>Usar esta sensibilidade no perfil ativo</b> coloca o valor que corresponde. Troque o DPI em si no software do mouse. Medido no MW4 (sensibilidade do jogo 4, Linear, curva raiz quadrada no P.E.M): velocidade de giro máxima de cerca de 1600 °/s, e 800 DPI × 1,0 deu uns 25 cm de mouse por 360°.</p>
+
+<h2 id="trouble">13. Problemas e soluções</h2>
+<table>
+  <tr><th>Problema</th><th>Tente isto</th></tr>
+  <tr><td>"O P.E.M não está pronto para usar" / "O P.E.M não conseguiu ligar"</td><td>Abra <i>Configurações › Requisitos</i> e resolva cada linha laranja. Reinicie o Windows depois de instalar o Interception. Se continuar, rode o instalador do download e clique em Instalar.</td></tr>
+  <tr><td>A mira não se move</td><td>O P.E.M está armado? O mouse certo está selecionado (use <i>Encontrar meu mouse</i>)? O jogo está configurado para controle?</td></tr>
+  <tr><td>A mira se move sozinha ou outro dispositivo mira</td><td>Selecione seu mouse em vez de "Todos os mouses".</td></tr>
+  <tr><td>Os ícones dos botões piscam entre teclado e controle</td><td>Configurações › Teclas sem função › Ignorar. Não mexa num segundo mouse enquanto armado.</td></tr>
+  <tr><td>Movimentos pequenos do mouse não fazem nada</td><td>Aumente a zona morta mínima do P.E.M até a zona morta do jogo.</td></tr>
+  <tr><td>A mira parece flutuante ou atrasada</td><td>Desligue o V-Sync, experimente a suavização desligada, confira se o polling está em 1000 Hz.</td></tr>
+  <tr><td>O Steam mostra dois controles ou botões errados</td><td>Desligue o Steam Input para o jogo.</td></tr>
+  <tr><td>Uma macro não faz nada</td><td>O P.E.M está armado? A macro está ligada e tem uma tecla? Confira a condição dela. O modo de depuração mostra quando uma macro começa e para.</td></tr>
+  <tr><td>Não consigo digitar enquanto armado</td><td>Desarme com a tecla de ativar, ou configure as teclas sem função para "Enviar ao Windows".</td></tr>
+</table>
+
+<h2 id="files">14. Arquivos, pastas e desinstalação</h2>
+<table>
+  <tr><th>O quê</th><th>Onde</th></tr>
+  <tr><td>Configurações e perfis</td><td><code>%LOCALAPPDATA%\PEM\config.json</code></td></tr>
+  <tr><td>Registro de falhas</td><td><code>%LOCALAPPDATA%\PEM\crash.log</code></td></tr>
+  <tr><td>Macros (pasta padrão)</td><td><code>C:\ProgramData\PEM\Macros</code></td></tr>
+  <tr><td>Registro do instalador</td><td><code>C:\ProgramData\PEM\Logs\setup.log</code></td></tr>
+  <tr><td>Programa</td><td><code>C:\Program Files\PEM</code> (ou a pasta que você escolheu)</td></tr>
+</table>
+<p><b>Desinstalar</b>: <i>Configurações do Windows › Aplicativos › Aplicativos instalados › P.E.M › Desinstalar</i>. A confirmação tem a caixa <b>Apagar também minhas configurações, perfis e macros</b>: deixe desmarcada para guardar tudo para uma reinstalação futura. Uma pasta de macros que você escolheu em outro lugar nunca é apagada. Reinicie o Windows depois para remover o driver Interception por completo.</p>
+<p><b>Uma parte por vez</b>: no instalador (do download, ou <i>Abrir instalador</i> no P.E.M) cada cartão tem <b>Remover só isto</b>, e os que faltam têm <b>Instalar só isto</b>. Remover o .NET ou o P.E.M fecha o P.E.M antes. Desinstalar tudo mantém o ViGEmBus quando o DS4Windows está instalado; <b>Remover só isto</b> no cartão do ViGEmBus remove mesmo assim, depois de um aviso.</p>
+<p>Para scripts: <code>PEMSetup.exe /install /only=vigem /quiet</code> ou <code>/uninstall /only=interception /quiet</code>. Partes: <code>dotnet</code>, <code>vigem</code>, <code>interception</code>, <code>app</code> (separadas por vírgula). Código de saída 0 = pronto, 3010 = reinicie o Windows, 1 = falhou, 2 = nada foi feito.</p>
+
+</main>
+<footer>P.E.M 0.1.5 beta</footer>
+</body>
+</html>

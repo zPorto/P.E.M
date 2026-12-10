@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P.E.M user guide</title>
+<style>
+  :root { --bg:#07090d; --card:#11151e; --line:#222a3a; --fg:#f2f5fa; --fg1:#c4cbd8; --fg2:#8a93a6; --cyan:#22d3ee; --blue:#3b82f6; --warn:#ffb347; --good:#34d399; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg1); font:15px/1.6 "Segoe UI", system-ui, sans-serif; }
+  header { padding:40px 24px 24px; border-bottom:1px solid var(--line); background:linear-gradient(180deg,#0c1220,#07090d); }
+  header h1 { margin:0; color:var(--fg); font-size:30px; letter-spacing:.5px; }
+  header p { margin:6px 0 0; color:var(--fg2); }
+  main { max-width:920px; margin:0 auto; padding:24px; }
+  nav.toc { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 20px; margin-bottom:28px; }
+  nav.toc ol { margin:6px 0 0; padding-left:22px; columns:2; column-gap:32px; }
+  nav.toc a { color:var(--cyan); text-decoration:none; }
+  h2 { color:var(--fg); font-size:22px; margin:40px 0 10px; padding-top:8px; border-top:1px solid var(--line); }
+  h3 { color:var(--fg); font-size:17px; margin:24px 0 6px; }
+  a { color:var(--cyan); }
+  code, kbd { font-family:"Cascadia Mono", Consolas, monospace; font-size:13px; background:#1a2030; border:1px solid var(--line); border-radius:5px; padding:1px 6px; color:var(--cyan); }
+  .box { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 18px; margin:14px 0; }
+  .tip { border-left:4px solid var(--cyan); }
+  .warn { border-left:4px solid var(--warn); }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:14px; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--fg); background:#0e131c; }
+  .pill { display:inline-block; padding:1px 10px; border-radius:999px; font-size:12px; font-weight:600; }
+  .off { background:#2a2f3a; color:#c4cbd8; } .dis { background:#3a2a12; color:var(--warn); } .arm { background:#0f3326; color:var(--good); }
+  footer { color:var(--fg2); font-size:13px; text-align:center; padding:32px 0 48px; }
+</style>
+</head>
+<body>
+<header>
+  <main style="padding:0 24px">
+    <h1>P.E.M user guide</h1>
+    <p>Mouse and keyboard as a virtual Xbox controller · version 0.1.5 beta · <a href="PEM-Guide.pt-BR.html">Versão em português</a></p>
+  </main>
+</header>
+<main>
+
+<nav class="toc">
+  <strong style="color:var(--fg)">Contents</strong>
+  <ol>
+    <li><a href="#what">What P.E.M does</a></li>
+    <li><a href="#install">Installing and the Windows warnings</a></li>
+    <li><a href="#start">First start: on, armed, off</a></li>
+    <li><a href="#mouse">Choosing your mouse</a></li>
+    <li><a href="#controller">Controller page and binds</a></li>
+    <li><a href="#aim">Aim page</a></li>
+    <li><a href="#move">Movement angles</a></li>
+    <li><a href="#curve">Response curve</a></li>
+    <li><a href="#macros">Macros</a></li>
+    <li><a href="#profiles">Profiles</a></li>
+    <li><a href="#settings">Settings</a></li>
+    <li><a href="#game">Recommended game settings</a></li>
+    <li><a href="#trouble">Problems and fixes</a></li>
+    <li><a href="#files">Files, folders and uninstalling</a></li>
+  </ol>
+</nav>
+
+<h2 id="what">1. What P.E.M does</h2>
+<p>P.E.M creates a virtual Xbox 360 controller in Windows. While P.E.M is <b>armed</b>, your mouse movement turns into right-stick aim and your keys and mouse buttons press controller buttons, triggers and sticks. The game only sees a controller. When P.E.M is disarmed, your mouse and keyboard work normally in Windows.</p>
+<p>P.E.M uses two free drivers that the installer sets up: <b>ViGEmBus</b> (creates the virtual controller) and <b>Interception</b> (reads the mouse and keyboard before Windows does).</p>
+
+<h2 id="install">2. Installing and the Windows warnings</h2>
+<ol>
+  <li>Unzip the whole download first (right-click › <i>Extract All</i>). The installer does not work from inside the zip.</li>
+  <li>Run <code>PEMSetup.exe</code>. The first screen asks for the <b>language</b>: it becomes P.E.M's default language. English and Portuguese are always both installed; you can switch later in <i>Settings › Language</i>.</li>
+  <li>Leave every item ticked and click <b>Install</b>. Each item also has its own <b>Install only this</b> / <b>Remove only this</b> button if you want to handle one part on its own.</li>
+  <li>Restart Windows when the installer asks (the Interception driver needs it).</li>
+  <li>Open P.E.M from the Start menu. The Start menu also has a shortcut to this guide.</li>
+</ol>
+<div class="box warn">
+  <b>"Windows protected your PC" and "Unknown publisher".</b> P.E.M is not code-signed yet, so Windows does not know who made it. You will see this on every new version:
+  <ul>
+    <li>Blue SmartScreen window: click <i>More info</i>, then <i>Run anyway</i>.</li>
+    <li>The administrator prompt shows <i>Verified publisher: Unknown</i>: click <i>Yes</i>. P.E.M needs administrator rights to read the mouse and keyboard through the driver.</li>
+    <li>Smart App Control (Windows 11) may block it with no <i>Run anyway</i> button. It can only be allowed by turning Smart App Control off in <i>Windows Security › App &amp; browser control</i>; read Windows' warning there before you decide.</li>
+    <li>Some antivirus programs flag tools that install input drivers. Only use files from the page where you got P.E.M.</li>
+  </ul>
+</div>
+
+<h2 id="start">3. First start: on, armed, off</h2>
+<p>P.E.M has three states, shown in the pill at the top left of the window and in the tray icon's tooltip:</p>
+<table>
+  <tr><th>State</th><th>What it means</th></tr>
+  <tr><td><span class="pill off">OFF</span></td><td>No virtual controller exists. P.E.M does not touch the keyboard or mouse at all. The window can stay open.</td></tr>
+  <tr><td><span class="pill dis">DISARMED</span></td><td>The virtual controller is plugged in but idle. Your mouse and keyboard work normally in Windows.</td></tr>
+  <tr><td><span class="pill arm">ARMED</span></td><td>Your mouse and keyboard drive the controller. The game sees the controller.</td></tr>
+</table>
+<ul>
+  <li><b>Turn on / Turn off</b> (button at the top left, in <i>Settings</i> and in the tray menu) switches between OFF and on. By default P.E.M turns itself on when it opens; change that in <i>Settings › P.E.M on / off</i>.</li>
+  <li>The <b>toggle key</b> (<kbd>Home</kbd> by default) arms and disarms while P.E.M is on. Clicking the state pill does the same. Change the key in <i>Settings</i> or by clicking the key shown at the top right. A rising beep means armed and a falling beep means disarmed, so you know the state with the window hidden; switch the sound off under <i>Settings › Toggle key</i>.</li>
+  <li>Disarm before typing in chat or using other programs, unless you set unbound keys to pass through (see <a href="#settings">Settings</a>).</li>
+</ul>
+<div class="box tip">P.E.M checks its drivers and files every time it opens. If something is missing or waits for a Windows restart, an orange bar <b>P.E.M is not ready to use</b> names it, and P.E.M stays off. <b>Show what's missing</b> opens <i>Settings › Requirements</i> with the fix for each part.</div>
+
+<h3>Requirements</h3>
+<p>The <b>Requirements</b> card at the top of <i>Settings</i> lists what P.E.M needs, with a green or orange status for each:</p>
+<table>
+  <tr><th>Part</th><th>What it does</th><th>If it is not green</th></tr>
+  <tr><td>ViGEmBus driver</td><td>Creates the virtual controller.</td><td><b>Install</b> runs its installer (it opens its own window).</td></tr>
+  <tr><td>Interception driver</td><td>Reads the mouse and keyboard.</td><td><b>Install</b>, then restart Windows. "Restart needed" means it is installed but Windows has not loaded it yet.</td></tr>
+  <tr><td>interception.dll</td><td>P.E.M's link to Interception.</td><td>Run <code>PEMSetup.exe</code> from the download and click <b>Repair / update</b> on the P.E.M card.</td></tr>
+  <tr><td>.NET 8 Desktop Runtime</td><td>What P.E.M runs on.</td><td>Always green while P.E.M is open.</td></tr>
+</table>
+<p><b>Remove</b> takes away one driver: a warning first says what stops working (other programs may use the same driver), and P.E.M turns off before the driver is removed. <b>Open installer</b> opens the installer kept with P.E.M, where every part, .NET and P.E.M itself can be removed one by one. Install and Remove need that kept installer, so they are not offered when P.E.M runs straight from the zip.</p>
+
+<h2 id="mouse">4. Choosing your mouse</h2>
+<p>In <i>Settings › Mouse used for aiming</i>, pick the mouse whose movement becomes aim. Wireless receivers of headsets and keyboards often report themselves as a mouse too, and two receivers of the same model can report the same hardware. P.E.M asks each device to identify itself, so every entry shows its own Windows name (for example "Logitech LIGHTSPEED Receiver" and "Logitech G915 X LIGHTSPEED"); names that are still the same get the USB port they are plugged into.</p>
+<p>The saved mouse is found again after a restart, and also when its receiver moves to another USB port if it is the only one of its kind. If it is not connected, the list shows "(not connected)"; if P.E.M cannot tell which of two identical receivers it is, the list shows "(cannot tell which one)" and every one of them aims until you pick yours again. An orange note under the list says what to do.</p>
+<p><b>Find my mouse</b> is the easy way: it lists every mouse, you move the one you play with in circles, and the one that lights up green is selected with <b>Use this mouse</b>. While the finder is open, every mouse still moves the Windows cursor.</p>
+<h3>Polling rate</h3>
+<p>The polling rate is how many times per second the mouse reports movement. <b>P.E.M cannot change it</b>: set it in your mouse's own software (for example Logitech G HUB for a G Pro X Superlight). 1000 Hz is the safe choice. In P.E.M, either choose the same value or leave <b>Auto (measure it)</b> so P.E.M measures it; the measured value is shown under the list while P.E.M is on and the mouse moves.</p>
+<p>P.E.M uses that rate to size the "smoothing off" window and, on Auto, the <b>controller update rate</b> (how often the controller state is sent to the game, between 250 and 1000 per second).</p>
+
+<h2 id="controller">5. Controller page and binds</h2>
+<p>The <b>Controller</b> page shows an Xbox or PlayStation controller (switch at the top right; only the names change, the virtual controller is always Xbox to Windows). Hover a button, trigger or stick to see what it does in the game; click it to open its <b>key list</b>.</p>
+<ul>
+  <li>Each controller input can have several keys. When the same key appears in more than one list, the row higher in its list wins; move rows up and down to choose.</li>
+  <li>Each key works as <b>hold</b> (pressed while you hold the key) or <b>long press</b> (pressed only after the key was held for a set time, 300 ms by default). A quick tap of a key that also has a long press still triggers its normal bind.</li>
+  <li>The <b>Binds</b> page lists every bind of the profile in one table, with conflicts marked.</li>
+</ul>
+
+<h2 id="aim">6. Aim page</h2>
+<h3>Sensitivity X / Y</h3>
+<p>How far the right stick is pushed for a given mouse speed, left-right (X) and up-down (Y). Link them to keep them equal. Tune speed here, not in the game (see <a href="#game">Recommended game settings</a>).</p>
+<h3>Deadzone</h3>
+<p>Games ignore small stick movements (their deadzone). P.E.M's <b>minimum</b> is where its stick push starts, so even the slowest mouse movement gets past the game's deadzone; set it to the game's deadzone. The <b>maximum</b> is where full push is reached. The diagram shows the result; circular is right for most games.</p>
+<h3>Smoothing</h3>
+<p>With <b>smoothing on</b>, the stick eases back to center after the mouse stops; <i>Stick return speed</i> sets how fast (higher = sharper stop, 35 is the starting value). With <b>smoothing off</b>, the stick follows only the mouse movement of the last few milliseconds (8 to 32 ms, depending on the polling rate), so aim stops the moment the mouse stops. At the default return speed, the sensitivity feels the same either way.</p>
+
+<h2 id="move">7. Movement angles</h2>
+<p>Picture the left stick from above, like a clock. Straight up is walking forward (0°), straight down is walking backward (180°), right and left are sideways (90°). When you hold two keys at once, like <kbd>W</kbd> and <kbd>D</kbd>, P.E.M points the stick <i>between</i> them. The angles say how far towards the side the stick leans:</p>
+<table>
+  <tr><th>Keys</th><th>Normal stick</th><th>Usual custom value</th><th>What changes</th></tr>
+  <tr><td><kbd>W</kbd>+<kbd>A</kbd> / <kbd>W</kbd>+<kbd>D</kbd></td><td>45°</td><td>60° – 75°</td><td>Bigger = more sideways speed while still moving forward.</td></tr>
+  <tr><td><kbd>A</kbd> or <kbd>D</kbd> alone</td><td>90°</td><td>75° – 90°</td><td>Below 90 adds a little forward drift while strafing.</td></tr>
+  <tr><td><kbd>S</kbd>+<kbd>A</kbd> / <kbd>S</kbd>+<kbd>D</kbd></td><td>135°</td><td>about 135°</td><td>Smaller = more sideways, bigger = more backward.</td></tr>
+</table>
+<p>Turn on <b>Custom movement angles</b> on the Aim page to use your own values; off, the keys behave like a normal controller (45° diagonals). <b>How far the stick is pushed</b> (100% = full speed) applies to every movement key. The quick choices set 45/90/135 (normal), 65/90/135 (balanced) or 75/90/135 (strong strafe). The diagram next to the sliders shows exactly where the stick points for each key combination.</p>
+
+<h2 id="curve">8. Response curve</h2>
+<p>The curve decides how mouse speed (across) turns into stick push (up). Turn on <b>Use custom curve</b>, then pick a shape:</p>
+<ul>
+  <li><b>Linear</b>: a straight line. Twice the mouse speed pushes the stick twice as far. Predictable; a good start.</li>
+  <li><b>Exponential</b>: small, slow movements push the stick only a little (precise aim) and fast flicks push it much more (quick turns). The <b>exponent</b> (0.20 to 5.00) sets the bend: 1.00 is a straight line, 1.5 – 2.5 gives more precision on small movements, below 1 makes small movements push hard already.</li>
+  <li><b>Custom</b>: drag the points on the graph. Moving a point of a Linear or Exponential curve makes it Custom.</li>
+</ul>
+<h3>P.E.M's curve and the game's curve combine</h3>
+<p>Mouse movement passes through two curves: P.E.M's (mouse speed → stick push) and then the game's own (stick push → turn speed). A mouse feels right when the view turns in proportion to hand speed, so the two curves together should make a straight line. If the game bends the response one way, bend P.E.M's curve the opposite way. The button <b>How to choose a curve</b> on the Aim page explains this with the steps below.</p>
+<h3>Measure any game: the distance test</h3>
+<ol>
+  <li>Turn the custom curve off (P.E.M sends a straight line). Set the game's stick deadzone as low as it goes and copy it into P.E.M.</li>
+  <li>Move the mouse slowly along about 10 cm of your mousepad, in about 2 seconds, and note how far the view turns.</li>
+  <li>Move the same distance twice as fast, in about 1 second, and note the turn again.</li>
+  <li>r = fast turn ÷ slow turn. r ≈ 1: the game is linear, keep P.E.M linear. Otherwise the game's exponent is e = 1 + log₂(r); choose Exponential in P.E.M with exponent 1 ÷ e (r = 2 → e = 2 → 0.50).</li>
+</ol>
+<p>Keep both passes slower than the speed at which the stick is fully pushed (see <a href="#dpi">DPI</a>), or the fast pass is capped. Turn on <b>Circular shape</b> when the game applies its curve to the overall stick push.</p>
+<div class="box tip"><b>Measured in Call of Duty MW4</b> (December 2026, in-game sensitivity 4, through P.E.M's virtual controller): with the game's response curve on <i>Linear</i>, turn speed followed the <b>square</b> of the stick push (exponent 1.96 – 2.00), applied to the overall push. <i>Dynamic</i> was 1.30× Linear at a push of 0.05, equal at 0.20 and 0.81 – 0.86× from 0.30 to 0.50, so it only partly helps slow aim. Curve slope scale had no effect on Linear. Best setup: game on Linear, P.E.M with the built-in <b>Square root</b> curve, Circular shape, smoothing off, deadzones 0 and 1; turn speed then stayed within ±9% of proportional over a 39× range of hand speed. A game update can change this; repeat the test after big patches.</div>
+<h3>Saved curves</h3>
+<p>Under the graph, <b>Saved curves</b> keeps curves you want to reuse. Type a name and click <b>Save current</b> to store the active profile's curve; pick one and click <b>Load</b> to copy it into the active profile. Saved curves live in <code>config.json</code> and can be loaded in every profile. The built-in <b>Square root</b> curve is always there and cannot be deleted.</p>
+<h3>Most responsive aim: checklist</h3>
+<ul>
+  <li>Smoothing off: smoothing averages recent movement and adds delay.</li>
+  <li>Game stick deadzone as low as it goes, with the same value as P.E.M's minimum deadzone.</li>
+  <li>Game curve: the one closest to linear; cancel the rest with P.E.M's curve.</li>
+  <li>DPI × P.E.M sensitivity: full stick push only a little above your fastest flick (see <a href="#dpi">DPI</a>).</li>
+  <li>In-game sensitivity sets the top turn speed; raise it only if your fastest flicks are too slow.</li>
+  <li>Mouse at 1000 Hz, V-Sync off, steady frame rate. Change one thing at a time.</li>
+</ul>
+
+<h2 id="macros">9. Macros</h2>
+<p>A macro presses controller inputs for you in a timed order: for example "tap A, wait 80 ms, hold B for 300 ms". Every macro is one <code>.json</code> file in the <b>macro folder</b> and works with every profile. Macros only play while P.E.M is armed.</p>
+<h3>What starts a macro</h3>
+<ul>
+  <li><b>A key or mouse button</b> of its own (also key combinations like <kbd>Shift</kbd>+<kbd>F</kbd>). If that key is also bound on the Controller page, pressing it does both; the editor warns you.</li>
+  <li><b>A controller input</b>: the macro starts whenever that controller input is pressed by any of your binds, for example every time you jump.</li>
+</ul>
+<h3>How it plays</h3>
+<table>
+  <tr><th>Mode</th><th>Behavior</th></tr>
+  <tr><td>While held</td><td>Plays while you hold the trigger; stops the moment you let go and releases everything.</td></tr>
+  <tr><td>Press to start, press again to stop</td><td>Keeps going without holding anything until the next press.</td></tr>
+  <tr><td>Once per press</td><td>Each press plays the steps once to the end. With <i>Repeat 0</i> it repeats until the next press.</td></tr>
+</table>
+<p><b>Repeat</b>: how many times the steps play (1 = once, 0 = until stopped). <b>Condition</b>: an extra rule checked when the macro starts (only while aiming, only while firing, only while not firing).</p>
+<h3>Steps</h3>
+<p>Steps play from top to bottom. Each step can <b>wait</b> (ms before it starts), then press one controller input and <b>hold</b> it (ms). Stick directions and triggers also have a <b>%</b> (how far). Tick <b>same time as the step above</b> to press several inputs together, and <b>hold until the macro stops</b> to keep an input pressed while the next steps play.</p>
+<p>The top of the editor explains the macro in plain words and draws a <b>timeline</b> of one play-through: each row is a step, each bar shows when the input is pressed and for how long; dashed bars stay held until the macro stops. Changes are saved automatically.</p>
+<h3>Folder, JSON and AI</h3>
+<ul>
+  <li>The default folder is <code>C:\ProgramData\PEM\Macros</code>. <b>Open</b> shows it in Explorer, <b>Change…</b> picks another folder (P.E.M offers to copy your macros there), <b>Use default</b> goes back, <b>Reload</b> reads it again after you copied files in by hand.</li>
+  <li><b>Import / Export</b> copy macro files in and out. <b>Edit as JSON</b> opens the file; values out of range are corrected when you apply.</li>
+  <li><b>Copy AI prompt</b> copies a ready-made request built from the macro's notes and trigger. Paste it into an AI chat, then paste the JSON it returns into <i>Edit as JSON</i> and press <i>Apply</i>.</li>
+</ul>
+<h3>Built-in parachute look macros</h3>
+<p>P.E.M adds four macros on the arrow keys: while <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> is held, the right stick is pushed all the way in that direction, so the camera turns at the game's fastest controller look speed. This helps where a game makes looking around very slow with mouse input, such as while parachuting. Change or switch them off on the Macros page like any other macro.</p>
+
+<h2 id="profiles">10. Profiles</h2>
+<p>A profile holds binds, aim settings and the controller brand. On the <b>Profiles</b> page you can create, duplicate, rename, import, export and delete profiles.</p>
+<ul>
+  <li><b>Switch automatically</b>: type a game's exe name (for example <code>cod.exe</code>) and P.E.M switches to that profile when the game's window comes to the front.</li>
+  <li><b>Default profile</b>: tick it and P.E.M always opens with that profile (marked ★). With no default, P.E.M opens with the profile used last.</li>
+</ul>
+
+<h2 id="settings">11. Settings</h2>
+<table>
+  <tr><th>Setting</th><th>What it does</th></tr>
+  <tr><td>Requirements</td><td>Drivers and files P.E.M needs, with Install / Remove for each driver. See <a href="#start">First start</a>.</td></tr>
+  <tr><td>P.E.M on / off</td><td>Turn on or off; choose whether P.E.M turns on when it opens.</td></tr>
+  <tr><td>Mouse, polling, update rate</td><td>See <a href="#mouse">Choosing your mouse</a>.</td></tr>
+  <tr><td>Toggle key</td><td>The key that arms and disarms. <b>Sound when arming and disarming</b> plays a rising beep when armed and a falling one when disarmed (on by default).</td></tr>
+  <tr><td>Keys that are not bound</td><td><b>Ignore them</b> (recommended): while armed, keys and mouse buttons with no bind and no macro do nothing, so the game sees only the controller and does not switch to keyboard icons. <b>Send them to Windows as normal keys</b>: they keep working (chat, push-to-talk, other apps); some games switch input mode when they see a key.</td></tr>
+  <tr><td>When you close the window</td><td><b>Keep P.E.M running in the tray</b> (a notice tells you, which you can switch off) or <b>Exit P.E.M</b> (asks for confirmation first). The tray menu always has Exit.</td></tr>
+  <tr><td>Language</td><td>English or Portuguese, instantly.</td></tr>
+  <tr><td>Guides</td><td>Recommended game settings (with the DPI guide and calculator) and <i>Open the user guide</i> (this page).</td></tr>
+  <tr><td>Your files</td><td><b>Open folder</b> shows the config folder. <b>Reload settings and macros</b> reads <code>config.json</code> and the macro folder again after you edited them outside P.E.M; changes not yet saved in the window are replaced by the files.</td></tr>
+  <tr><td>Advanced › Edit the settings file (JSON)</td><td>Opens <code>config.json</code> (every setting and profile) in an editor that checks it before applying.</td></tr>
+  <tr><td>Change notices</td><td>After a change is saved, a short message at the bottom of the window says whether it already works or what else to do (green: applied; amber: something to do, such as matching the game's deadzone or changing the mouse's DPI).</td></tr>
+  <tr><td>Advanced › Debug mode</td><td>Adds a <b>Debug</b> page with a live log: keys and buttons, mouse reports per second and measured polling, controller updates per second and worst delay, binds and macros. Pause, copy or save it to report a problem. Leave it off while playing.</td></tr>
+</table>
+
+<h2 id="game">12. Recommended game settings</h2>
+<p>P.E.M already shapes the aim. Set the game so it adds as little as possible on top; then P.E.M alone decides how aiming feels. The full list with explanations is in P.E.M under <i>Recommended game settings</i>; in short:</p>
+<table>
+  <tr><th>Game setting</th><th>Value</th></tr>
+  <tr><td>Aiming input device</td><td>Controller</td></tr>
+  <tr><td>Button layout</td><td>Default (or the one your profile was made for)</td></tr>
+  <tr><td>Trigger deadzones</td><td>0</td></tr>
+  <tr><td>Stick deadzones</td><td>As low as the game allows; copy the value into P.E.M's minimum deadzone</td></tr>
+  <tr><td>Stick sensitivity</td><td>A fixed mid-low value; tune speed in P.E.M</td></tr>
+  <tr><td>ADS sensitivity multiplier</td><td>1.00</td></tr>
+  <tr><td>Aim response curve</td><td>The most linear one, then cancel the rest in P.E.M (see <a href="#curve">Response curve</a>; aim assist is your choice)</td></tr>
+  <tr><td>Steam Input for the game</td><td>Off</td></tr>
+  <tr><td>V-Sync</td><td>Off; cap frames with the game's limiter slightly below what your PC holds</td></tr>
+  <tr><td>Mouse polling (mouse software)</td><td>1000 Hz</td></tr>
+  <tr><td>Vehicle / parachute sensitivity</td><td>If the game has it, raise it; otherwise use the arrow-key macros</td></tr>
+  <tr><td>Mouse DPI (mouse software)</td><td>1600 (800 also works); keep DPI × P.E.M sensitivity when you change it</td></tr>
+</table>
+<p>Menu names differ between games and versions; where a game has no such setting, skip it.</p>
+<h3 id="dpi">DPI, P.E.M sensitivity and in-game sensitivity</h3>
+<ol>
+  <li><b>Mouse DPI × P.E.M sensitivity</b> decides how far the stick is pushed for a given hand speed. Only the product counts: 800 DPI at 1.0 feels the same as 1600 DPI at 0.5. The stick is fully pushed at <b>35 000 ÷ (DPI × sensitivity)</b> inches per second of hand speed (800 × 1.0 → 44 in/s); moving faster turns no faster.</li>
+  <li><b>P.E.M's curve and the game's curve</b> decide how a push between zero and full becomes turn speed (see <a href="#curve">Response curve</a>).</li>
+  <li><b>In-game sensitivity</b> sets the top turn speed, with the stick fully pushed, and scales every speed below it.</li>
+</ol>
+<p>If even your fastest flick turns too slowly, raise the in-game sensitivity. If normal aiming is too fast or too slow, change P.E.M's sensitivity. Higher DPI gives finer steps when you move slowly, but P.E.M's sensitivity cannot go below 0.5, so the highest DPI you can match is your sensitivity at 800 DPI × 1600. Windows pointer speed and "Enhance pointer precision" have no effect, because P.E.M reads the mouse's raw counts.</p>
+<p><i>Recommended game settings</i> in P.E.M has a calculator: enter your sensitivity, current DPI and new DPI, and <b>Use this sensitivity in the active profile</b> sets the matching value. Change the DPI itself in the mouse's software. Measured in MW4 (in-game sensitivity 4, Linear, P.E.M square-root curve): top turn speed about 1600 °/s, and 800 DPI × 1.0 gave roughly 25 cm of mouse travel per 360°.</p>
+
+<h2 id="trouble">13. Problems and fixes</h2>
+<table>
+  <tr><th>Problem</th><th>Try this</th></tr>
+  <tr><td>"P.E.M is not ready to use" / "P.E.M could not turn on"</td><td>Open <i>Settings › Requirements</i> and fix every orange line. Restart Windows after installing Interception. If it still fails, run the installer from the download and click Install.</td></tr>
+  <tr><td>Aim does not move</td><td>Is P.E.M armed? Is the right mouse selected (use <i>Find my mouse</i>)? Is the game set to controller input?</td></tr>
+  <tr><td>Aim moves on its own or another device aims</td><td>Select your mouse instead of "All mice".</td></tr>
+  <tr><td>Button icons flicker between keyboard and controller</td><td>Settings › Keys that are not bound › Ignore them. Don't touch a second mouse while armed.</td></tr>
+  <tr><td>Small mouse movements do nothing</td><td>Raise P.E.M's minimum deadzone to the game's deadzone.</td></tr>
+  <tr><td>Aim feels floaty or delayed</td><td>Turn V-Sync off, try smoothing off, check the polling rate is 1000 Hz.</td></tr>
+  <tr><td>Steam shows two controllers or wrong buttons</td><td>Turn Steam Input off for the game.</td></tr>
+  <tr><td>A macro does nothing</td><td>Is P.E.M armed? Is the macro switched on and does it have a key? Check its condition. Debug mode shows when a macro starts and stops.</td></tr>
+  <tr><td>Can't type while armed</td><td>Disarm with the toggle key, or set unbound keys to "Send them to Windows".</td></tr>
+</table>
+
+<h2 id="files">14. Files, folders and uninstalling</h2>
+<table>
+  <tr><th>What</th><th>Where</th></tr>
+  <tr><td>Settings and profiles</td><td><code>%LOCALAPPDATA%\PEM\config.json</code></td></tr>
+  <tr><td>Crash log</td><td><code>%LOCALAPPDATA%\PEM\crash.log</code></td></tr>
+  <tr><td>Macros (default folder)</td><td><code>C:\ProgramData\PEM\Macros</code></td></tr>
+  <tr><td>Installer log</td><td><code>C:\ProgramData\PEM\Logs\setup.log</code></td></tr>
+  <tr><td>Program</td><td><code>C:\Program Files\PEM</code> (or the folder you chose)</td></tr>
+</table>
+<p><b>Uninstall</b>: Windows <i>Settings › Apps › Installed apps › P.E.M › Uninstall</i>. The confirmation has a box <b>Also delete my settings, profiles and macros</b>: leave it off to keep everything for a later reinstall. A macro folder you picked yourself elsewhere is never deleted. Restart Windows afterwards to fully remove the Interception driver.</p>
+<p><b>One part at a time</b>: in the installer (from the download, or <i>Open installer</i> in P.E.M) every card has <b>Remove only this</b>, and the missing ones have <b>Install only this</b>. Removing .NET or P.E.M closes P.E.M first. Uninstall everything keeps ViGEmBus when DS4Windows is installed; <b>Remove only this</b> on the ViGEmBus card removes it anyway, after a warning.</p>
+<p>For scripts: <code>PEMSetup.exe /install /only=vigem /quiet</code> or <code>/uninstall /only=interception /quiet</code>. Parts: <code>dotnet</code>, <code>vigem</code>, <code>interception</code>, <code>app</code> (comma-separated). Exit code 0 = done, 3010 = restart Windows, 1 = failed, 2 = nothing done.</p>
+
+</main>
+<footer>P.E.M 0.1.5 beta</footer>
+</body>
+</html>

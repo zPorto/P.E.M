@@ -1,0 +1,6 @@
+<UserControl x:Class="CodKbmBridge.Views.MacroTimeline"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- One row per step: the bar shows when the controller input is pressed and for how long. -->
+    <Canvas x:Name="Root" Background="Transparent" ClipToBounds="True" MinHeight="40"/>
+</UserControl>

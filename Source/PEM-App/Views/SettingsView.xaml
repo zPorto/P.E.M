@@ -1,0 +1,407 @@
+<UserControl x:Class="CodKbmBridge.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+            <TextBlock Style="{StaticResource PageTitle}" Text="{DynamicResource S.Nav.Settings}"/>
+            <TextBlock Style="{StaticResource PageHint}" Text="{DynamicResource S.Settings.Hint}"/>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="16"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0">
+                    <!-- Requirements: drivers and files P.E.M needs -->
+                    <Border x:Name="RequirementsCard" Style="{StaticResource Card}" Margin="0,0,0,14" DataContext="{Binding Requirements}">
+                        <StackPanel>
+                            <DockPanel>
+                                <Border DockPanel.Dock="Right" CornerRadius="999" Padding="10,4" VerticalAlignment="Center"
+                                        ToolTip="{DynamicResource S.Tip.ReqState}">
+                                    <Border.Style>
+                                        <Style TargetType="Border">
+                                            <Setter Property="Background" Value="{StaticResource GoodDimBrush}"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsReady}" Value="False">
+                                                    <Setter Property="Background" Value="{StaticResource WarnDimBrush}"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Border.Style>
+                                    <TextBlock Text="{Binding ReadinessText}" FontSize="11" FontWeight="SemiBold">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Foreground" Value="{StaticResource GoodBrush}"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsReady}" Value="False">
+                                                        <Setter Property="Foreground" Value="{StaticResource WarnBrush}"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </Border>
+                                <StackPanel Orientation="Horizontal">
+                                    <Path Style="{StaticResource IconPathSmall}" Data="{StaticResource Icon.Check}" Margin="0,0,10,0"/>
+                                    <TextBlock Style="{StaticResource CardTitle}" Text="{DynamicResource S.Req.Title}"/>
+                                </StackPanel>
+                            </DockPanel>
+                            <TextBlock Style="{StaticResource CardHint}" Text="{DynamicResource S.Req.Hint}"/>
+
+                            <ItemsControl ItemsSource="{Binding Rows}" Margin="0,8,0,0">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border BorderBrush="{StaticResource DividerBrush}" BorderThickness="0,1,0,0" Padding="0,12,0,0" Margin="0,12,0,0">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+                                                <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Foreground="{StaticResource Fg0Brush}"/>
+                                                    <TextBlock Text="{Binding What}" Style="{StaticResource CardHint}" Margin="0,2,0,0"/>
+                                                    <TextBlock Text="{Binding Detail}" TextWrapping="Wrap" Foreground="{StaticResource WarnBrush}" Margin="0,4,0,0">
+                                                        <TextBlock.Style>
+                                                            <Style TargetType="TextBlock">
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding Detail}" Value="">
+                                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </TextBlock.Style>
+                                                    </TextBlock>
+                                                </StackPanel>
+                                                <StackPanel Grid.Column="1" HorizontalAlignment="Right">
+                                                    <Border CornerRadius="999" Padding="10,4" HorizontalAlignment="Right" ToolTip="{DynamicResource S.Tip.ReqState}">
+                                                        <Border.Style>
+                                                            <Style TargetType="Border">
+                                                                <Setter Property="Background" Value="{StaticResource GoodDimBrush}"/>
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding IsGood}" Value="False">
+                                                                        <Setter Property="Background" Value="{StaticResource WarnDimBrush}"/>
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </Border.Style>
+                                                        <TextBlock Text="{Binding StatusText}" FontSize="11" FontWeight="SemiBold">
+                                                            <TextBlock.Style>
+                                                                <Style TargetType="TextBlock">
+                                                                    <Setter Property="Foreground" Value="{StaticResource GoodBrush}"/>
+                                                                    <Style.Triggers>
+                                                                        <DataTrigger Binding="{Binding IsGood}" Value="False">
+                                                                            <Setter Property="Foreground" Value="{StaticResource WarnBrush}"/>
+                                                                        </DataTrigger>
+                                                                    </Style.Triggers>
+                                                                </Style>
+                                                            </TextBlock.Style>
+                                                        </TextBlock>
+                                                    </Border>
+                                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0">
+                                                        <Button Padding="10,5" FontSize="12"
+                                                                Visibility="{Binding CanInstall, Converter={StaticResource BoolToVisibility}}"
+                                                                Command="{Binding DataContext.InstallPartCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                                CommandParameter="{Binding}" ToolTip="{DynamicResource S.Tip.ReqInstall}">
+                                                            <StackPanel Orientation="Horizontal">
+                                                                <Path Style="{StaticResource IconPathSmall}" Data="{StaticResource Icon.Download}" Margin="0,0,6,0"/>
+                                                                <TextBlock Text="{DynamicResource S.Req.Install}"/>
+                                                            </StackPanel>
+                                                        </Button>
+                                                        <Button Style="{StaticResource DangerButton}" Padding="10,5" FontSize="12" Margin="6,0,0,0"
+                                                                Visibility="{Binding CanRemove, Converter={StaticResource BoolToVisibility}}"
+                                                                Command="{Binding DataContext.RemovePartCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                                CommandParameter="{Binding}" ToolTip="{DynamicResource S.Tip.ReqRemove}">
+                                                            <StackPanel Orientation="Horizontal">
+                                                                <Path Style="{StaticResource IconPathSmall}" Data="{StaticResource Icon.Trash}" Margin="0,0,6,0"/>
+                                                                <TextBlock Text="{DynamicResource S.Req.Remove}"/>
+                                                            </StackPanel>
+                                                        </Button>
+                                                    </StackPanel>
+                                                </StackPanel>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+
+                            <TextBlock Style="{StaticResource CardHint}" Text="{DynamicResource S.Req.NoInstaller}" Margin="0,14,0,0"
+                                       Foreground="{StaticResource WarnBrush}"
+                                       Visibility="{Binding InstallerMissing, Converter={StaticResource BoolToVisibility}}"/>
+                            <StackPanel Orientation="Horizontal" Margin="0,16,0,0" IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBool}}">
+                                <Button Command="{Binding CheckCommand}" ToolTip="{DynamicResource S.Tip.ReqCheck}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Path Style="{StaticResource IconPathSmall}" Data="{StaticResource Icon.Refresh}" Margin="0,0,8,0"/>
+                                        <TextBlock Text="{DynamicResource S.Req.Check}"/>
+                                    </StackPanel>
+                                </Button>
+                                <Button Command="{Binding OpenInstallerCommand}" Margin="8,0,0,0" ToolTip="{DynamicResource S.Tip.ReqOpenInstaller}"
+                                        IsEnabled="{Binding InstallerAvailable}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Path Style="{StaticResource IconPathSmall}" Data="{StaticResource Icon.Gear}" Margin="0,0,8,0"/>
+                                        <TextBlock Text="{DynamicResource S.Req.OpenInstaller}"/>
+                                    </StackPanel>
+                                </Button>
+                            </StackPanel>
+                            <TextBlock Text="{Binding BusyText}" Margin="0,10,0,0" Foreground="{StaticResource CyanBrush}" TextWrapping="Wrap"
+                                       Visibility="{Binding IsBusy, Converter={StaticResource BoolToVisibility}}"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- On / off -->
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <Path Style="{StaticResource IconPathSmall}" Data="{StaticResource Icon.Power}" Margin="0,0,10,0"/>
+                                <TextBlock Style="{StaticResource CardTitle}" Text="{DynamicResource S.Power.Title}"/>
+                            </StackPanel>
+                            <TextBlock Style="{StaticResource CardHint}" Text="{DynamicResource S.Power.Hint}"/>
+                            <DockPanel Margin="0,14,0,0">
+                                <Button DockPanel.Dock="Left" Style="{StaticResource PrimaryButton}" Command="{Binding ToggleActiveCommand}"
+                                        ToolTip="{DynamicResource S.Tip.Power}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Path Style="{StaticResource IconPathSmall}" Data="{StaticResource Icon.Power}" Margin="0,0,8,0"/>
+                                        <TextBlock Text="{Binding ActiveText}"/>
+                                    </StackPanel>
+                                </Button>
+                                <TextBlock Text="{Binding ArmedText}" VerticalAlignment="Center" Margin="14,0,0,0"
+                                           Foreground="{Binding Armed, Converter={StaticResource ArmedTextBrush}}" FontWeight="SemiBold"/>
+                            </DockPanel>
+                            <CheckBox IsChecked="{Binding ActivateOnStart}" Margin="0,14,0,0" ToolTip="{DynamicResource S.Tip.ActivateOnStart}">
+                                <StackPanel>
+                                    <TextBlock Text="{DynamicResource S.Power.OnStart}" FontWeight="SemiBold"/>
+                                    <TextBlock Style="{StaticResource CardHint}" Text="{DynamicResource S.Power.OnStartHint}"/>
+                                </StackPanel>
+                            </CheckBox>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Mouse -->
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <Path Style="{StaticResource IconPathSmall}" Data="{StaticResource Icon.Mouse}" Margin="0,0,10,0"/>
+                                <TextBlock Style="{StaticResource CardTitle}" Text="{DynamicResource S.Home.Mouse}"/>
+                            </StackPanel>
+                            <TextBlock Style="{StaticResource CardHint}" Text="{DynamicResource S.Home.MouseHint}"/>
+                            <DockPanel Margin="0,14,0,0">
+                                <Button DockPanel.Dock="Right" Style="{StaticResource IconButton}" Margin="8,0,0,0"
+                                        Command="{Binding RefreshMiceCommand}" ToolTip="{DynamicResource S.Tip.MouseRefresh}">
+                                    <Path Style="{StaticResource IconPathSmall}" Data="{StaticResource Icon.Refresh}"/>
+                                </Button>
+                                <ComboBox ItemsSource="{Binding Mice}" SelectedItem="{Binding SelectedMouse}" DisplayMemberPath="Display"
+                                          ToolTip="{DynamicResource S.Tip.Mouse}"/>
+                            </DockPanel>
+                            <TextBlock Text="{Binding MouseWarning}" TextWrapping="Wrap" Foreground="{StaticResource WarnBrush}" Margin="0,8,0,0">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding MouseWarning}" Value="">
+                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                            <Button HorizontalAlignment="Left" Margin="0,10,0,0" Command="{Binding FindMouseCommand}"
+                                    ToolTip="{DynamicResource S.Tip.FindMouse}">
+                                <StackPanel Orientation="Horizontal">
+                                    <Path Style="{StaticResource IconPathSmall}" Data="{StaticResource Icon.Target}" Margin="0,0,8,0"/>
+                                    <TextBlock Text="{DynamicResource S.FindMouse.Button}"/>
+                                </StackPanel>
+                            </Button>
+
+                            <Border Style="{StaticResource CardDivider}" Margin="0,18,0,14"/>
+                            <TextBlock Style="{StaticResource FieldLabel}" Text="{DynamicResource S.Rate.PollingTitle}"/>
+                            <TextBlock Style="{StaticResource CardHint}" Text="{DynamicResource S.Rate.PollingHint}" Margin="0,4,0,8"/>
+                            <ComboBox ItemsSource="{Binding PollingOptions}" SelectedItem="{Binding SelectedPolling}" HorizontalAlignment="Left"
+                                      MinWidth="240" ToolTip="{DynamicResource S.Tip.Polling}"/>
+
+                            <TextBlock Style="{StaticResource FieldLabel}" Text="{DynamicResource S.Rate.OutputTitle}" Margin="0,16,0,0"/>
+                            <TextBlock Style="{StaticResource CardHint}" Text="{DynamicResource S.Rate.OutputHint}" Margin="0,4,0,8"/>
+                            <ComboBox ItemsSource="{Binding OutputOptions}" SelectedItem="{Binding SelectedOutputRate}" HorizontalAlignment="Left"
+                                      MinWidth="240" ToolTip="{DynamicResource S.Tip.OutputRate}"/>
+
+                            <Border Background="{StaticResource Bg2Brush}" CornerRadius="8" Padding="12,8" Margin="0,12,0,0">
+                                <TextBlock Text="{Binding PollingStatusText}" TextWrapping="Wrap" Foreground="{StaticResource CyanBrush}"
+                                           FontFamily="Cascadia Mono, Consolas" FontSize="12"/>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Toggle key -->
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <Path Style="{StaticResource IconPathSmall}" Data="{StaticResource Icon.Keyboard}" Margin="0,0,10,0"/>
+                                <TextBlock Style="{StaticResource CardTitle}" Text="{DynamicResource S.Binds.Toggle}"/>
+                            </StackPanel>
+                            <TextBlock Style="{StaticResource CardHint}" Text="{DynamicResource S.Settings.ToggleHint}"/>
+                            <DockPanel Margin="0,14,0,0">
+                                <Button DockPanel.Dock="Right" Command="{Binding CaptureToggleKeyCommand}" ToolTip="{DynamicResource S.Tip.ToggleKey}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Path Style="{StaticResource IconPathSmall}" Data="{StaticResource Icon.Keyboard}" Margin="0,0,8,0"/>
+                                        <TextBlock Text="{DynamicResource S.Home.ChangeToggleKey}"/>
+                                    </StackPanel>
+                                </Button>
+                                <Border Background="{StaticResource Bg2Brush}" CornerRadius="8" Padding="14,8" HorizontalAlignment="Left"
+                                        ToolTip="{DynamicResource S.Tip.ToggleKeyCurrent}">
+                                    <TextBlock Text="{Binding ToggleKeyName}" FontFamily="Cascadia Mono, Consolas" FontWeight="Bold"
+                                               Foreground="{StaticResource CyanBrush}"/>
+                                </Border>
+                            </DockPanel>
+                            <CheckBox IsChecked="{Binding ArmSound}" Margin="0,14,0,0" ToolTip="{DynamicResource S.Tip.ArmSound}">
+                                <StackPanel>
+                                    <TextBlock Text="{DynamicResource S.Settings.ArmSound}" FontWeight="SemiBold"/>
+                                    <TextBlock Style="{StaticResource CardHint}" Text="{DynamicResource S.Settings.ArmSoundHint}"/>
+                                </StackPanel>
+                            </CheckBox>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Unbound keys -->
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource CardTitle}" Text="{DynamicResource S.Unbound.Title}"/>
+                            <TextBlock Style="{StaticResource CardHint}" Text="{DynamicResource S.Unbound.Hint}"/>
+                            <RadioButton GroupName="Unbound" Margin="0,12,0,0" IsChecked="{Binding BlockUnboundKeys}"
+                                         ToolTip="{DynamicResource S.Tip.UnboundBlock}">
+                                <StackPanel>
+                                    <TextBlock Text="{DynamicResource S.Unbound.Block}" FontWeight="SemiBold"/>
+                                    <TextBlock Style="{StaticResource CardHint}" Text="{DynamicResource S.Unbound.BlockHint}"/>
+                                </StackPanel>
+                            </RadioButton>
+                            <RadioButton GroupName="Unbound" Margin="0,10,0,0" IsChecked="{Binding PassUnboundKeys}"
+                                         ToolTip="{DynamicResource S.Tip.UnboundPass}">
+                                <StackPanel>
+                                    <TextBlock Text="{DynamicResource S.Unbound.Pass}" FontWeight="SemiBold"/>
+                                    <TextBlock Style="{StaticResource CardHint}" Text="{DynamicResource S.Unbound.PassHint}"/>
+                                </StackPanel>
+                            </RadioButton>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2">
+                    <!-- Language -->
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <Path Style="{StaticResource IconPathSmall}" Data="{StaticResource Icon.Globe}" Margin="0,0,10,0"/>
+                                <TextBlock Style="{StaticResource CardTitle}" Text="{DynamicResource S.Common.Language}"/>
+                            </StackPanel>
+                            <TextBlock Style="{StaticResource CardHint}" Text="{DynamicResource S.Settings.LanguageHint}"/>
+                            <ComboBox Margin="0,14,0,0" ItemsSource="{Binding Languages}" SelectedItem="{Binding SelectedLanguage, Mode=TwoWay}"
+                                      ToolTip="{DynamicResource S.Tip.Language}"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Guides -->
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <Path Style="{StaticResource IconPathSmall}" Data="{StaticResource Icon.Gamepad}" Margin="0,0,10,0"/>
+                                <TextBlock Style="{StaticResource CardTitle}" Text="{DynamicResource S.Settings.GuidesTitle}"/>
+                            </StackPanel>
+                            <TextBlock Style="{StaticResource CardHint}" Text="{DynamicResource S.Settings.GuideHint}"/>
+                            <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+                                <Button Style="{StaticResource PrimaryButton}" Command="{Binding ShowOptimalSettingsCommand}" ToolTip="{DynamicResource S.Tip.Guide}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Path Style="{StaticResource IconPathSmall}" Data="{StaticResource Icon.Info}" Margin="0,0,8,0"/>
+                                        <TextBlock Text="{DynamicResource S.Settings.OpenGuide}"/>
+                                    </StackPanel>
+                                </Button>
+                                <Button Margin="8,0,0,0" Command="{Binding OpenUserGuideCommand}" ToolTip="{DynamicResource S.Tip.UserGuide}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Path Style="{StaticResource IconPathSmall}" Data="{StaticResource Icon.Link}" Margin="0,0,8,0"/>
+                                        <TextBlock Text="{DynamicResource S.Settings.OpenUserGuide}"/>
+                                    </StackPanel>
+                                </Button>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Window and startup -->
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource CardTitle}" Text="{DynamicResource S.Settings.StartupTitle}"/>
+                            <CheckBox IsChecked="{Binding StartMinimizedToTray}" Margin="0,12,0,0" ToolTip="{DynamicResource S.Tip.StartTray}">
+                                <StackPanel>
+                                    <TextBlock Text="{DynamicResource S.Settings.StartTray}" FontWeight="SemiBold"/>
+                                    <TextBlock Style="{StaticResource CardHint}" Text="{DynamicResource S.Settings.StartTrayHint}"/>
+                                </StackPanel>
+                            </CheckBox>
+
+                            <TextBlock Style="{StaticResource FieldLabel}" Text="{DynamicResource S.Close.Title}" Margin="0,18,0,0"/>
+                            <RadioButton GroupName="CloseAction" Margin="0,8,0,0" IsChecked="{Binding IsCloseToTray}" ToolTip="{DynamicResource S.Tip.CloseTray}">
+                                <StackPanel>
+                                    <TextBlock Text="{DynamicResource S.Close.ToTray}" FontWeight="SemiBold"/>
+                                    <TextBlock Style="{StaticResource CardHint}" Text="{DynamicResource S.Close.ToTrayHint}"/>
+                                </StackPanel>
+                            </RadioButton>
+                            <CheckBox IsChecked="{Binding TrayNoticeOnClose}" Margin="30,8,0,0" IsEnabled="{Binding IsCloseToTray}"
+                                      ToolTip="{DynamicResource S.Tip.TrayNotice}" Content="{DynamicResource S.Close.ShowNotice}"/>
+                            <RadioButton GroupName="CloseAction" Margin="0,10,0,0" IsChecked="{Binding IsCloseExit}" ToolTip="{DynamicResource S.Tip.CloseExit}">
+                                <StackPanel>
+                                    <TextBlock Text="{DynamicResource S.Close.Exit}" FontWeight="SemiBold"/>
+                                    <TextBlock Style="{StaticResource CardHint}" Text="{DynamicResource S.Close.ExitHint}"/>
+                                </StackPanel>
+                            </RadioButton>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Files -->
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <Path Style="{StaticResource IconPathSmall}" Data="{StaticResource Icon.Folder}" Margin="0,0,10,0"/>
+                                <TextBlock Style="{StaticResource CardTitle}" Text="{DynamicResource S.Settings.FilesTitle}"/>
+                            </StackPanel>
+                            <TextBlock Style="{StaticResource CardHint}" Text="{DynamicResource S.Settings.FilesHint}"/>
+                            <WrapPanel Margin="0,14,0,0">
+                                <Button Command="{Binding OpenConfigFolderCommand}" Margin="0,0,8,0"
+                                        ToolTip="{DynamicResource S.Tip.OpenFolder}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Path Style="{StaticResource IconPathSmall}" Data="{StaticResource Icon.Folder}" Margin="0,0,8,0"/>
+                                        <TextBlock Text="{DynamicResource S.Settings.OpenFolder}"/>
+                                    </StackPanel>
+                                </Button>
+                                <Button Command="{Binding ReloadConfigFromDiskCommand}" ToolTip="{DynamicResource S.Tip.ReloadConfig}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Path Style="{StaticResource IconPathSmall}" Data="{StaticResource Icon.Refresh}" Margin="0,0,8,0"/>
+                                        <TextBlock Text="{DynamicResource S.Settings.ReloadConfig}"/>
+                                    </StackPanel>
+                                </Button>
+                            </WrapPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Advanced -->
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <Path Style="{StaticResource IconPathSmall}" Data="{StaticResource Icon.Sliders}" Margin="0,0,10,0"/>
+                                <TextBlock Style="{StaticResource CardTitle}" Text="{DynamicResource S.Advanced.Title}"/>
+                            </StackPanel>
+                            <TextBlock Style="{StaticResource CardHint}" Text="{DynamicResource S.Advanced.Hint}"/>
+                            <Button HorizontalAlignment="Left" Margin="0,14,0,0" Command="{Binding EditConfigJsonCommand}"
+                                    ToolTip="{DynamicResource S.Tip.EditJson}">
+                                <StackPanel Orientation="Horizontal">
+                                    <Path Style="{StaticResource IconPathSmall}" Data="{StaticResource Icon.Edit}" Margin="0,0,8,0"/>
+                                    <TextBlock Text="{DynamicResource S.Advanced.EditJson}"/>
+                                </StackPanel>
+                            </Button>
+                            <CheckBox IsChecked="{Binding DebugMode}" Margin="0,14,0,0" ToolTip="{DynamicResource S.Tip.DebugMode}">
+                                <StackPanel>
+                                    <TextBlock Text="{DynamicResource S.Advanced.Debug}" FontWeight="SemiBold"/>
+                                    <TextBlock Style="{StaticResource CardHint}" Text="{DynamicResource S.Advanced.DebugHint}"/>
+                                </StackPanel>
+                            </CheckBox>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

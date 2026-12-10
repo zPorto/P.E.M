@@ -1,0 +1,146 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:s="clr-namespace:System;assembly=System.Runtime">
+    <!-- English and Portuguese files must keep exactly the same keys. -->
+
+    <!-- Window -->
+    <s:String x:Key="S.Title">P.E.M Setup</s:String>
+    <s:String x:Key="S.Caption.Minimize">Minimize</s:String>
+    <s:String x:Key="S.Caption.Close">Close</s:String>
+    <s:String x:Key="S.Dlg.Ok">OK</s:String>
+    <s:String x:Key="S.Dlg.Cancel">Cancel</s:String>
+    <s:String x:Key="S.Tip.Version">Version of P.E.M this installer contains.</s:String>
+    <s:String x:Key="S.Tip.Lang">Language of this installer and the language P.E.M starts in. Both English and Portuguese are always installed; you can switch any time in P.E.M under Settings.</s:String>
+    <s:String x:Key="S.Intro">P.E.M needs a few free tools to work. Each item below can be turned on or off. "Uninstall everything" removes everything this installer added.</s:String>
+
+    <!-- Install location -->
+    <s:String x:Key="S.Path.Title">Install location</s:String>
+    <s:String x:Key="S.Path.Hint">P.E.M is copied to this folder. The default is right for most people.</s:String>
+    <s:String x:Key="S.Path.Browse">Browse…</s:String>
+    <s:String x:Key="S.Path.PickTitle">Choose where to install P.E.M</s:String>
+    <s:String x:Key="S.Tip.Path">Folder where P.E.M will be installed. You can type a path or use Browse.</s:String>
+    <s:String x:Key="S.Tip.Browse">Pick another folder. A PEM folder is created inside the folder you pick.</s:String>
+
+    <!-- Components -->
+    <s:String x:Key="S.Card.DotNet.Title">.NET 8 Desktop Runtime</s:String>
+    <s:String x:Key="S.Card.DotNet.Body">A free Microsoft component that P.E.M needs to run. Skipped if it is already installed. It is downloaded with winget, which comes with Windows 11.</s:String>
+    <s:String x:Key="S.Card.Vigem.Title">ViGEmBus · virtual controller driver</s:String>
+    <s:String x:Key="S.Card.Vigem.Body">A small signed driver that creates a virtual Xbox controller; the game reacts to it like a real one. Its own installer window opens: follow it to the end. DS4Windows also uses it, so it is kept on uninstall if DS4Windows is installed.</s:String>
+    <s:String x:Key="S.Card.Interception.Title">Interception · keyboard and mouse driver</s:String>
+    <s:String x:Key="S.Card.Interception.Body">A small driver that lets P.E.M read your mouse and keyboard before Windows does, so it can turn them into controller input. Windows must restart once after it is installed.</s:String>
+    <s:String x:Key="S.Card.App.Title">P.E.M</s:String>
+    <s:String x:Key="S.Card.App.Body">Copies P.E.M to the install location. Your profiles and settings live in %LOCALAPPDATA%\PEM and are kept when you update or uninstall.</s:String>
+    <s:String x:Key="S.Opt.InstallIfMissing">Install if missing</s:String>
+    <s:String x:Key="S.Opt.InstallIfMissingReboot">Install if missing (needs a restart)</s:String>
+    <s:String x:Key="S.Opt.InstallApp">Install or update P.E.M</s:String>
+    <s:String x:Key="S.Opt.StartMenu">Start menu shortcut</s:String>
+    <s:String x:Key="S.Opt.Desktop">Desktop shortcut</s:String>
+    <s:String x:Key="S.Tip.CbDotNet">Leave on. It is only installed when it is missing.</s:String>
+    <s:String x:Key="S.Tip.CbVigem">Leave on. Without it there is no virtual controller.</s:String>
+    <s:String x:Key="S.Tip.CbInterception">Leave on. Without it P.E.M cannot read your mouse and keyboard.</s:String>
+    <s:String x:Key="S.Tip.CbApp">Copies the program files. Running it again updates or repairs P.E.M; your settings are kept.</s:String>
+    <s:String x:Key="S.Tip.CbStartMenu">Adds P.E.M to the Start menu so you can open it from there.</s:String>
+    <s:String x:Key="S.Tip.CbDesktop">Adds a P.E.M icon to the desktop.</s:String>
+    <s:String x:Key="S.Tip.Status">Whether this item is already on this PC.</s:String>
+
+    <!-- Status -->
+    <s:String x:Key="S.Status.Checking">checking…</s:String>
+    <s:String x:Key="S.Status.Installed">installed</s:String>
+    <s:String x:Key="S.Status.Missing">missing</s:String>
+    <s:String x:Key="S.Status.NotInstalled">not installed</s:String>
+    <s:String x:Key="S.Status.InstalledVersion">installed · {0}</s:String>
+
+    <!-- Footer and buttons -->
+    <s:String x:Key="S.Log.Placeholder">Progress appears here. Full log: C:\ProgramData\PEM\Logs\setup.log</s:String>
+    <s:String x:Key="S.Tip.Log">What the installer is doing, step by step.</s:String>
+    <s:String x:Key="S.Footer">Each part has its own Install only this / Remove only this button. You can run this installer again later to update, repair or remove P.E.M.</s:String>
+    <s:String x:Key="S.Footer.Maintenance">This copy of the installer was kept with P.E.M. It can uninstall everything, or install and remove each driver and .NET one by one. To update or repair the program itself, run the PEMSetup.exe you downloaded.</s:String>
+    <s:String x:Key="S.Busy">Working, please wait…</s:String>
+    <s:String x:Key="S.Busy.Item">Installing {0}, please wait…</s:String>
+    <s:String x:Key="S.Btn.Rescan">Rescan</s:String>
+    <s:String x:Key="S.Btn.Uninstall">Uninstall everything</s:String>
+    <s:String x:Key="S.Btn.Install">Install</s:String>
+    <s:String x:Key="S.Btn.OpenPem">Open P.E.M</s:String>
+    <s:String x:Key="S.Btn.ClosePem">Close P.E.M</s:String>
+    <s:String x:Key="S.Tip.Rescan">Check again what is installed on this PC.</s:String>
+    <s:String x:Key="S.Tip.Uninstall">Remove P.E.M and the drivers this installer added. You will be asked to confirm first. P.E.M can also be removed from Windows Settings, Apps, Installed apps.</s:String>
+    <s:String x:Key="S.Tip.Install">Install the items that are switched on above.</s:String>
+
+    <!-- Messages -->
+    <s:String x:Key="S.Msg.AlreadyRunning">The P.E.M installer is already open. Look for its window on the taskbar.</s:String>
+    <s:String x:Key="S.Msg.AlreadyRunningTitle">Already running</s:String>
+    <s:String x:Key="S.Msg.Done">Done.</s:String>
+    <s:String x:Key="S.Msg.DoneReboot">Installation finished. Restart Windows to activate the Interception driver, then open P.E.M.</s:String>
+    <s:String x:Key="S.Msg.LaunchNow">Installation finished. Open P.E.M now?</s:String>
+    <s:String x:Key="S.Msg.UninstallConfirm" xml:space="preserve">This will:
+• remove P.E.M from {0}
+• uninstall the Interception driver
+• uninstall ViGEmBus (kept if DS4Windows is installed)
+
+Your settings, profiles and macros are kept unless you tick the box below. Continue?</s:String>
+    <s:String x:Key="S.Msg.UninstallConfirmKeep" xml:space="preserve">This will remove P.E.M from {0}. The ViGEmBus and Interception drivers are kept.
+
+Your settings, profiles and macros are kept unless you tick the box below. Continue?</s:String>
+    <s:String x:Key="S.Msg.UninstallDone">Uninstall finished. Restart Windows to fully remove the Interception driver.</s:String>
+    <s:String x:Key="S.Msg.UninstallDoneKeep">Uninstall finished. The drivers were kept.</s:String>
+    <s:String x:Key="S.Msg.PemRunning" xml:space="preserve">P.E.M is running and must be closed to continue.
+
+Close P.E.M now?</s:String>
+    <s:String x:Key="S.Msg.PemStillRunning">P.E.M is still running, so nothing was changed. Close it (tray icon, then Exit) and try again.</s:String>
+    <s:String x:Key="S.Msg.BadPath">That folder cannot be used. Choose a folder on a local drive, for example C:\Program Files\PEM.</s:String>
+    <s:String x:Key="S.Msg.PayloadMissing">The P.E.M program files were not found next to this installer. Extract the whole zip first, then run PEMSetup.exe from the extracted folder.</s:String>
+    <s:String x:Key="S.Msg.Error" xml:space="preserve">Something went wrong:
+{0}
+
+The log at the bottom has the details.</s:String>
+
+    <!-- Log lines -->
+    <s:String x:Key="S.Log.Error">ERROR: {0}</s:String>
+    <s:String x:Key="S.Log.Running">[{0}] running {1}</s:String>
+    <s:String x:Key="S.Log.Exit">[{0}] finished (code {1})</s:String>
+    <s:String x:Key="S.Log.NotFound">[{0}] installer not found ({1}). Put it in the assets folder next to PEMSetup.exe.</s:String>
+    <s:String x:Key="S.Log.StartFailed">[{0}] could not start</s:String>
+    <s:String x:Key="S.Log.Copied">P.E.M copied to {0}</s:String>
+    <s:String x:Key="S.Log.Removed">Removed P.E.M from {0}</s:String>
+    <s:String x:Key="S.Log.Registered">P.E.M added to the Windows list of installed apps</s:String>
+    <s:String x:Key="S.Log.KeptDrivers">Drivers kept (/keepdrivers).</s:String>
+    <s:String x:Key="S.Log.SkipVigem">DS4Windows is installed: keeping ViGEmBus so DS4Windows keeps working.</s:String>
+    <s:String x:Key="S.Log.DotNetWinget">.NET 8 Desktop Runtime: installing with winget…</s:String>
+    <s:String x:Key="S.Log.WingetMissing">winget is not available. Install the .NET 8 Desktop Runtime from https://dotnet.microsoft.com/download/dotnet/8.0</s:String>
+    <s:String x:Key="S.Log.Shortcut">Shortcut created: {0}</s:String>
+    <s:String x:Key="S.Log.ShortcutFailed">Could not create the shortcut: {0}</s:String>
+    <s:String x:Key="S.Log.Closed">P.E.M closed.</s:String>
+
+    <!-- v0.1.3 -->
+    <s:String x:Key="S.LangStep.Step">Step 1 of 2</s:String>
+    <s:String x:Key="S.LangStep.Body">Choose the language P.E.M will use. It becomes P.E.M's default language, and this installer and the user guide switch to it too.</s:String>
+    <s:String x:Key="S.LangStep.Note">English and Portuguese are both always installed. You can switch at any time in P.E.M under Settings › Language.</s:String>
+    <s:String x:Key="S.LangStep.Continue">Continue</s:String>
+    <s:String x:Key="S.Log.Language">Language: {0}</s:String>
+    <s:String x:Key="S.Log.MacroDir">Macro folder ready: {0}</s:String>
+    <s:String x:Key="S.Log.KeptUserData">Settings, profiles and macros were kept.</s:String>
+    <s:String x:Key="S.GuideShortcut">P.E.M user guide</s:String>
+    <s:String x:Key="S.Uninst.RemoveData">Also delete my settings, profiles and macros ({0} and {1})</s:String>
+    <s:String x:Key="S.Tip.RemoveData">Leave it off to keep everything for a later reinstall. A macro folder you chose yourself somewhere else is never deleted.</s:String>
+    <!-- one part at a time -->
+    <s:String x:Key="S.Btn.ItemInstall">Install only this</s:String>
+    <s:String x:Key="S.Btn.ItemRepair">Repair / update</s:String>
+    <s:String x:Key="S.Btn.ItemRemove">Remove only this</s:String>
+    <s:String x:Key="S.Tip.ItemInstall">Installs only this part now. Nothing else is changed.</s:String>
+    <s:String x:Key="S.Tip.ItemRepair">Copies P.E.M's program files again (repair or update). Settings, profiles and macros are kept.</s:String>
+    <s:String x:Key="S.Tip.ItemRemove">Removes only this part. A warning first explains what stops working without it.</s:String>
+    <s:String x:Key="S.Tip.ItemUnavailable">This copy of the installer cannot install this part. Run the PEMSetup.exe from the P.E.M download.</s:String>
+    <s:String x:Key="S.Busy.Removing">Removing {0}, please wait…</s:String>
+    <s:String x:Key="S.Remove.DotNet" xml:space="preserve">Remove the .NET 8 Desktop Runtime?&#x0a;&#x0a;P.E.M cannot start without it, and other programs on this PC may need it too. Every .NET 8 Desktop Runtime version (x64) is removed. This installer does not need it.</s:String>
+    <s:String x:Key="S.Remove.Vigem" xml:space="preserve">Remove the ViGEmBus driver?&#x0a;&#x0a;P.E.M cannot create its virtual controller without it. Other controller tools (for example DS4Windows or emulators) may use it too.</s:String>
+    <s:String x:Key="S.Remove.VigemDs4">DS4Windows is installed on this PC and stops working without ViGEmBus.</s:String>
+    <s:String x:Key="S.Remove.Interception" xml:space="preserve">Remove the Interception driver?&#x0a;&#x0a;P.E.M cannot read the mouse and keyboard without it, and other programs that use Interception stop working too. Windows must restart to finish.</s:String>
+    <s:String x:Key="S.Remove.App" xml:space="preserve">Remove the P.E.M program from {0}?&#x0a;&#x0a;The drivers and .NET stay installed; remove them one by one if you want.</s:String>
+    <s:String x:Key="S.Msg.ItemDone">{0}: done.</s:String>
+    <s:String x:Key="S.Msg.ItemDoneReboot">{0}: done. Restart Windows to finish.</s:String>
+    <s:String x:Key="S.Msg.ItemFailed" xml:space="preserve">Not finished: {0}.&#x0a;&#x0a;The details are in the log at the bottom of this window and in {1}.</s:String>
+    <s:String x:Key="S.Msg.AppRemovedClose">P.E.M was removed. Close this installer now? Keep it open to remove the drivers or .NET too.</s:String>
+    <s:String x:Key="S.Msg.BadOnly">/only= must list one or more of: dotnet, vigem, interception, app.</s:String>
+    <s:String x:Key="S.Log.NoEntry">{0}: nothing to remove was found.</s:String>
+    <s:String x:Key="S.Dlg.Close">Close</s:String>
+</ResourceDictionary>

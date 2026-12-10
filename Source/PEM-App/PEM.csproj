@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <Platforms>x64</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\pem.ico</ApplicationIcon>
+    <RootNamespace>CodKbmBridge</RootNamespace>
+    <AssemblyName>PEM</AssemblyName>
+    <StartupObject>CodKbmBridge.Program</StartupObject>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <NeutralLanguage>en</NeutralLanguage>
+    <Product>P.E.M</Product>
+    <Company>Porto</Company>
+    <Copyright>Porto</Copyright>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.3.2" />
+    <PackageReference Include="Nefarius.ViGEm.Client" Version="1.21.256" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\pem.ico" />
+    <Resource Include="Assets\controller-xbox.png" />
+    <Resource Include="Assets\controller-playstation.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Guide\*.html" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

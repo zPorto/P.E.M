@@ -1,0 +1,367 @@
+<local:PemWindow x:Class="PEMSetup.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:PEMSetup"
+        Title="{DynamicResource S.Title}"
+        Height="860" Width="920" MinHeight="620" MinWidth="780"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="CanResize">
+    <local:PemWindow.Resources>
+        <Style x:Key="LangChoice" TargetType="RadioButton">
+            <Setter Property="Foreground" Value="{StaticResource Fg1}"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="Bd" CornerRadius="10" Padding="16,14" Background="{StaticResource Bg2}"
+                                BorderBrush="{StaticResource Divider}" BorderThickness="1.5">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
+                                              TextElement.Foreground="{TemplateBinding Foreground}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource Cyan}"/>
+                                <Setter Property="Foreground" Value="{StaticResource Fg0}"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{StaticResource Accent}"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource Accent}"/>
+                                <Setter Property="Foreground" Value="White"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </local:PemWindow.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header: setup logo + version, language on the right -->
+        <Border Grid.Row="0" Padding="28,20,28,18" Background="{StaticResource Bg0}"
+                BorderBrush="{StaticResource Divider}" BorderThickness="0,0,0,1">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Path Style="{StaticResource IconPathSmall}" Data="{StaticResource Icon.Globe}" Stroke="{StaticResource Fg2}" Margin="0,0,8,0"/>
+                    <Border Background="{StaticResource Bg2}" BorderBrush="{StaticResource Divider}" BorderThickness="1"
+                            CornerRadius="999" Padding="3" ToolTip="{DynamicResource S.Tip.Lang}">
+                        <StackPanel Orientation="Horizontal">
+                            <RadioButton x:Name="LangEn" GroupName="Lang" Style="{StaticResource Segment}" Content="English" Checked="Lang_Checked"/>
+                            <RadioButton x:Name="LangPt" GroupName="Lang" Style="{StaticResource Segment}" Content="Português" Checked="Lang_Checked"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Image Source="{StaticResource SetupLogo}" Height="34" RenderOptions.BitmapScalingMode="HighQuality"/>
+                    <Border VerticalAlignment="Center" Margin="16,0,0,0" Background="{StaticResource Bg2}"
+                            BorderBrush="{StaticResource Divider}" BorderThickness="1" CornerRadius="999" Padding="12,5"
+                            ToolTip="{DynamicResource S.Tip.Version}">
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse Width="8" Height="8" Fill="{StaticResource Good}" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="VersionText" Margin="8,0,0,0" FontSize="11" FontWeight="SemiBold"
+                                       Foreground="{StaticResource Fg1}" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- Body -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="28,20,22,0">
+            <StackPanel Margin="0,0,6,0">
+                <TextBlock TextWrapping="Wrap" Foreground="{StaticResource Fg1}" FontSize="13" Margin="0,0,0,18"
+                           Text="{DynamicResource S.Intro}"/>
+
+                <!-- Install location -->
+                <Border Style="{StaticResource Card}">
+                    <DockPanel>
+                        <Border DockPanel.Dock="Left" Style="{StaticResource IconBadge}">
+                            <Path Style="{StaticResource IconPath}" Data="{StaticResource Icon.Folder}" HorizontalAlignment="Center"/>
+                        </Border>
+                        <StackPanel Margin="16,0,0,0">
+                            <TextBlock Text="{DynamicResource S.Path.Title}" FontWeight="SemiBold" FontSize="15" Foreground="{StaticResource Fg0}"/>
+                            <TextBlock Text="{DynamicResource S.Path.Hint}" Margin="0,6,0,12" TextWrapping="Wrap" Foreground="{StaticResource Fg1}"/>
+                            <DockPanel>
+                                <Button x:Name="BtnBrowse" DockPanel.Dock="Right" Margin="10,0,0,0" Click="Browse_Click" ToolTip="{DynamicResource S.Tip.Browse}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Path Style="{StaticResource IconPathSmall}" Data="{StaticResource Icon.Folder}" Margin="0,0,8,0"/>
+                                        <TextBlock Text="{DynamicResource S.Path.Browse}"/>
+                                    </StackPanel>
+                                </Button>
+                                <TextBox x:Name="PathBox" LostFocus="PathBox_LostFocus" ToolTip="{DynamicResource S.Tip.Path}"/>
+                            </DockPanel>
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+
+                    <Border Style="{StaticResource Card}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <Border Grid.Column="0" Style="{StaticResource IconBadge}">
+                                <Path Style="{StaticResource IconPath}" Data="{StaticResource Icon.Package}" HorizontalAlignment="Center"/>
+                            </Border>
+                            <StackPanel Grid.Column="1" Margin="16,0,16,0">
+                                <TextBlock Text="{DynamicResource S.Card.DotNet.Title}" FontWeight="SemiBold" FontSize="15" Foreground="{StaticResource Fg0}"/>
+                                <TextBlock Text="{DynamicResource S.Card.DotNet.Body}" Margin="0,6,0,14" TextWrapping="Wrap" Foreground="{StaticResource Fg1}"/>
+                                <CheckBox x:Name="CbDotNet" Content="{DynamicResource S.Opt.InstallIfMissing}" IsChecked="True"
+                                          ToolTip="{DynamicResource S.Tip.CbDotNet}"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+                                    <Button x:Name="BtnDotNetAdd" Tag="dotnet" Click="ItemInstall_Click" Padding="12,6" FontSize="12"
+                                            ToolTip="{DynamicResource S.Tip.ItemInstall}">
+                                        <StackPanel Orientation="Horizontal">
+                                            <Path Style="{StaticResource IconPathSmall}" Data="{StaticResource Icon.Download}" Margin="0,0,8,0"/>
+                                            <TextBlock Text="{DynamicResource S.Btn.ItemInstall}"/>
+                                        </StackPanel>
+                                    </Button>
+                                    <Button x:Name="BtnDotNetRemove" Tag="dotnet" Click="ItemRemove_Click" Style="{StaticResource DangerButton}"
+                                            Padding="12,6" FontSize="12" Margin="8,0,0,0" Visibility="Collapsed"
+                                            ToolTip="{DynamicResource S.Tip.ItemRemove}">
+                                        <StackPanel Orientation="Horizontal">
+                                            <Path Style="{StaticResource IconPathSmall}" Data="{StaticResource Icon.Trash}" Margin="0,0,8,0"/>
+                                            <TextBlock Text="{DynamicResource S.Btn.ItemRemove}"/>
+                                        </StackPanel>
+                                    </Button>
+                                </StackPanel>
+                            </StackPanel>
+                            <Border x:Name="PillDotNet" Grid.Column="2" VerticalAlignment="Top" Background="{StaticResource Bg3}"
+                                    CornerRadius="999" Padding="10,4" ToolTip="{DynamicResource S.Tip.Status}">
+                                <StackPanel Orientation="Horizontal">
+                                    <Ellipse x:Name="DotDotNet" Width="8" Height="8" Fill="{StaticResource Fg2}" VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="LblDotNet" Text="{DynamicResource S.Status.Checking}" Foreground="{StaticResource Fg1}"
+                                               FontSize="11" FontWeight="SemiBold" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </Border>
+
+                    <Border Style="{StaticResource Card}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <Border Grid.Column="0" Style="{StaticResource IconBadge}">
+                                <Path Style="{StaticResource IconPath}" Data="{StaticResource Icon.Gamepad}" HorizontalAlignment="Center"/>
+                            </Border>
+                            <StackPanel Grid.Column="1" Margin="16,0,16,0">
+                                <TextBlock Text="{DynamicResource S.Card.Vigem.Title}" FontWeight="SemiBold" FontSize="15" Foreground="{StaticResource Fg0}"/>
+                                <TextBlock Text="{DynamicResource S.Card.Vigem.Body}" Margin="0,6,0,14" TextWrapping="Wrap" Foreground="{StaticResource Fg1}"/>
+                                <CheckBox x:Name="CbVigem" Content="{DynamicResource S.Opt.InstallIfMissing}" IsChecked="True"
+                                          ToolTip="{DynamicResource S.Tip.CbVigem}"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+                                    <Button x:Name="BtnVigemAdd" Tag="vigem" Click="ItemInstall_Click" Padding="12,6" FontSize="12"
+                                            ToolTip="{DynamicResource S.Tip.ItemInstall}">
+                                        <StackPanel Orientation="Horizontal">
+                                            <Path Style="{StaticResource IconPathSmall}" Data="{StaticResource Icon.Download}" Margin="0,0,8,0"/>
+                                            <TextBlock Text="{DynamicResource S.Btn.ItemInstall}"/>
+                                        </StackPanel>
+                                    </Button>
+                                    <Button x:Name="BtnVigemRemove" Tag="vigem" Click="ItemRemove_Click" Style="{StaticResource DangerButton}"
+                                            Padding="12,6" FontSize="12" Margin="8,0,0,0" Visibility="Collapsed"
+                                            ToolTip="{DynamicResource S.Tip.ItemRemove}">
+                                        <StackPanel Orientation="Horizontal">
+                                            <Path Style="{StaticResource IconPathSmall}" Data="{StaticResource Icon.Trash}" Margin="0,0,8,0"/>
+                                            <TextBlock Text="{DynamicResource S.Btn.ItemRemove}"/>
+                                        </StackPanel>
+                                    </Button>
+                                </StackPanel>
+                            </StackPanel>
+                            <Border x:Name="PillVigem" Grid.Column="2" VerticalAlignment="Top" Background="{StaticResource Bg3}"
+                                    CornerRadius="999" Padding="10,4" ToolTip="{DynamicResource S.Tip.Status}">
+                                <StackPanel Orientation="Horizontal">
+                                    <Ellipse x:Name="DotVigem" Width="8" Height="8" Fill="{StaticResource Fg2}" VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="LblVigem" Text="{DynamicResource S.Status.Checking}" Foreground="{StaticResource Fg1}"
+                                               FontSize="11" FontWeight="SemiBold" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </Border>
+
+                    <Border Style="{StaticResource Card}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <Border Grid.Column="0" Style="{StaticResource IconBadge}">
+                                <Path Style="{StaticResource IconPath}" Data="{StaticResource Icon.Mouse}" HorizontalAlignment="Center"/>
+                            </Border>
+                            <StackPanel Grid.Column="1" Margin="16,0,16,0">
+                                <TextBlock Text="{DynamicResource S.Card.Interception.Title}" FontWeight="SemiBold" FontSize="15" Foreground="{StaticResource Fg0}"/>
+                                <TextBlock Text="{DynamicResource S.Card.Interception.Body}" Margin="0,6,0,14" TextWrapping="Wrap" Foreground="{StaticResource Fg1}"/>
+                                <CheckBox x:Name="CbInterception" Content="{DynamicResource S.Opt.InstallIfMissingReboot}" IsChecked="True"
+                                          ToolTip="{DynamicResource S.Tip.CbInterception}"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+                                    <Button x:Name="BtnInterceptionAdd" Tag="interception" Click="ItemInstall_Click" Padding="12,6" FontSize="12"
+                                            ToolTip="{DynamicResource S.Tip.ItemInstall}">
+                                        <StackPanel Orientation="Horizontal">
+                                            <Path Style="{StaticResource IconPathSmall}" Data="{StaticResource Icon.Download}" Margin="0,0,8,0"/>
+                                            <TextBlock Text="{DynamicResource S.Btn.ItemInstall}"/>
+                                        </StackPanel>
+                                    </Button>
+                                    <Button x:Name="BtnInterceptionRemove" Tag="interception" Click="ItemRemove_Click" Style="{StaticResource DangerButton}"
+                                            Padding="12,6" FontSize="12" Margin="8,0,0,0" Visibility="Collapsed"
+                                            ToolTip="{DynamicResource S.Tip.ItemRemove}">
+                                        <StackPanel Orientation="Horizontal">
+                                            <Path Style="{StaticResource IconPathSmall}" Data="{StaticResource Icon.Trash}" Margin="0,0,8,0"/>
+                                            <TextBlock Text="{DynamicResource S.Btn.ItemRemove}"/>
+                                        </StackPanel>
+                                    </Button>
+                                </StackPanel>
+                            </StackPanel>
+                            <Border x:Name="PillInterception" Grid.Column="2" VerticalAlignment="Top" Background="{StaticResource Bg3}"
+                                    CornerRadius="999" Padding="10,4" ToolTip="{DynamicResource S.Tip.Status}">
+                                <StackPanel Orientation="Horizontal">
+                                    <Ellipse x:Name="DotInterception" Width="8" Height="8" Fill="{StaticResource Fg2}" VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="LblInterception" Text="{DynamicResource S.Status.Checking}" Foreground="{StaticResource Fg1}"
+                                               FontSize="11" FontWeight="SemiBold" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </Border>
+
+                    <Border Style="{StaticResource Card}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <Border Grid.Column="0" Style="{StaticResource IconBadge}">
+                                <Path Style="{StaticResource IconPath}" Data="{StaticResource Icon.App}" HorizontalAlignment="Center"/>
+                            </Border>
+                            <StackPanel Grid.Column="1" Margin="16,0,16,0">
+                                <TextBlock Text="{DynamicResource S.Card.App.Title}" FontWeight="SemiBold" FontSize="15" Foreground="{StaticResource Fg0}"/>
+                                <TextBlock Text="{DynamicResource S.Card.App.Body}" Margin="0,6,0,14" TextWrapping="Wrap" Foreground="{StaticResource Fg1}"/>
+                                <CheckBox x:Name="CbApp" Content="{DynamicResource S.Opt.InstallApp}" IsChecked="True"
+                                          ToolTip="{DynamicResource S.Tip.CbApp}"/>
+                                <StackPanel Margin="30,10,0,0" IsEnabled="{Binding IsChecked, ElementName=CbApp}">
+                                <CheckBox x:Name="CbStartMenu" Content="{DynamicResource S.Opt.StartMenu}" IsChecked="True"
+                                          ToolTip="{DynamicResource S.Tip.CbStartMenu}"/>
+                                <CheckBox x:Name="CbDesktop" Content="{DynamicResource S.Opt.Desktop}" IsChecked="False" Margin="0,8,0,0"
+                                          ToolTip="{DynamicResource S.Tip.CbDesktop}"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+                                    <Button x:Name="BtnAppAdd" Tag="app" Click="ItemInstall_Click" Padding="12,6" FontSize="12"
+                                            ToolTip="{DynamicResource S.Tip.ItemInstall}">
+                                        <StackPanel Orientation="Horizontal">
+                                            <Path Style="{StaticResource IconPathSmall}" Data="{StaticResource Icon.Download}" Margin="0,0,8,0"/>
+                                            <TextBlock x:Name="TxtAppAdd" Text="{DynamicResource S.Btn.ItemInstall}"/>
+                                        </StackPanel>
+                                    </Button>
+                                    <Button x:Name="BtnAppRemove" Tag="app" Click="ItemRemove_Click" Style="{StaticResource DangerButton}"
+                                            Padding="12,6" FontSize="12" Margin="8,0,0,0" Visibility="Collapsed"
+                                            ToolTip="{DynamicResource S.Tip.ItemRemove}">
+                                        <StackPanel Orientation="Horizontal">
+                                            <Path Style="{StaticResource IconPathSmall}" Data="{StaticResource Icon.Trash}" Margin="0,0,8,0"/>
+                                            <TextBlock Text="{DynamicResource S.Btn.ItemRemove}"/>
+                                        </StackPanel>
+                                    </Button>
+                                </StackPanel>
+                            </StackPanel>
+                            <Border x:Name="PillApp" Grid.Column="2" VerticalAlignment="Top" Background="{StaticResource Bg3}"
+                                    CornerRadius="999" Padding="10,4" ToolTip="{DynamicResource S.Tip.Status}">
+                                <StackPanel Orientation="Horizontal">
+                                    <Ellipse x:Name="DotApp" Width="8" Height="8" Fill="{StaticResource Fg2}" VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="LblApp" Text="{DynamicResource S.Status.Checking}" Foreground="{StaticResource Fg1}"
+                                               FontSize="11" FontWeight="SemiBold" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </Border>
+
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Progress log -->
+        <Border Grid.Row="2" Margin="28,12,28,0" Background="{StaticResource Bg1}" BorderBrush="{StaticResource Divider}"
+                BorderThickness="1" CornerRadius="10" Padding="14" ToolTip="{DynamicResource S.Tip.Log}">
+            <ScrollViewer x:Name="LogScroll" VerticalScrollBarVisibility="Auto" Height="92">
+                <TextBlock x:Name="LogBlock" Text="{DynamicResource S.Log.Placeholder}" Foreground="{StaticResource Fg1}"
+                           FontFamily="Consolas" FontSize="12" TextWrapping="Wrap"/>
+            </ScrollViewer>
+        </Border>
+
+        <!-- Footer -->
+        <Grid Grid.Row="3" Margin="28,14,28,20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <ProgressBar x:Name="Busy" Grid.Row="0" Grid.ColumnSpan="2" IsIndeterminate="True" Visibility="Hidden" Margin="0,0,0,12"/>
+            <TextBlock x:Name="FooterText" Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" Foreground="{StaticResource Fg2}"
+                       FontSize="12" TextWrapping="Wrap" Margin="0,0,16,0" Text="{DynamicResource S.Footer}"/>
+            <StackPanel x:Name="Buttons" Grid.Row="1" Grid.Column="1" Orientation="Horizontal">
+                <Button x:Name="BtnRescan" Click="Rescan_Click" ToolTip="{DynamicResource S.Tip.Rescan}">
+                    <StackPanel Orientation="Horizontal">
+                        <Path Style="{StaticResource IconPathSmall}" Data="{StaticResource Icon.Refresh}" Margin="0,0,8,0"/>
+                        <TextBlock Text="{DynamicResource S.Btn.Rescan}"/>
+                    </StackPanel>
+                </Button>
+                <Button x:Name="BtnUninstall" Click="Uninstall_Click" Style="{StaticResource DangerButton}" Margin="10,0,0,0" MinWidth="170"
+                        ToolTip="{DynamicResource S.Tip.Uninstall}">
+                    <StackPanel Orientation="Horizontal">
+                        <Path Style="{StaticResource IconPathSmall}" Data="{StaticResource Icon.Trash}" Margin="0,0,8,0"/>
+                        <TextBlock Text="{DynamicResource S.Btn.Uninstall}"/>
+                    </StackPanel>
+                </Button>
+                <Button x:Name="BtnInstall" Click="Install_Click" Style="{StaticResource Primary}" Margin="10,0,0,0" MinWidth="150"
+                        ToolTip="{DynamicResource S.Tip.Install}">
+                    <StackPanel Orientation="Horizontal">
+                        <Path Style="{StaticResource IconPathSmall}" Data="{StaticResource Icon.Download}" Margin="0,0,8,0"/>
+                        <TextBlock Text="{DynamicResource S.Btn.Install}"/>
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+        </Grid>
+
+        <!-- Step 1: language. Covers the window until a language is confirmed. -->
+        <Grid x:Name="LangStep" Grid.RowSpan="4" Background="{StaticResource Bg0}" Visibility="Collapsed">
+            <Border Style="{StaticResource Card}" MaxWidth="600" VerticalAlignment="Center" HorizontalAlignment="Center" Padding="32,28">
+                <StackPanel>
+                    <Image Source="{StaticResource SetupLogo}" Height="34" HorizontalAlignment="Left" RenderOptions.BitmapScalingMode="HighQuality"/>
+                    <TextBlock Margin="0,22,0,0" FontSize="20" FontWeight="SemiBold" Foreground="{StaticResource Fg0}" Text="Language · Idioma"/>
+                    <TextBlock Margin="0,4,0,0" Foreground="{StaticResource Fg2}" Text="{DynamicResource S.LangStep.Step}"/>
+                    <TextBlock Margin="0,14,0,0" TextWrapping="Wrap" Foreground="{StaticResource Fg1}" LineHeight="20"
+                               Text="{DynamicResource S.LangStep.Body}"/>
+                    <UniformGrid Columns="2" Margin="0,20,0,0">
+                        <RadioButton x:Name="StepEn" GroupName="LangStep" Style="{StaticResource LangChoice}" Margin="0,0,6,0"
+                                     Checked="StepLang_Checked" HorizontalContentAlignment="Center">
+                            <StackPanel>
+                                <TextBlock Text="English" FontSize="15" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                                <TextBlock Text="P.E.M in English" FontSize="11" Opacity="0.75" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </RadioButton>
+                        <RadioButton x:Name="StepPt" GroupName="LangStep" Style="{StaticResource LangChoice}" Margin="6,0,0,0"
+                                     Checked="StepLang_Checked" HorizontalContentAlignment="Center">
+                            <StackPanel>
+                                <TextBlock Text="Português (Brasil)" FontSize="15" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                                <TextBlock Text="P.E.M em português" FontSize="11" Opacity="0.75" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </RadioButton>
+                    </UniformGrid>
+                    <TextBlock Margin="0,16,0,0" TextWrapping="Wrap" Foreground="{StaticResource Fg2}" FontSize="12"
+                               Text="{DynamicResource S.LangStep.Note}"/>
+                    <Button Style="{StaticResource Primary}" HorizontalAlignment="Right" MinWidth="150" Margin="0,22,0,0"
+                            Click="StepContinue_Click" IsDefault="True" Content="{DynamicResource S.LangStep.Continue}"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</local:PemWindow>

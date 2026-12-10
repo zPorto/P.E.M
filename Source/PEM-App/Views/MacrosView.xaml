@@ -1,0 +1,378 @@
+<UserControl x:Class="CodKbmBridge.Views.MacrosView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:v="clr-namespace:CodKbmBridge.Views"
+             x:Name="Page">
+    <UserControl.Resources>
+        <Style x:Key="NumBox" TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+            <Setter Property="Width" Value="72"/>
+            <Setter Property="TextAlignment" Value="Right"/>
+            <Setter Property="FontFamily" Value="Cascadia Mono, Consolas"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style x:Key="Unit" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource Fg2Brush}"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="6,0,14,0"/>
+        </Style>
+        <Style x:Key="Label" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource Fg1Brush}"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,0,8,0"/>
+        </Style>
+        <Style x:Key="Dimmable" TargetType="FrameworkElement">
+            <Style.Triggers>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Opacity" Value="0.4"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="320"/>
+            <ColumnDefinition Width="16"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Grid.Row="0" Grid.ColumnSpan="3">
+            <TextBlock Style="{StaticResource PageTitle}" Text="{DynamicResource S.Nav.Macros}"/>
+            <TextBlock Style="{StaticResource PageHint}" Text="{DynamicResource S.Macros.Hint}"/>
+        </StackPanel>
+
+        <!-- ============ macro list + folder ============ -->
+        <DockPanel Grid.Row="1" Grid.Column="0">
+            <!-- folder -->
+            <Border DockPanel.Dock="Bottom" Style="{StaticResource Card}" Margin="0,14,0,0">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <Path Style="{StaticResource IconPathSmall}" Data="{StaticResource Icon.Folder}" Margin="0,0,10,0"/>
+                        <TextBlock Style="{StaticResource CardTitle}" Text="{DynamicResource S.MacroFolder.Title}"/>
+                        <ContentControl Style="{StaticResource HelpDot}" ToolTip="{DynamicResource S.Tip.MacroFolder}"/>
+                    </StackPanel>
+                    <TextBox x:Name="FolderText" IsReadOnly="True" Margin="0,10,0,0" FontFamily="Cascadia Mono, Consolas" FontSize="11"
+                             ToolTip="{DynamicResource S.Tip.MacroFolder}"/>
+                    <WrapPanel Margin="0,8,0,0">
+                        <Button Click="OpenFolder_Click" Margin="0,0,6,6" ToolTip="{DynamicResource S.Tip.MacroFolderOpen}">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Style="{StaticResource IconPathSmall}" Data="{StaticResource Icon.Folder}" Margin="0,0,6,0"/>
+                                <TextBlock Text="{DynamicResource S.MacroFolder.Open}"/>
+                            </StackPanel>
+                        </Button>
+                        <Button Click="ChangeFolder_Click" Margin="0,0,6,6" ToolTip="{DynamicResource S.Tip.MacroFolderChange}"
+                                Content="{DynamicResource S.MacroFolder.Change}"/>
+                        <Button Click="DefaultFolder_Click" Margin="0,0,6,6" ToolTip="{DynamicResource S.Tip.MacroFolderDefault}"
+                                Content="{DynamicResource S.MacroFolder.Default}"/>
+                        <Button Click="Reload_Click" Margin="0,0,6,6" ToolTip="{DynamicResource S.Tip.MacroFolderReload}">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Style="{StaticResource IconPathSmall}" Data="{StaticResource Icon.Refresh}" Margin="0,0,6,0"/>
+                                <TextBlock Text="{DynamicResource S.MacroFolder.Reload}"/>
+                            </StackPanel>
+                        </Button>
+                    </WrapPanel>
+                    <TextBlock x:Name="LoadErrorsText" TextWrapping="Wrap" Foreground="{StaticResource WarnBrush}" FontSize="12"
+                               Visibility="Collapsed" Margin="0,4,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,10">
+                        <TextBlock Style="{StaticResource CardTitle}" Text="{DynamicResource S.Macros.ListTitle}"/>
+                        <ContentControl Style="{StaticResource HelpDot}" ToolTip="{DynamicResource S.Tip.MacroList}"/>
+                    </StackPanel>
+                    <UniformGrid DockPanel.Dock="Bottom" Columns="2" Margin="0,10,0,0">
+                        <Button Style="{StaticResource PrimaryButton}" Click="New_Click" Margin="0,0,4,8" ToolTip="{DynamicResource S.Tip.MacroNew}">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Style="{StaticResource IconPathSmall}" Data="{StaticResource Icon.Plus}" Margin="0,0,6,0"/>
+                                <TextBlock Text="{DynamicResource S.Macros.New}"/>
+                            </StackPanel>
+                        </Button>
+                        <Button Click="Duplicate_Click" Margin="4,0,0,8" ToolTip="{DynamicResource S.Tip.MacroDuplicate}">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Style="{StaticResource IconPathSmall}" Data="{StaticResource Icon.Copy}" Margin="0,0,6,0"/>
+                                <TextBlock Text="{DynamicResource S.Macros.Duplicate}"/>
+                            </StackPanel>
+                        </Button>
+                        <Button Click="Import_Click" Margin="0,0,4,8" ToolTip="{DynamicResource S.Tip.MacroImport}">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Style="{StaticResource IconPathSmall}" Data="{StaticResource Icon.Upload}" Margin="0,0,6,0"/>
+                                <TextBlock Text="{DynamicResource S.Macros.Import}"/>
+                            </StackPanel>
+                        </Button>
+                        <Button Click="Export_Click" Margin="4,0,0,8" ToolTip="{DynamicResource S.Tip.MacroExport}">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Style="{StaticResource IconPathSmall}" Data="{StaticResource Icon.Download}" Margin="0,0,6,0"/>
+                                <TextBlock Text="{DynamicResource S.Macros.Export}"/>
+                            </StackPanel>
+                        </Button>
+                    </UniformGrid>
+                    <Button DockPanel.Dock="Bottom" Style="{StaticResource DangerButton}" Click="Delete_Click" HorizontalAlignment="Stretch"
+                            Margin="0,2,0,0" ToolTip="{DynamicResource S.Tip.MacroDelete}">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Style="{StaticResource IconPathSmall}" Data="{StaticResource Icon.Trash}" Margin="0,0,6,0"/>
+                            <TextBlock Text="{DynamicResource S.Macros.Delete}"/>
+                        </StackPanel>
+                    </Button>
+
+                    <ListBox x:Name="MacroList" SelectionChanged="MacroList_SelectionChanged" ToolTip="{DynamicResource S.Tip.MacroList}"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <DockPanel Margin="0,2">
+                                    <Ellipse DockPanel.Dock="Left" Width="8" Height="8" Margin="0,0,10,0" VerticalAlignment="Center">
+                                        <Ellipse.Style>
+                                            <Style TargetType="Ellipse">
+                                                <Setter Property="Fill" Value="{StaticResource GoodBrush}"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Enabled}" Value="False">
+                                                        <Setter Property="Fill" Value="{StaticResource Fg2Brush}"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Ellipse.Style>
+                                    </Ellipse>
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock Text="{Binding ListSubtitle}" FontSize="11" Foreground="{StaticResource Fg2Brush}"
+                                                   TextTrimming="CharacterEllipsis"/>
+                                    </StackPanel>
+                                </DockPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </DockPanel>
+            </Border>
+        </DockPanel>
+
+        <!-- ============ editor ============ -->
+        <Border x:Name="EmptyHint" Grid.Row="1" Grid.Column="2" Style="{StaticResource Card}" VerticalAlignment="Top">
+            <TextBlock Style="{StaticResource CardHint}" Text="{DynamicResource S.MacroEd.PickOne}" Margin="0"/>
+        </Border>
+
+        <ScrollViewer x:Name="Editor" Grid.Row="1" Grid.Column="2" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+            <StackPanel>
+                <!-- What it does -->
+                <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Path Style="{StaticResource IconPathSmall}" Data="{StaticResource Icon.Bolt}" Margin="0,0,10,0"/>
+                            <TextBlock Style="{StaticResource CardTitle}" Text="{DynamicResource S.MacroEd.WhatTitle}"/>
+                            <ContentControl Style="{StaticResource HelpDot}" ToolTip="{DynamicResource S.Tip.MacroSummary}"/>
+                        </StackPanel>
+                        <Border Background="{StaticResource Bg2Brush}" CornerRadius="8" Padding="14,10" Margin="0,10,0,0">
+                            <TextBlock Text="{Binding Summary}" TextWrapping="Wrap" LineHeight="20" Foreground="{StaticResource Fg0Brush}"/>
+                        </Border>
+                        <TextBlock x:Name="ConflictText" TextWrapping="Wrap" Foreground="{StaticResource WarnBrush}" Margin="0,8,0,0"
+                                   Visibility="Collapsed"/>
+                        <TextBlock Style="{StaticResource FieldLabel}" Text="{DynamicResource S.MacroEd.TimelineTitle}" Margin="0,14,0,6"/>
+                        <Border Background="{StaticResource Bg2Brush}" CornerRadius="8" Padding="10,8" ToolTip="{DynamicResource S.Tip.MacroTimeline}">
+                            <v:MacroTimeline x:Name="Timeline"/>
+                        </Border>
+                    </StackPanel>
+                </Border>
+
+                <!-- Name / on / description -->
+                <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                    <StackPanel>
+                        <DockPanel>
+                            <CheckBox DockPanel.Dock="Right" IsChecked="{Binding Enabled}" ToolTip="{DynamicResource S.Tip.MacroEnabled}">
+                                <TextBlock Text="{DynamicResource S.MacroEd.Enabled}" Foreground="{StaticResource Fg1Brush}"/>
+                            </CheckBox>
+                            <TextBlock Style="{StaticResource CardTitle}" Text="{DynamicResource S.MacroEd.BasicsTitle}"/>
+                        </DockPanel>
+                        <TextBlock Style="{StaticResource FieldLabel}" Text="{DynamicResource S.Macros.Name}" Margin="0,12,0,6"/>
+                        <TextBox x:Name="NameBox" LostFocus="NameBox_LostFocus" KeyDown="NameBox_KeyDown" MaxLength="60"
+                                 ToolTip="{DynamicResource S.Tip.MacroName}"/>
+                        <TextBlock Style="{StaticResource FieldLabel}" Text="{DynamicResource S.Macros.Description}" Margin="0,12,0,6"/>
+                        <TextBox Text="{Binding Description, UpdateSourceTrigger=LostFocus}" AcceptsReturn="True" TextWrapping="Wrap"
+                                 MinHeight="54" MaxLength="2000" VerticalContentAlignment="Top" ToolTip="{DynamicResource S.Tip.MacroDescription}"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- How it starts -->
+                <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource CardTitle}" Text="{DynamicResource S.MacroEd.StartTitle}"/>
+                        <TextBlock Style="{StaticResource CardHint}" Text="{DynamicResource S.MacroEd.StartHint}"/>
+
+                        <TextBlock Style="{StaticResource FieldLabel}" Text="{DynamicResource S.MacroEd.TriggerTitle}" Margin="0,14,0,6"/>
+                        <RadioButton GroupName="MacroSource" IsChecked="{Binding IsKeySource}" ToolTip="{DynamicResource S.Tip.MacroSourceKey}">
+                            <StackPanel>
+                                <TextBlock Text="{DynamicResource S.MacroEd.SourceKey}" FontWeight="SemiBold"/>
+                                <TextBlock Style="{StaticResource CardHint}" Text="{DynamicResource S.MacroEd.SourceKeyHint}"/>
+                            </StackPanel>
+                        </RadioButton>
+                        <StackPanel Orientation="Horizontal" Margin="30,8,0,0" IsEnabled="{Binding IsKeySource}" Style="{StaticResource Dimmable}">
+                            <Button Style="{StaticResource KeyChip}" Click="CaptureKey_Click" ToolTip="{DynamicResource S.Tip.MacroKey}">
+                                <TextBlock Text="{Binding KeyText}"/>
+                            </Button>
+                            <Button Margin="8,0,0,0" Click="ClearKey_Click" Content="{DynamicResource S.MacroEd.ClearKey}"
+                                    ToolTip="{DynamicResource S.Tip.MacroKeyClear}"/>
+                        </StackPanel>
+                        <RadioButton GroupName="MacroSource" IsChecked="{Binding IsControllerSource}" Margin="0,12,0,0"
+                                     ToolTip="{DynamicResource S.Tip.MacroSourceController}">
+                            <StackPanel>
+                                <TextBlock Text="{DynamicResource S.MacroEd.SourceController}" FontWeight="SemiBold"/>
+                                <TextBlock Style="{StaticResource CardHint}" Text="{DynamicResource S.MacroEd.SourceControllerHint}"/>
+                            </StackPanel>
+                        </RadioButton>
+                        <ComboBox Margin="30,8,0,0" HorizontalAlignment="Left" MinWidth="240" IsEnabled="{Binding IsControllerSource}"
+                                  ItemsSource="{Binding ControlOptions, ElementName=Page}" SelectedValuePath="Control"
+                                  SelectedValue="{Binding TriggerControl}" ToolTip="{DynamicResource S.Tip.MacroControl}"/>
+
+                        <TextBlock Style="{StaticResource FieldLabel}" Text="{DynamicResource S.MacroEd.ActivationTitle}" Margin="0,18,0,6"/>
+                        <RadioButton GroupName="MacroActivation" IsChecked="{Binding IsWhileHeld}" ToolTip="{DynamicResource S.Tip.MacroActHeld}">
+                            <StackPanel>
+                                <TextBlock Text="{DynamicResource S.MacroEd.Act.Held}" FontWeight="SemiBold"/>
+                                <TextBlock Style="{StaticResource CardHint}" Text="{DynamicResource S.MacroEd.Act.HeldHint}"/>
+                            </StackPanel>
+                        </RadioButton>
+                        <RadioButton GroupName="MacroActivation" IsChecked="{Binding IsToggle}" Margin="0,10,0,0" ToolTip="{DynamicResource S.Tip.MacroActToggle}">
+                            <StackPanel>
+                                <TextBlock Text="{DynamicResource S.MacroEd.Act.Toggle}" FontWeight="SemiBold"/>
+                                <TextBlock Style="{StaticResource CardHint}" Text="{DynamicResource S.MacroEd.Act.ToggleHint}"/>
+                            </StackPanel>
+                        </RadioButton>
+                        <RadioButton GroupName="MacroActivation" IsChecked="{Binding IsOncePerPress}" Margin="0,10,0,0" ToolTip="{DynamicResource S.Tip.MacroActOnce}">
+                            <StackPanel>
+                                <TextBlock Text="{DynamicResource S.MacroEd.Act.Once}" FontWeight="SemiBold"/>
+                                <TextBlock Style="{StaticResource CardHint}" Text="{DynamicResource S.MacroEd.Act.OnceHint}"/>
+                            </StackPanel>
+                        </RadioButton>
+
+                        <Grid Margin="0,18,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="16"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                                    <TextBlock Style="{StaticResource FieldLabel}" Text="{DynamicResource S.Macros.Condition}"/>
+                                    <ContentControl Style="{StaticResource HelpDot}" ToolTip="{DynamicResource S.Tip.MacroCondition}"/>
+                                </StackPanel>
+                                <ComboBox ItemsSource="{Binding ConditionOptions, ElementName=Page}" SelectedValuePath="Value"
+                                          SelectedValue="{Binding Condition}" ToolTip="{DynamicResource S.Tip.MacroCondition}"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                                    <TextBlock Style="{StaticResource FieldLabel}" Text="{DynamicResource S.Macros.Loop}"/>
+                                    <ContentControl Style="{StaticResource HelpDot}" ToolTip="{DynamicResource S.Tip.MacroLoops}"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBox Style="{StaticResource NumBox}" Text="{Binding LoopCount, UpdateSourceTrigger=LostFocus}"
+                                             ToolTip="{DynamicResource S.Tip.MacroLoops}"/>
+                                    <TextBlock Style="{StaticResource Unit}" Text="{DynamicResource S.MacroEd.LoopUnit}"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Steps -->
+                <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                    <StackPanel>
+                        <DockPanel>
+                            <Button DockPanel.Dock="Right" Click="AddStep_Click" ToolTip="{DynamicResource S.Tip.MacroAddStep}">
+                                <StackPanel Orientation="Horizontal">
+                                    <Path Style="{StaticResource IconPathSmall}" Data="{StaticResource Icon.Plus}" Margin="0,0,6,0"/>
+                                    <TextBlock Text="{DynamicResource S.MacroEd.AddStep}"/>
+                                </StackPanel>
+                            </Button>
+                            <TextBlock Style="{StaticResource CardTitle}" Text="{DynamicResource S.MacroEd.StepsTitle}"/>
+                        </DockPanel>
+                        <TextBlock Style="{StaticResource CardHint}" Text="{DynamicResource S.MacroEd.StepsHint}"/>
+
+                        <ItemsControl ItemsSource="{Binding Steps}" Margin="0,12,0,0">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Background="{StaticResource Bg2Brush}" CornerRadius="8" Padding="12,10" Margin="0,0,0,8">
+                                        <StackPanel>
+                                            <DockPanel>
+                                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                                    <Button Style="{StaticResource IconButton}" Click="StepUp_Click" ToolTip="{DynamicResource S.Tip.MacroStepUp}">
+                                                        <Path Style="{StaticResource IconPathSmall}" Data="{StaticResource Icon.ArrowUp}"/>
+                                                    </Button>
+                                                    <Button Style="{StaticResource IconButton}" Click="StepDown_Click" Margin="4,0,0,0" ToolTip="{DynamicResource S.Tip.MacroStepDown}">
+                                                        <Path Style="{StaticResource IconPathSmall}" Data="{StaticResource Icon.ArrowDown}"/>
+                                                    </Button>
+                                                    <Button Style="{StaticResource IconButton}" Click="StepRemove_Click" Margin="4,0,0,0" ToolTip="{DynamicResource S.Tip.MacroStepRemove}">
+                                                        <Path Style="{StaticResource IconPathSmall}" Data="{StaticResource Icon.Trash}"/>
+                                                    </Button>
+                                                </StackPanel>
+                                                <TextBlock DockPanel.Dock="Left" Text="{Binding Number}" FontWeight="Bold" Foreground="{StaticResource CyanBrush}"
+                                                           FontFamily="Cascadia Mono, Consolas" VerticalAlignment="Center" Width="28"/>
+                                                <ComboBox DockPanel.Dock="Left" Width="210" ItemsSource="{Binding ControlOptions, ElementName=Page}"
+                                                          SelectedValuePath="Control" SelectedValue="{Binding Control}" ToolTip="{DynamicResource S.Tip.MacroStepControl}"/>
+                                                <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" Margin="12,0,0,0"
+                                                            Visibility="{Binding UsesPercent, Converter={StaticResource BoolToVisibility}}">
+                                                    <TextBox Style="{StaticResource NumBox}" Width="56" Text="{Binding Percent, UpdateSourceTrigger=LostFocus}"
+                                                             ToolTip="{DynamicResource S.Tip.MacroStepPercent}"/>
+                                                    <TextBlock Style="{StaticResource Unit}" Text="%"/>
+                                                </StackPanel>
+                                                <Border/>
+                                            </DockPanel>
+                                            <WrapPanel Margin="28,10,0,0">
+                                                <CheckBox IsChecked="{Binding WithPrevious}" Margin="0,0,18,6" VerticalAlignment="Center"
+                                                          Visibility="{Binding ShowWithPrevious, Converter={StaticResource BoolToVisibility}}"
+                                                          ToolTip="{DynamicResource S.Tip.MacroStepWithPrev}">
+                                                    <TextBlock Text="{DynamicResource S.MacroEd.WithPrev}" Foreground="{StaticResource Fg1Brush}"/>
+                                                </CheckBox>
+                                                <StackPanel Orientation="Horizontal" Margin="0,0,0,6" IsEnabled="{Binding CanHaveWait}" Style="{StaticResource Dimmable}">
+                                                    <TextBlock Style="{StaticResource Label}" Text="{DynamicResource S.Macros.WaitLabel}"/>
+                                                    <TextBox Style="{StaticResource NumBox}" Text="{Binding DelayMs, UpdateSourceTrigger=LostFocus}"
+                                                             ToolTip="{DynamicResource S.Tip.MacroStepWait}"/>
+                                                    <TextBlock Style="{StaticResource Unit}" Text="ms"/>
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" Margin="0,0,0,6" IsEnabled="{Binding CanHaveHold}" Style="{StaticResource Dimmable}">
+                                                    <TextBlock Style="{StaticResource Label}" Text="{DynamicResource S.Macros.HoldLabel}"/>
+                                                    <TextBox Style="{StaticResource NumBox}" Text="{Binding HoldMs, UpdateSourceTrigger=LostFocus}"
+                                                             ToolTip="{DynamicResource S.Tip.MacroStepHold}"/>
+                                                    <TextBlock Style="{StaticResource Unit}" Text="ms"/>
+                                                </StackPanel>
+                                                <CheckBox IsChecked="{Binding UntilReleased}" Margin="0,0,0,6" VerticalAlignment="Center"
+                                                          ToolTip="{DynamicResource S.Tip.MacroStepUntil}">
+                                                    <TextBlock Text="{DynamicResource S.MacroEd.UntilStop}" Foreground="{StaticResource Fg1Brush}"/>
+                                                </CheckBox>
+                                            </WrapPanel>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <!-- Advanced -->
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource CardTitle}" Text="{DynamicResource S.MacroEd.AdvancedTitle}"/>
+                        <TextBlock Style="{StaticResource CardHint}" Text="{DynamicResource S.MacroEd.AdvancedHint}"/>
+                        <WrapPanel Margin="0,12,0,0">
+                            <Button Click="EditJson_Click" Margin="0,0,8,8" ToolTip="{DynamicResource S.Tip.MacroJson}">
+                                <StackPanel Orientation="Horizontal">
+                                    <Path Style="{StaticResource IconPathSmall}" Data="{StaticResource Icon.Edit}" Margin="0,0,6,0"/>
+                                    <TextBlock Text="{DynamicResource S.MacroEd.EditJson}"/>
+                                </StackPanel>
+                            </Button>
+                            <Button Click="CopyPrompt_Click" Margin="0,0,8,8" ToolTip="{DynamicResource S.Tip.CopyPrompt}">
+                                <StackPanel Orientation="Horizontal">
+                                    <Path Style="{StaticResource IconPathSmall}" Data="{StaticResource Icon.Copy}" Margin="0,0,6,0"/>
+                                    <TextBlock Text="{DynamicResource S.Macros.CopyPrompt}"/>
+                                </StackPanel>
+                            </Button>
+                        </WrapPanel>
+                        <TextBlock x:Name="CopiedNotice" Text="{DynamicResource S.Macros.PromptCopied}" Foreground="{StaticResource GoodBrush}"
+                                   TextWrapping="Wrap" Visibility="Collapsed"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

@@ -1,0 +1,89 @@
+<UserControl x:Class="CodKbmBridge.Views.ProfilesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="340"/>
+            <ColumnDefinition Width="16"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Grid.Row="0" Grid.ColumnSpan="3">
+            <TextBlock Style="{StaticResource PageTitle}" Text="{DynamicResource S.Nav.Profiles}"/>
+            <TextBlock Style="{StaticResource PageHint}" Text="{DynamicResource S.Profile.Hint}"/>
+        </StackPanel>
+
+        <!-- Profile list -->
+        <Border Grid.Row="1" Grid.Column="0" Style="{StaticResource Card}">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Top" Style="{StaticResource CardTitle}" Text="{DynamicResource S.Profile.ListTitle}" Margin="0,0,0,12"/>
+
+                <UniformGrid DockPanel.Dock="Bottom" Columns="2" Margin="0,12,0,0">
+                    <Button Command="{Binding AddProfileCommand}" Margin="0,0,4,8" ToolTip="{DynamicResource S.Tip.ProfileAdd}">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Style="{StaticResource IconPathSmall}" Data="{StaticResource Icon.Plus}" Margin="0,0,6,0"/>
+                            <TextBlock Text="{DynamicResource S.Profile.Add}"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Command="{Binding DuplicateProfileCommand}" Margin="4,0,0,8" ToolTip="{DynamicResource S.Tip.ProfileDuplicate}">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Style="{StaticResource IconPathSmall}" Data="{StaticResource Icon.Copy}" Margin="0,0,6,0"/>
+                            <TextBlock Text="{DynamicResource S.Profile.Duplicate}"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Command="{Binding ImportProfileCommand}" Margin="0,0,4,8" ToolTip="{DynamicResource S.Tip.ProfileImport}">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Style="{StaticResource IconPathSmall}" Data="{StaticResource Icon.Upload}" Margin="0,0,6,0"/>
+                            <TextBlock Text="{DynamicResource S.Profile.Import}"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Command="{Binding ExportProfileCommand}" Margin="4,0,0,8" ToolTip="{DynamicResource S.Tip.ProfileExport}">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Style="{StaticResource IconPathSmall}" Data="{StaticResource Icon.Download}" Margin="0,0,6,0"/>
+                            <TextBlock Text="{DynamicResource S.Profile.Export}"/>
+                        </StackPanel>
+                    </Button>
+                </UniformGrid>
+                <Button DockPanel.Dock="Bottom" Style="{StaticResource DangerButton}" Command="{Binding DeleteActiveProfileCommand}"
+                        HorizontalAlignment="Stretch" Margin="0,4,0,0" ToolTip="{DynamicResource S.Tip.ProfileDelete}">
+                    <StackPanel Orientation="Horizontal">
+                        <Path Style="{StaticResource IconPathSmall}" Data="{StaticResource Icon.Trash}" Margin="0,0,6,0"/>
+                        <TextBlock Text="{DynamicResource S.Profile.Delete}"/>
+                    </StackPanel>
+                </Button>
+
+                <ListBox ItemsSource="{Binding Profiles}" SelectedItem="{Binding ActiveProfile}" DisplayMemberPath="DisplayName"
+                         ToolTip="{DynamicResource S.Tip.ProfileList}"/>
+            </DockPanel>
+        </Border>
+
+        <!-- Selected profile settings -->
+        <Border Grid.Row="1" Grid.Column="2" Style="{StaticResource Card}" VerticalAlignment="Top">
+            <StackPanel>
+                <TextBlock Style="{StaticResource CardTitle}" Text="{DynamicResource S.Profile.SettingsTitle}"/>
+
+                <TextBlock Style="{StaticResource FieldLabel}" Text="{DynamicResource S.Profile.Name}" Margin="0,16,0,6"/>
+                <TextBox x:Name="NameBox" LostFocus="NameBox_LostFocus" KeyDown="NameBox_KeyDown"
+                         ToolTip="{DynamicResource S.Tip.ProfileName}"/>
+
+                <TextBlock Style="{StaticResource FieldLabel}" Text="{DynamicResource S.Profile.AutoSwitch}" Margin="0,18,0,6"/>
+                <TextBox Text="{Binding ActiveProfile.AutoSwitchExe, UpdateSourceTrigger=LostFocus}" ToolTip="{DynamicResource S.Tip.ProfileAutoSwitch}"/>
+                <TextBlock Style="{StaticResource CardHint}" Text="{DynamicResource S.Profile.AutoSwitchHint}" Margin="0,6,0,0"/>
+
+                <Border Style="{StaticResource CardDivider}" Margin="0,18,0,14"/>
+                <CheckBox IsChecked="{Binding ActiveProfile.IsDefault, Mode=OneWay}" Command="{Binding ToggleDefaultProfileCommand}"
+                          ToolTip="{DynamicResource S.Tip.ProfileDefault}">
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource S.Profile.MakeDefault}" FontWeight="SemiBold"/>
+                        <TextBlock Style="{StaticResource CardHint}" Text="{DynamicResource S.Profile.MakeDefaultHint}"/>
+                    </StackPanel>
+                </CheckBox>
+                <TextBlock Text="{Binding DefaultProfileText}" Foreground="{StaticResource CyanBrush}" Margin="30,8,0,0" TextWrapping="Wrap"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

@@ -1,0 +1,8 @@
+<UserControl x:Class="CodKbmBridge.Views.MovementDiagram"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Top view of the left stick: each arrow is where the stick is pushed for a key combination. -->
+    <Viewbox Stretch="Uniform">
+        <Canvas x:Name="Root" Width="220" Height="220" Background="Transparent"/>
+    </Viewbox>
+</UserControl>

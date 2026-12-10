@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <Platforms>x64</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\pem-setup.ico</ApplicationIcon>
+    <AssemblyName>PEMSetup</AssemblyName>
+    <RootNamespace>PEMSetup</RootNamespace>
+    <Product>P.E.M Setup</Product>
+    <Company>Porto</Company>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\pem-setup.ico" />
+  </ItemGroup>
+</Project>
