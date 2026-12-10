@@ -38,7 +38,7 @@
   <main style="padding:0 24px">
     <svg class="logo" viewBox="0 0 512 273" role="img" aria-label="P.E.M"><path fill="#FFFFFF" fill-rule="evenodd" d="M0,0 L154,0 L205,51 L205,111 L154,162 L51,162 L51,235 L13,273 L0,273 Z M51,51 L137,51 L153,67 L153,95 L137,111 L101,111 L51,161 Z"/><path fill="#00E3FD" d="M226,112 L307,112 L307,162 L205,162 L205,222 L320,222 L358,273 L154,273 L154,184 L163,184 L226,121 Z"/><path fill="#0062FD" d="M185,0 L319,0 L390,95 L461,0 L512,0 L512,273 L499,273 L461,235 L461,84 L390,179 L294,51 L225,51 L225,40 Z"/></svg>
     <h1>Guia do usuário do P.E.M</h1>
-    <p>Mouse e teclado como controle virtual de Xbox · versão 0.1.6 beta · <a href="PEM-Guide.en.html">English version</a></p>
+    <p>Mouse e teclado como controle virtual de Xbox · versão 0.1.7 beta · <a href="PEM-Guide.en.html">English version</a></p>
   </main>
 </header>
 <div class="tribar"></div>
@@ -125,12 +125,16 @@
 <ul>
   <li>Cada entrada do controle pode ter várias teclas. Quando a mesma tecla aparece em mais de uma lista, vence a linha mais alta da sua lista; mova as linhas para cima e para baixo para escolher.</li>
   <li>Cada tecla funciona como <b>segurar</b> (apertado enquanto você segura a tecla) ou <b>toque longo</b> (apertado só depois de segurar a tecla por um tempo, 300 ms por padrão). Um toque rápido numa tecla que também tem toque longo continua disparando o atalho normal dela.</li>
+  <li><b>Combinações de teclas</b>: ao escolher uma tecla, segure uma ou duas teclas e pressione a última. Com Ctrl, Shift ou Alt (por exemplo <i>Shift + F</i>) segure o modificador primeiro, como de costume. Com teclas comuns (por exemplo <i>Q + E</i>) a ordem não importa: a combinação dispara quando a última tecla desce e termina assim que qualquer uma é solta. O atalho próprio da primeira tecla continua funcionando enquanto você a segura, então para uma combinação que deve fazer só uma coisa use teclas sem atalho próprio.</li>
+  <li><b>Segunda entrada</b>: a coluna depois do modo faz uma tecla acionar duas entradas do controle ao mesmo tempo, no mesmo modo. Exemplo: na lista do LB, a tecla X com <i>+ RB</i> segura LB + RB enquanto X está apertada. A tecla também aparece na lista do RB como <i>X + LB</i>.</li>
+  <li><b>Qualquer tecla pode ser usada</b>, inclusive Esc: na janela de tecla, Cancelar (ou o botão de fechar da janela) mantém a tecla antiga.</li>
   <li>A página <b>Teclas</b> lista todos os atalhos do perfil numa tabela, com os conflitos marcados.</li>
 </ul>
 
 <h2 id="aim">6. Página Mira</h2>
 <h3>Sensibilidade X / Y</h3>
 <p>O quanto o analógico direito é empurrado para uma dada velocidade do mouse, na horizontal (X) e na vertical (Y). Vincule as duas para mantê-las iguais. Ajuste a velocidade aqui, não no jogo (veja <a href="#game">Ajustes recomendados do jogo</a>).</p>
+<p>Os valores vão de <b>0,01 a 80</b> com 3 algarismos significativos (12,3, 1,23, 0,123), então cada passo é de no máximo 1% e qualquer DPI de mouse de 100 a 32000 alcança a mesma velocidade de mira. O controle deslizante é logarítmico: a mesma distância muda a velocidade na mesma porcentagem em qualquer valor. As setas mudam 1%, Page Up / Page Down 10%; digite um valor exato na caixa. <b>DPI do mouse</b> é o DPI definido no software do mouse (o P.E.M não consegue lê-lo do mouse). Ele não muda a mira; é usado pela linha abaixo dele, que mostra DPI × sensibilidade e a velocidade da mão em que o analógico fica todo empurrado, e pela calculadora de DPI.</p>
 <h3>Zona morta</h3>
 <p>Os jogos ignoram movimentos pequenos do analógico (a zona morta deles). O <b>mínimo</b> do P.E.M é onde o empurrão do analógico começa, então até o movimento mais lento do mouse passa da zona morta do jogo; coloque nele a zona morta do jogo. O <b>máximo</b> é onde o empurrão total é atingido. O diagrama mostra o resultado; circular serve para a maioria dos jogos.</p>
 <h3>Suavização</h3>
@@ -206,7 +210,8 @@
 <h2 id="profiles">10. Perfis</h2>
 <p>Um perfil guarda atalhos, ajustes de mira e a marca do controle. Na página <b>Perfis</b> você pode criar, duplicar, renomear, importar, exportar e excluir perfis.</p>
 <ul>
-  <li><b>Trocar automaticamente para este programa</b>: digite o nome do exe de um jogo (por exemplo <code>cod.exe</code>) e o P.E.M troca para esse perfil quando a janela do jogo vem para a frente.</li>
+  <li><b>Trocar automaticamente para este programa</b>: digite o nome do exe de um jogo (por exemplo <code>cod.exe</code>) e o P.E.M troca para esse perfil quando a janela do jogo vem para a frente. Um perfil escolhido à mão continua ativo quando você volta para o mesmo jogo (Alt+Tab para o P.E.M, escolhe outro perfil, Alt+Tab de volta); outro jogo com perfil próprio vindo para a frente troca de novo.</li>
+  <li><b>Arquivos de perfil</b>: cada perfil é salvo como um arquivo <code>.json</code> próprio na pasta <code>Profiles</code> ao lado do <code>config.json</code>; <b>Abrir pasta de perfis</b> mostra a pasta. Copie um arquivo para fazer backup ou compartilhar um perfil. Para adicionar um, coloque o arquivo na pasta e use <i>Configurações › Seus arquivos › Recarregar configurações, perfis e macros</i> (ou reinicie o P.E.M); <b>Importar</b> e <b>Exportar</b> continuam funcionando com arquivos em qualquer lugar. Renomear ou excluir um perfil renomeia ou apaga o arquivo dele. Um arquivo que não pode ser lido aparece num aviso e fica intacto. Na primeira abertura da 0.1.7 os perfis do <code>config.json</code> passam sozinhos para a pasta.</li>
   <li><b>Perfil padrão</b>: marque e o P.E.M sempre abre com esse perfil (marcado com ★). Sem padrão, o P.E.M abre com o último perfil usado.</li>
 </ul>
 
@@ -221,7 +226,7 @@
   <tr><td>Ao fechar a janela</td><td><b>Manter o P.E.M rodando na bandeja</b> (um aviso informa, e dá para desligá-lo) ou <b>Fechar o P.E.M</b> (pede confirmação antes). O menu da bandeja sempre tem a opção de sair.</td></tr>
   <tr><td>Idioma</td><td>Inglês ou português, na hora.</td></tr>
   <tr><td>Guias</td><td>Ajustes recomendados do jogo (com o guia e a calculadora de DPI) e <i>Abrir o guia do usuário</i> (esta página).</td></tr>
-  <tr><td>Seus arquivos</td><td><b>Abrir pasta</b> mostra a pasta de configuração. <b>Recarregar configurações e macros</b> lê de novo o <code>config.json</code> e a pasta de macros depois que você os editou fora do P.E.M; mudanças ainda não salvas na janela são trocadas pelos arquivos.</td></tr>
+  <tr><td>Seus arquivos</td><td><b>Abrir pasta</b> mostra a pasta de configuração. <b>Recarregar configurações, perfis e macros</b> lê de novo o <code>config.json</code>, a pasta de perfis e a pasta de macros depois que você editou ou adicionou arquivos fora do P.E.M; mudanças ainda não salvas na janela são trocadas pelos arquivos.</td></tr>
   <tr><td>Avançado › Editar o arquivo de configurações (JSON)</td><td>Abre o <code>config.json</code> (todas as configurações e perfis) num editor que verifica o arquivo antes de aplicar.</td></tr>
   <tr><td>Avisos de mudança</td><td>Depois que uma mudança é salva, uma mensagem curta no pé da janela diz se ela já funciona ou o que falta fazer (verde: aplicada; âmbar: algo a fazer, como igualar a zona morta do jogo ou trocar o DPI do mouse).</td></tr>
   <tr><td>Avançado › Modo de depuração</td><td>Adiciona uma página <b>Depuração</b> com um registro ao vivo: teclas e botões, relatórios do mouse por segundo e polling medido, atualizações do controle por segundo e pior atraso, atalhos e macros. Pause, copie ou salve para relatar um problema. Deixe desligado enquanto joga.</td></tr>
@@ -252,7 +257,7 @@
   <li><b>A sensibilidade do jogo</b> define a velocidade de giro máxima, com o analógico todo empurrado, e escala todas as velocidades abaixo dela.</li>
 </ol>
 <p>Se até o seu movimento mais rápido gira devagar demais, aumente a sensibilidade do jogo. Se a mira normal está rápida ou lenta demais, mude a sensibilidade do P.E.M. DPI mais alto dá passos menores quando você move devagar, mas a sensibilidade do P.E.M não vai abaixo de 0,5, então o maior DPI que dá para igualar é a sua sensibilidade em 800 DPI × 1600. A velocidade do ponteiro do Windows e "Aumentar precisão do ponteiro" não fazem efeito, porque o P.E.M lê as contagens brutas do mouse.</p>
-<p><i>Ajustes recomendados do jogo</i> no P.E.M tem uma calculadora: digite a sensibilidade, o DPI atual e o DPI novo, e <b>Usar esta sensibilidade no perfil ativo</b> coloca o valor que corresponde. Troque o DPI em si no software do mouse. Medido no MW4 (sensibilidade do jogo 4, Linear, curva raiz quadrada no P.E.M): velocidade de giro máxima de cerca de 1600 °/s, e 800 DPI × 1,0 deu uns 25 cm de mouse por 360°.</p>
+<p><i>Ajustes recomendados do jogo</i> no P.E.M tem uma calculadora. Ela começa com a sensibilidade e o DPI do mouse do perfil ativo; escolha um DPI comum (400 a 25600) ou digite qualquer um de 100 a 32000, e <b>Usar esta sensibilidade no perfil ativo</b> ajusta a Sensibilidade X e Y (as duas pelo mesmo fator) e o DPI do mouse do perfil. Troque o DPI em si no software do mouse. A maioria dos jogadores de FPS usa de 400 a 1600 DPI; 1600 é uma boa escolha para o P.E.M, e acima de uns 3200 há pouco a ganhar. Medido no MW4 (sensibilidade do jogo 4, Linear, curva raiz quadrada no P.E.M): velocidade de giro máxima de cerca de 1600 °/s, e 800 DPI × 1,0 deu uns 25 cm de mouse por 360°.</p>
 
 <h2 id="trouble">13. Problemas e soluções</h2>
 <table>
@@ -271,7 +276,8 @@
 <h2 id="files">14. Arquivos, pastas e desinstalação</h2>
 <table>
   <tr><th>O quê</th><th>Onde</th></tr>
-  <tr><td>Configurações e perfis</td><td><code>%LOCALAPPDATA%\PEM\config.json</code></td></tr>
+  <tr><td>Configurações</td><td><code>%LOCALAPPDATA%\PEM\config.json</code></td></tr>
+  <tr><td>Perfis (um arquivo cada)</td><td><code>%LOCALAPPDATA%\PEM\Profiles</code></td></tr>
   <tr><td>Registro de falhas</td><td><code>%LOCALAPPDATA%\PEM\crash.log</code></td></tr>
   <tr><td>Macros (pasta padrão)</td><td><code>C:\ProgramData\PEM\Macros</code></td></tr>
   <tr><td>Registro do instalador</td><td><code>C:\ProgramData\PEM\Logs\setup.log</code></td></tr>
@@ -282,6 +288,6 @@
 <p>Para scripts: <code>PEMSetup.exe /install /only=vigem /quiet</code> ou <code>/uninstall /only=interception /quiet</code>. Partes: <code>dotnet</code>, <code>vigem</code>, <code>interception</code>, <code>app</code> (separadas por vírgula). Código de saída 0 = pronto, 3010 = reinicie o Windows, 1 = falhou, 2 = nada foi feito.</p>
 
 </main>
-<footer>P.E.M 0.1.6 beta</footer>
+<footer>P.E.M 0.1.7 beta</footer>
 </body>
 </html>

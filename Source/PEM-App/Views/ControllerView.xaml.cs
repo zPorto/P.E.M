@@ -136,7 +136,7 @@ public partial class ControllerView : UserControl
         void Chip(TextBlock name, TextBlock keys, PadControl c)
         {
             name.Text = ControlText.Name(c, brand);
-            keys.Text = ControlText.Keys(p, c);
+            keys.Text = ControlText.Keys(p, c, brand);
         }
         Chip(ChipLTName, ChipLTKeys, PadControl.LT);
         Chip(ChipLBName, ChipLBKeys, PadControl.LB);
@@ -173,7 +173,7 @@ public partial class ControllerView : UserControl
             var line = new TextBlock { Margin = new Thickness(0, 6, 0, 0), TextWrapping = TextWrapping.Wrap, Foreground = (Brush)FindResource("Fg1Brush") };
             if (ControlText.Group(group).Length > 1)
                 line.Inlines.Add(new System.Windows.Documents.Run(ControlText.Name(c, brand) + ": ") { FontWeight = FontWeights.SemiBold });
-            line.Inlines.Add(new System.Windows.Documents.Run(ControlText.Keys(p, c)) { Foreground = (Brush)FindResource("CyanBrush") });
+            line.Inlines.Add(new System.Windows.Documents.Run(ControlText.Keys(p, c, brand)) { Foreground = (Brush)FindResource("CyanBrush") });
             panel.Children.Add(line);
             if (role.Length > 0 && ControlText.Group(group).Length == 1)
                 panel.Children.Add(new TextBlock

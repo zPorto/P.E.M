@@ -22,7 +22,7 @@
         </Border>
 
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
-            <Button Content="{DynamicResource S.Common.Cancel}" MinWidth="96" Click="Cancel_Click" IsCancel="True"
+            <Button Content="{DynamicResource S.Common.Cancel}" MinWidth="96" Click="Cancel_Click"
                     ToolTip="{DynamicResource S.Tip.CaptureCancel}"/>
             <Button x:Name="OkButton" Style="{StaticResource PrimaryButton}" Content="{DynamicResource S.Common.Ok}" MinWidth="96"
                     Click="Ok_Click" IsEnabled="False" Margin="8,0,0,0" ToolTip="{DynamicResource S.Tip.CaptureOk}"/>

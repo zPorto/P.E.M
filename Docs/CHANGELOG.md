@@ -9,6 +9,53 @@ builds released so far. The three earlier builds were first published as 0.1.0, 
 0.2.1; they are listed below under their new numbers 0.1.1, 0.1.2 and 0.1.3. Settings
 files from any of them load unchanged.
 
+## [0.1.7-beta] — 2026-12-10
+
+Builds with no errors or warnings. Nothing in this version has been tested in a game yet;
+the new key logic, profile files and profile switching were checked outside the game.
+
+### Added
+- **Key combinations of any keys.** When choosing a key, hold one or two keys and press the
+  last one: *Q + E*, *Q + E + R*, besides *Shift + F*. A combination of ordinary keys fires
+  in whichever order its keys go down and ends as soon as any of them is released. The first
+  key's own bind keeps working while it is held. Macros can be started by these combinations
+  too.
+- **One key, two controller inputs.** Each row of a key list has a second-input column: for
+  example key X in LB's list with *+ RB* holds LB + RB together, in the row's mode (hold,
+  long press, toggle, tap or rapid fire). The key is shown in both inputs' lists.
+- **Profile folder.** Every profile is saved as its own `.json` file in
+  `%LOCALAPPDATA%\PEM\Profiles` (next to `config.json`), so profiles can be backed up, shared
+  and added by copying files. The Profiles page shows the folder and has *Open profile
+  folder*; *Settings › Reload settings, profiles and macros* reads files added there.
+  Renaming or deleting a profile renames or deletes its file; files P.E.M cannot read are
+  listed in a warning and never changed. The profiles in `config.json` move to the folder on
+  the first start; if the folder cannot be written they stay in `config.json`.
+
+- **Sensitivity for every DPI.** Sensitivity now goes from 0.01 to 80 (was 0.5 to 80) with
+  3 significant digits (was one decimal), so each step is at most 1% and any mouse DPI from
+  100 to 32000 can reach the same aim speed (for example 800 DPI × 12 is 32000 DPI × 0.300).
+  The sliders are logarithmic: equal slider distance is an equal percentage change; arrow
+  keys change 1%, Page Up / Page Down 10%. Saved sensitivities load unchanged.
+- **Mouse DPI in the profile.** The Aim page has a *Mouse DPI* field (as set in the mouse's
+  software) and a line with DPI × sensitivity and the hand speed at which the stick is fully
+  pushed.
+
+### Fixed
+- **Esc could not be bound**: pressing it in the key window closed the window. Esc is now
+  captured like any other key; *Cancel* or the close button keeps the old key.
+- **Profile switched back after Alt+Tab.** A profile picked by hand was replaced by the
+  game's automatic profile (*Switch automatically for this program*, `cod.exe` in the
+  built-in profile) as soon as the game came back to the front. A profile picked by hand now
+  stays active when going back to the same game; another game with its own profile still
+  switches automatically.
+
+### Changed
+- **DPI calculator** (Recommended game settings): starts from the active profile's
+  sensitivity and mouse DPI, has one-click common DPIs (400 to 25600), keeps 3 significant
+  digits, and *Use this sensitivity* now changes Sensitivity X and Y by the same factor (a
+  different vertical speed keeps its proportion) and saves the new DPI in the profile.
+- README banner is taller, so the Portuguese line no longer sits on the color bar.
+
 ## [0.1.6-beta] — 2026-12-10
 
 Builds with no errors or warnings. Nothing in this version has been tested in a game yet.

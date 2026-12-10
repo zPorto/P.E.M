@@ -111,3 +111,23 @@ public sealed class StringEqConv : IValueConverter
     public object ConvertBack(object value, Type t, object? p, CultureInfo c)
         => (value is bool b && b && p is string par) ? par : Binding.DoNothing;
 }
+
+// Sensitivity <-> position on the Aim page slider (log scale: equal distance = equal %).
+public sealed class SensitivityToSlider : IValueConverter
+{
+    public object Convert(object value, Type t, object? p, CultureInfo c)
+        => value is double d ? Mapping.SensitivityScale.ToSlider(d) : Mapping.SensitivityScale.ToSlider(Mapping.SensitivityScale.Default);
+    public object ConvertBack(object value, Type t, object? p, CultureInfo c)
+        => value is double x ? Mapping.SensitivityScale.FromSlider(x) : Binding.DoNothing;
+}
+
+// Sensitivity <-> its text box, with exactly the digits P.E.M keeps.
+public sealed class SensitivityText : IValueConverter
+{
+    public object Convert(object value, Type t, object? p, CultureInfo c)
+        => value is double d ? Mapping.SensitivityScale.Format(d, c) : "";
+    public object ConvertBack(object value, Type t, object? p, CultureInfo c)
+        => Mapping.SensitivityScale.TryParse(value as string, c, out var d) && d > 0
+            ? Mapping.SensitivityScale.Clean(d)
+            : Binding.DoNothing;
+}

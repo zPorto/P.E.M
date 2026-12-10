@@ -29,16 +29,23 @@ public static class ControlText
     public static IEnumerable<Bind> Ordered(Profile p, PadControl c) =>
         p.Binds.Where(b => b.Control == c).OrderBy(b => b.Rank);
 
-    public static string Keys(Profile p, PadControl c)
+    // Keys that press this input: its own list, then keys of other inputs that also press it.
+    public static string Keys(Profile p, PadControl c, PadBrand brand = PadBrand.Xbox)
     {
-        var keys = Ordered(p, c).Where(b => b.Enabled && !b.Trigger.IsEmpty).Select(Describe).ToList();
+        var own = Ordered(p, c).Where(b => b.Enabled && !b.Trigger.IsEmpty).Select(b => Describe(b, brand));
+        var shared = p.Binds.Where(b => b.AlsoPress == c && b.Control != c && b.Enabled && !b.Trigger.IsEmpty)
+                            .OrderBy(b => b.Rank)
+                            .Select(b => Describe(b, brand, partnerOf: c));
+        var keys = own.Concat(shared).ToList();
         return keys.Count == 0 ? Loc.T("S.Binds.Unbound") : string.Join("   ·   ", keys);
     }
 
-    // "Space", "F (long press)", ...
-    public static string Describe(Bind b)
+    // "Space", "F (long press)", "X + RB" (the other input the key presses with this one), ...
+    public static string Describe(Bind b, PadBrand brand = PadBrand.Xbox, PadControl partnerOf = PadControl.None)
     {
         var t = b.Trigger.Describe();
+        var partner = partnerOf != PadControl.None ? b.Control : b.AlsoPress;
+        if (partner != PadControl.None) t += " + " + Name(partner, brand);
         return b.Mode switch
         {
             BindMode.LongPress => $"{t} ({Loc.T("S.Mode.Short.LongPress")})",

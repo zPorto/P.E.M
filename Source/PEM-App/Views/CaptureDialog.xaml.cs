@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Controls.Primitives;
@@ -10,14 +11,17 @@ using CodKbmBridge.Themes;
 
 namespace CodKbmBridge.Views;
 
-// Waits for one key, mouse button or wheel step and returns it as an InputTrigger.
-// Esc always cancels, so Esc itself cannot be captured here.
+// Waits for one key, key combination, mouse button or wheel step and returns it as an
+// InputTrigger. Every key can be captured, Esc included: Cancel and the close button cancel.
+// Keys held when another key is pressed form a combination (Shift + F, Q + E), up to 3 keys.
 public partial class CaptureDialog : PemWindow
 {
     public InputTrigger? Captured { get; private set; }
     public bool KeyboardOnly { get; init; }
 
-    private readonly List<ushort> _modifiers = new();
+    public const int MaxComboKeys = 3;
+
+    private readonly List<ushort> _held = new();     // keys down right now, in press order
 
     [DllImport("user32.dll")] private static extern uint MapVirtualKeyW(uint code, uint mapType);
     private const uint MAPVK_VK_TO_VSC_EX = 4;
@@ -43,45 +47,37 @@ public partial class CaptureDialog : PemWindow
         };
     }
 
-    private static bool IsModifier(Key k) =>
-        k is Key.LeftCtrl or Key.RightCtrl or Key.LeftShift or Key.RightShift or Key.LeftAlt or Key.RightAlt;
-
     private void OnKeyDown(object sender, KeyEventArgs e)
     {
         var key = e.Key == Key.System ? e.SystemKey : e.Key;
         e.Handled = true;
-        if (key == Key.Escape) { DialogResult = false; return; }
 
         ushort scan = ScanOf(key);
-        if (scan == 0) return;
+        if (scan == 0 || _held.Contains(scan)) return;      // unknown key or auto-repeat
 
-        if (IsModifier(key) && !KeyboardOnly)
+        if (KeyboardOnly)
         {
-            if (!_modifiers.Contains(scan)) _modifiers.Add(scan);
-            // A lone modifier is also a valid key (e.g. LShift for sprint) until another key is pressed.
             Set(new InputTrigger { Kind = InputKind.Key, Code = scan });
-            CaptureText.Text = KeyNames.FromScan(scan) + " …";
             return;
         }
 
-        var mods = new List<ushort>(_modifiers);
-        mods.Remove(scan);
+        var mods = _held.TakeLast(MaxComboKeys - 1).ToList();
+        _held.Add(scan);
         Set(new InputTrigger
         {
-            Kind = mods.Count > 0 && !KeyboardOnly ? InputKind.Chord : InputKind.Key,
+            Kind = mods.Count > 0 ? InputKind.Chord : InputKind.Key,
             Code = scan,
-            Modifiers = KeyboardOnly ? new List<ushort>() : mods,
+            Modifiers = mods,
         });
+        // While the keys are held another key can still join the combination.
+        if (Captured!.Modifiers.Count < MaxComboKeys - 1) CaptureText.Text = Captured.Describe() + " …";
     }
 
     private void OnKeyUp(object sender, KeyEventArgs e)
     {
         var key = e.Key == Key.System ? e.SystemKey : e.Key;
-        if (IsModifier(key))
-        {
-            _modifiers.Remove(ScanOf(key));
-            if (Captured is not null) CaptureText.Text = Captured.Describe();
-        }
+        _held.Remove(ScanOf(key));
+        if (Captured is not null) CaptureText.Text = Captured.Describe();
         e.Handled = true;
     }
 

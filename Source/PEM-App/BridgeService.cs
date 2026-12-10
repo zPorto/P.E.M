@@ -243,7 +243,23 @@ public sealed class BridgeService : IDisposable
 
     // ---- profiles, binds, macros -------------------------------------------------
 
+    // Automatic switching by program: a profile picked by hand stays active while the player
+    // goes back to the game that was in front when it was picked (Alt+Tab to P.E.M and back).
+    // Another game with its own profile coming to the front switches again.
+    private string? _lastGameExe;        // last program in front that a profile switches for
+    private bool _handPicked;
+    private string? _handPickedGame;     // null = the next game that comes to the front
+
+    // A profile chosen by the player (Profiles page, tray, new, import, delete).
     public void SwitchProfile(string name)
+    {
+        if (!_cfg.Profiles.Any(x => x.Name == name)) return;
+        _handPicked = true;
+        _handPickedGame = _lastGameExe;
+        ApplyProfile(name);
+    }
+
+    private void ApplyProfile(string name)
     {
         var p = _cfg.Profiles.FirstOrDefault(x => x.Name == name);
         if (p is null) return;
@@ -295,8 +311,19 @@ public sealed class BridgeService : IDisposable
         var match = _cfg.Profiles.FirstOrDefault(p =>
             !string.IsNullOrEmpty(p.AutoSwitchExe) &&
             string.Equals(p.AutoSwitchExe, exe, StringComparison.OrdinalIgnoreCase));
-        if (match is not null && match.Name != _cfg.ActiveProfileName)
-            SwitchProfile(match.Name);
+        if (match is null) return;
+        _lastGameExe = exe;
+        if (_handPicked)
+        {
+            _handPickedGame ??= exe;
+            if (string.Equals(_handPickedGame, exe, StringComparison.OrdinalIgnoreCase)) return;
+            _handPicked = false;
+        }
+        if (match.Name != _cfg.ActiveProfileName)
+        {
+            DebugLog.Write("profile", $"{exe} came to the front");
+            ApplyProfile(match.Name);
+        }
     }
 
     private void OnMacroPressed(Macro m)

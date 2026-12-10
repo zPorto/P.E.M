@@ -38,7 +38,7 @@
   <main style="padding:0 24px">
     <svg class="logo" viewBox="0 0 512 273" role="img" aria-label="P.E.M"><path fill="#FFFFFF" fill-rule="evenodd" d="M0,0 L154,0 L205,51 L205,111 L154,162 L51,162 L51,235 L13,273 L0,273 Z M51,51 L137,51 L153,67 L153,95 L137,111 L101,111 L51,161 Z"/><path fill="#00E3FD" d="M226,112 L307,112 L307,162 L205,162 L205,222 L320,222 L358,273 L154,273 L154,184 L163,184 L226,121 Z"/><path fill="#0062FD" d="M185,0 L319,0 L390,95 L461,0 L512,0 L512,273 L499,273 L461,235 L461,84 L390,179 L294,51 L225,51 L225,40 Z"/></svg>
     <h1>P.E.M user guide</h1>
-    <p>Mouse and keyboard as a virtual Xbox controller · version 0.1.6 beta · <a href="PEM-Guide.pt-BR.html">Versão em português</a></p>
+    <p>Mouse and keyboard as a virtual Xbox controller · version 0.1.7 beta · <a href="PEM-Guide.pt-BR.html">Versão em português</a></p>
   </main>
 </header>
 <div class="tribar"></div>
@@ -125,12 +125,16 @@
 <ul>
   <li>Each controller input can have several keys. When the same key appears in more than one list, the row higher in its list wins; move rows up and down to choose.</li>
   <li>Each key works as <b>hold</b> (pressed while you hold the key) or <b>long press</b> (pressed only after the key was held for a set time, 300 ms by default). A quick tap of a key that also has a long press still triggers its normal bind.</li>
+  <li><b>Key combinations</b>: when choosing a key, hold one or two keys and press the last one. With Ctrl, Shift or Alt (for example <i>Shift + F</i>) hold the modifier first, as usual. With ordinary keys (for example <i>Q + E</i>) the order does not matter: the combination fires when its last key goes down and ends as soon as either key is released. The first key's own bind still works while you hold it, so for a combination that should do only one thing use keys with no bind of their own.</li>
+  <li><b>Second input</b>: the column after the mode lets one key press two controller inputs at the same time, in the same mode. Example: in LB's list, key X with <i>+ RB</i> holds LB + RB while X is held. The key also shows in RB's list as <i>X + LB</i>.</li>
+  <li><b>Every key can be bound</b>, Esc included: in the key window, Cancel (or the window's close button) keeps the old key.</li>
   <li>The <b>Binds</b> page lists every bind of the profile in one table, with conflicts marked.</li>
 </ul>
 
 <h2 id="aim">6. Aim page</h2>
 <h3>Sensitivity X / Y</h3>
 <p>How far the right stick is pushed for a given mouse speed, left-right (X) and up-down (Y). Link them to keep them equal. Tune speed here, not in the game (see <a href="#game">Recommended game settings</a>).</p>
+<p>Values go from <b>0.01 to 80</b> with 3 significant digits (12.3, 1.23, 0.123), so every step is at most 1% and any mouse DPI from 100 to 32000 can reach the same aim speed. The slider is logarithmic: the same slider distance changes the speed by the same percentage at any value. Arrow keys change it by 1%, Page Up / Page Down by 10%; type an exact value in the box. <b>Mouse DPI</b> is the DPI set in your mouse's software (P.E.M cannot read it from the mouse). It does not change the aim; it is used by the line under it, which shows DPI × sensitivity and the hand speed at which the stick is fully pushed, and by the DPI calculator.</p>
 <h3>Deadzone</h3>
 <p>Games ignore small stick movements (their deadzone). P.E.M's <b>minimum</b> is where its stick push starts, so even the slowest mouse movement gets past the game's deadzone; set it to the game's deadzone. The <b>maximum</b> is where full push is reached. The diagram shows the result; circular is right for most games.</p>
 <h3>Smoothing</h3>
@@ -206,7 +210,8 @@
 <h2 id="profiles">10. Profiles</h2>
 <p>A profile holds binds, aim settings and the controller brand. On the <b>Profiles</b> page you can create, duplicate, rename, import, export and delete profiles.</p>
 <ul>
-  <li><b>Switch automatically</b>: type a game's exe name (for example <code>cod.exe</code>) and P.E.M switches to that profile when the game's window comes to the front.</li>
+  <li><b>Switch automatically</b>: type a game's exe name (for example <code>cod.exe</code>) and P.E.M switches to that profile when the game's window comes to the front. A profile you pick by hand stays active when you go back to the same game (Alt+Tab to P.E.M, pick another profile, Alt+Tab back); another game with its own profile coming to the front switches again.</li>
+  <li><b>Profile files</b>: every profile is saved as its own <code>.json</code> file in the <code>Profiles</code> folder next to <code>config.json</code>; <b>Open profile folder</b> shows it. Copy a file to back up or share a profile. To add one, put its file in the folder and use <i>Settings › Your files › Reload settings, profiles and macros</i> (or restart P.E.M); <b>Import</b> and <b>Export</b> still work for files anywhere. Renaming or deleting a profile renames or deletes its file. A file that cannot be read is listed in a warning and left untouched. On the first start of 0.1.7 the profiles in <code>config.json</code> move to the folder by themselves.</li>
   <li><b>Default profile</b>: tick it and P.E.M always opens with that profile (marked ★). With no default, P.E.M opens with the profile used last.</li>
 </ul>
 
@@ -221,7 +226,7 @@
   <tr><td>When you close the window</td><td><b>Keep P.E.M running in the tray</b> (a notice tells you, which you can switch off) or <b>Exit P.E.M</b> (asks for confirmation first). The tray menu always has Exit.</td></tr>
   <tr><td>Language</td><td>English or Portuguese, instantly.</td></tr>
   <tr><td>Guides</td><td>Recommended game settings (with the DPI guide and calculator) and <i>Open the user guide</i> (this page).</td></tr>
-  <tr><td>Your files</td><td><b>Open folder</b> shows the config folder. <b>Reload settings and macros</b> reads <code>config.json</code> and the macro folder again after you edited them outside P.E.M; changes not yet saved in the window are replaced by the files.</td></tr>
+  <tr><td>Your files</td><td><b>Open folder</b> shows the config folder. <b>Reload settings, profiles and macros</b> reads <code>config.json</code>, the profile folder and the macro folder again after you edited or added files outside P.E.M; changes not yet saved in the window are replaced by the files.</td></tr>
   <tr><td>Advanced › Edit the settings file (JSON)</td><td>Opens <code>config.json</code> (every setting and profile) in an editor that checks it before applying.</td></tr>
   <tr><td>Change notices</td><td>After a change is saved, a short message at the bottom of the window says whether it already works or what else to do (green: applied; amber: something to do, such as matching the game's deadzone or changing the mouse's DPI).</td></tr>
   <tr><td>Advanced › Debug mode</td><td>Adds a <b>Debug</b> page with a live log: keys and buttons, mouse reports per second and measured polling, controller updates per second and worst delay, binds and macros. Pause, copy or save it to report a problem. Leave it off while playing.</td></tr>
@@ -252,7 +257,7 @@
   <li><b>In-game sensitivity</b> sets the top turn speed, with the stick fully pushed, and scales every speed below it.</li>
 </ol>
 <p>If even your fastest flick turns too slowly, raise the in-game sensitivity. If normal aiming is too fast or too slow, change P.E.M's sensitivity. Higher DPI gives finer steps when you move slowly, but P.E.M's sensitivity cannot go below 0.5, so the highest DPI you can match is your sensitivity at 800 DPI × 1600. Windows pointer speed and "Enhance pointer precision" have no effect, because P.E.M reads the mouse's raw counts.</p>
-<p><i>Recommended game settings</i> in P.E.M has a calculator: enter your sensitivity, current DPI and new DPI, and <b>Use this sensitivity in the active profile</b> sets the matching value. Change the DPI itself in the mouse's software. Measured in MW4 (in-game sensitivity 4, Linear, P.E.M square-root curve): top turn speed about 1600 °/s, and 800 DPI × 1.0 gave roughly 25 cm of mouse travel per 360°.</p>
+<p><i>Recommended game settings</i> in P.E.M has a calculator. It starts from the active profile's sensitivity and mouse DPI; pick a common DPI (400 to 25600) or type any from 100 to 32000, and <b>Use this sensitivity in the active profile</b> sets Sensitivity X and Y (both by the same factor) and the profile's mouse DPI. Change the DPI itself in the mouse's software. Most FPS players use 400 to 1600 DPI; 1600 is a good choice for P.E.M, and above about 3200 there is little to gain. Measured in MW4 (in-game sensitivity 4, Linear, P.E.M square-root curve): top turn speed about 1600 °/s, and 800 DPI × 1.0 gave roughly 25 cm of mouse travel per 360°.</p>
 
 <h2 id="trouble">13. Problems and fixes</h2>
 <table>
@@ -271,7 +276,8 @@
 <h2 id="files">14. Files, folders and uninstalling</h2>
 <table>
   <tr><th>What</th><th>Where</th></tr>
-  <tr><td>Settings and profiles</td><td><code>%LOCALAPPDATA%\PEM\config.json</code></td></tr>
+  <tr><td>Settings</td><td><code>%LOCALAPPDATA%\PEM\config.json</code></td></tr>
+  <tr><td>Profiles (one file each)</td><td><code>%LOCALAPPDATA%\PEM\Profiles</code></td></tr>
   <tr><td>Crash log</td><td><code>%LOCALAPPDATA%\PEM\crash.log</code></td></tr>
   <tr><td>Macros (default folder)</td><td><code>C:\ProgramData\PEM\Macros</code></td></tr>
   <tr><td>Installer log</td><td><code>C:\ProgramData\PEM\Logs\setup.log</code></td></tr>
@@ -282,6 +288,6 @@
 <p>For scripts: <code>PEMSetup.exe /install /only=vigem /quiet</code> or <code>/uninstall /only=interception /quiet</code>. Parts: <code>dotnet</code>, <code>vigem</code>, <code>interception</code>, <code>app</code> (comma-separated). Exit code 0 = done, 3010 = restart Windows, 1 = failed, 2 = nothing done.</p>
 
 </main>
-<footer>P.E.M 0.1.6 beta</footer>
+<footer>P.E.M 0.1.7 beta</footer>
 </body>
 </html>

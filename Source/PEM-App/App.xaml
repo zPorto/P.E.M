@@ -21,6 +21,8 @@
             <conv:StickToPixels     x:Key="StickToPixels"/>
             <conv:TriggerToPct      x:Key="TriggerToPct"/>
             <conv:StringEqConv      x:Key="StringEqConv"/>
+            <conv:SensitivityToSlider x:Key="SensitivityToSlider"/>
+            <conv:SensitivityText   x:Key="SensitivityText"/>
         </ResourceDictionary>
     </Application.Resources>
 </Application>

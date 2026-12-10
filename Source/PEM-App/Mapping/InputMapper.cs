@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Linq;
 using CodKbmBridge.Models;
 using CodKbmBridge.Services;
 using CodKbmBridge.Vigem;
@@ -44,6 +45,8 @@ public sealed class InputMapper
         public Bind? Normal, Long, Engaged;
         public double DownAt;
         public bool LongFired, Momentary;
+        public bool Finished;     // a combo ended by releasing its other key; waits for its own key-up
+        public InputTrigger? Trigger => (Normal ?? Long)?.Trigger;
     }
     private sealed record Rapid(PadControl Control, double Start, double Hz, Press Owner);
 
@@ -131,10 +134,16 @@ public sealed class InputMapper
 
         if (!down)
         {
+            // Releasing any key of a key combination ends it, whichever key completed it.
+            if (kind == InputKind.Key)
+                foreach (var (otherId, other) in _presses)
+                    if (!otherId.Equals(id) && other.Trigger is { IsCombo: true } t && t.Uses(code))
+                    {
+                        Release(other);
+                        handled = true;
+                    }
             if (!_presses.Remove(id, out var released)) return handled;
-            if (released.Engaged is not null) Disengage(released);
-            else if (released.Long is not null && !released.LongFired && released.Normal is not null)
-                QuickTap(released.Normal);
+            Release(released);
             return true;
         }
 
@@ -162,7 +171,18 @@ public sealed class InputMapper
     {
         if (!down)
         {
-            if (!_macroKeys.Remove(id, out var held)) return false;
+            bool any = false;
+            if (kind == InputKind.Key)
+                foreach (var otherId in _macroKeys.Keys.ToList())
+                {
+                    if (otherId.Equals(id)) continue;
+                    var ended = _macroKeys[otherId].Where(m => m.Key.IsCombo && m.Key.Uses(code)).ToArray();
+                    if (ended.Length == 0) continue;
+                    foreach (var m in ended) ev.Add((m, false));
+                    _macroKeys[otherId] = _macroKeys[otherId].Except(ended).ToArray();   // entry stays until its own key-up
+                    any = true;
+                }
+            if (!_macroKeys.Remove(id, out var held)) return any;
             foreach (var m in held) ev.Add((m, false));
             return true;
         }
@@ -174,29 +194,39 @@ public sealed class InputMapper
         return true;
     }
 
+    // The controller inputs a bind presses: its own and, if set, the one pressed together with it.
+    private static IEnumerable<PadControl> Targets(Bind b)
+    {
+        if (PadControls.IsMacro(b.Control)) yield break;     // v0.1.2 macro keys are migrated on load
+        yield return b.Control;
+        if (b.AlsoPress != PadControl.None && b.AlsoPress != b.Control && !PadControls.IsMacro(b.AlsoPress))
+            yield return b.AlsoPress;
+    }
+
     private void Engage(Press p, Bind b)
     {
-        var c = b.Control;
-        if (PadControls.IsMacro(c)) return;     // v0.1.2 macro keys are migrated on load
-        switch (b.Mode)
+        foreach (var c in Targets(b))
         {
-            case BindMode.Toggle:
-                _toggled[(int)c] = !_toggled[(int)c];
-                break;
-            case BindMode.Tap:
-                Pulse(c);
-                break;
-            case BindMode.RapidFire:
-            case BindMode.Turbo:
-                if (p.Momentary) { Pulse(c); break; }
-                _rapids.Add(new Rapid(c, Now, Math.Clamp(b.RapidHz, 1, 30), p));
-                p.Engaged = b;
-                break;
-            default:   // Hold, LongPress
-                if (p.Momentary) { Pulse(c); break; }
-                _hold[(int)c]++;
-                p.Engaged = b;
-                break;
+            switch (b.Mode)
+            {
+                case BindMode.Toggle:
+                    _toggled[(int)c] = !_toggled[(int)c];
+                    break;
+                case BindMode.Tap:
+                    Pulse(c);
+                    break;
+                case BindMode.RapidFire:
+                case BindMode.Turbo:
+                    if (p.Momentary) { Pulse(c); break; }
+                    _rapids.Add(new Rapid(c, Now, Math.Clamp(b.RapidHz, 1, 30), p));
+                    p.Engaged = b;
+                    break;
+                default:   // Hold, LongPress
+                    if (p.Momentary) { Pulse(c); break; }
+                    _hold[(int)c]++;
+                    p.Engaged = b;
+                    break;
+            }
         }
     }
 
@@ -209,14 +239,25 @@ public sealed class InputMapper
             _rapids.RemoveAll(r => r.Owner == p);
             return;
         }
-        _hold[(int)b.Control] = Math.Max(0, _hold[(int)b.Control] - 1);
+        foreach (var c in Targets(b)) _hold[(int)c] = Math.Max(0, _hold[(int)c] - 1);
+    }
+
+    // Key released (or its combination ended): stop what it holds, or tap if a long press never fired.
+    private void Release(Press p)
+    {
+        if (p.Finished) return;
+        p.Finished = true;
+        if (p.Engaged is not null) Disengage(p);
+        else if (p.Long is not null && !p.LongFired && p.Normal is not null) QuickTap(p.Normal);
     }
 
     private void QuickTap(Bind b)
     {
-        if (PadControls.IsMacro(b.Control)) return;
-        if (b.Mode == BindMode.Toggle) _toggled[(int)b.Control] = !_toggled[(int)b.Control];
-        else Pulse(b.Control);
+        foreach (var c in Targets(b))
+        {
+            if (b.Mode == BindMode.Toggle) _toggled[(int)c] = !_toggled[(int)c];
+            else Pulse(c);
+        }
     }
 
     private void Pulse(PadControl c) => _pulseUntil[(int)c] = Now + TapMs;
@@ -334,7 +375,7 @@ public sealed class InputMapper
 
             foreach (var p in _presses.Values)
             {
-                if (p.Long is null || p.LongFired || p.Engaged is not null) continue;
+                if (p.Long is null || p.LongFired || p.Finished || p.Engaged is not null) continue;
                 if (now - p.DownAt >= Math.Clamp(p.Long.LongPressMs, 100, 3000))
                 {
                     p.LongFired = true;

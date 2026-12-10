@@ -1,7 +1,8 @@
 <UserControl x:Class="CodKbmBridge.Views.AimView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:v="clr-namespace:CodKbmBridge.Views">
+             xmlns:v="clr-namespace:CodKbmBridge.Views"
+             xmlns:m="clr-namespace:CodKbmBridge.Mapping">
     <UserControl.Resources>
         <Style x:Key="ValueBox" TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
             <Setter Property="Width" Value="70"/>
@@ -44,27 +45,39 @@
 
                             <DockPanel Margin="0,16,0,4">
                                 <TextBox Style="{StaticResource ValueBox}" ToolTip="{DynamicResource S.Tip.SensX}"
-                                         Text="{Binding SensitivityX, StringFormat='{}{0:0.0}', UpdateSourceTrigger=LostFocus}"/>
+                                         Text="{Binding SensitivityX, Converter={StaticResource SensitivityText}, UpdateSourceTrigger=LostFocus}"/>
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Style="{StaticResource SettingLabel}" Text="{DynamicResource S.Aim.SensX}"/>
                                     <ContentControl Style="{StaticResource HelpDot}" ToolTip="{DynamicResource S.Tip.SensX}"/>
                                 </StackPanel>
                             </DockPanel>
-                            <Slider Value="{Binding SensitivityX, Mode=TwoWay}" Minimum="0.5" Maximum="80"
-                                    TickFrequency="0.5" IsSnapToTickEnabled="True" SmallChange="0.5" LargeChange="5"
-                                    ToolTip="{DynamicResource S.Tip.SensX}"/>
+                            <Slider Value="{Binding SensitivityX, Mode=TwoWay, Converter={StaticResource SensitivityToSlider}}"
+                                    Minimum="{x:Static m:SensitivityScale.SliderMin}" Maximum="{x:Static m:SensitivityScale.SliderMax}"
+                                    SmallChange="{x:Static m:SensitivityScale.SliderSmallChange}" LargeChange="{x:Static m:SensitivityScale.SliderLargeChange}"
+                                    ToolTip="{DynamicResource S.Tip.SensSlider}"/>
 
                             <DockPanel Margin="0,14,0,4">
                                 <TextBox Style="{StaticResource ValueBox}" ToolTip="{DynamicResource S.Tip.SensY}"
-                                         Text="{Binding SensitivityY, StringFormat='{}{0:0.0}', UpdateSourceTrigger=LostFocus}"/>
+                                         Text="{Binding SensitivityY, Converter={StaticResource SensitivityText}, UpdateSourceTrigger=LostFocus}"/>
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Style="{StaticResource SettingLabel}" Text="{DynamicResource S.Aim.SensY}"/>
                                     <ContentControl Style="{StaticResource HelpDot}" ToolTip="{DynamicResource S.Tip.SensY}"/>
                                 </StackPanel>
                             </DockPanel>
-                            <Slider Value="{Binding SensitivityY, Mode=TwoWay}" Minimum="0.5" Maximum="80"
-                                    TickFrequency="0.5" IsSnapToTickEnabled="True" SmallChange="0.5" LargeChange="5"
-                                    ToolTip="{DynamicResource S.Tip.SensY}"/>
+                            <Slider Value="{Binding SensitivityY, Mode=TwoWay, Converter={StaticResource SensitivityToSlider}}"
+                                    Minimum="{x:Static m:SensitivityScale.SliderMin}" Maximum="{x:Static m:SensitivityScale.SliderMax}"
+                                    SmallChange="{x:Static m:SensitivityScale.SliderSmallChange}" LargeChange="{x:Static m:SensitivityScale.SliderLargeChange}"
+                                    ToolTip="{DynamicResource S.Tip.SensSlider}"/>
+
+                            <DockPanel Margin="0,14,0,4">
+                                <TextBox Style="{StaticResource ValueBox}" ToolTip="{DynamicResource S.Tip.MouseDpi}"
+                                         Text="{Binding MouseDpi, UpdateSourceTrigger=LostFocus}"/>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource SettingLabel}" Text="{DynamicResource S.Aim.MouseDpi}"/>
+                                    <ContentControl Style="{StaticResource HelpDot}" ToolTip="{DynamicResource S.Tip.MouseDpi}"/>
+                                </StackPanel>
+                            </DockPanel>
+                            <TextBlock Text="{Binding FeelText}" Style="{StaticResource CardHint}" TextWrapping="Wrap" Margin="0,6,0,0"/>
                         </StackPanel>
                     </Border>
 

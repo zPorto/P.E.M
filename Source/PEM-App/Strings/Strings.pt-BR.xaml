@@ -123,7 +123,9 @@
     <s:String x:Key="S.BindEdit.Title">Teclas</s:String>
     <s:String x:Key="S.BindEdit.RoleLine">No jogo: {0}</s:String>
     <s:String x:Key="S.BindEdit.RoleNone">O que esta entrada faz depende do jogo.</s:String>
-    <s:String x:Key="S.BindEdit.Help">Cada linha é uma tecla que aciona esta entrada. A lista está em ordem de prioridade: se a mesma tecla também for usada em outro lugar, a linha mais acima vence. Escolha como cada tecla se comporta na coluna Modo.</s:String>
+    <s:String x:Key="S.BindEdit.Help">Cada linha é uma tecla ou combinação de teclas que aciona esta entrada. A lista está em ordem de prioridade: se a mesma tecla também for usada em outro lugar, a linha mais acima vence. Escolha como cada tecla se comporta na coluna Modo e, na coluna seguinte, outra entrada que a tecla aciona ao mesmo tempo (por exemplo LB + RB em uma tecla).</s:String>
+    <s:String x:Key="S.BindEdit.AlsoNone">Sem segunda entrada</s:String>
+    <s:String x:Key="S.Tip.BindAlso">Outra entrada do controle que esta tecla aciona ao mesmo tempo, no mesmo modo. Exemplo: LB + RB em uma tecla.</s:String>
     <s:String x:Key="S.BindEdit.Empty">Nenhuma tecla ainda. Clique em "Adicionar tecla".</s:String>
     <s:String x:Key="S.BindEdit.Add">Adicionar tecla</s:String>
     <s:String x:Key="S.BindEdit.Ms">ms</s:String>
@@ -172,8 +174,8 @@
     <s:String x:Key="S.Capture.Title">Escolha uma tecla</s:String>
     <s:String x:Key="S.Capture.ToggleTitle">Escolha a tecla de ativar</s:String>
     <s:String x:Key="S.Bind.Capture">Pressione uma tecla ou botão do mouse</s:String>
-    <s:String x:Key="S.Capture.Hint">Esc cancela. Para uma combinação, segure Ctrl, Shift ou Alt primeiro e depois pressione a tecla.</s:String>
-    <s:String x:Key="S.Capture.HintKeyboard">Esc cancela. Aqui só teclas do teclado podem ser usadas.</s:String>
+    <s:String x:Key="S.Capture.Hint">Qualquer tecla pode ser usada, inclusive Esc. Para uma combinação, segure uma ou duas teclas e pressione a última (Shift + F, Q + E). Cancelar mantém a tecla antiga.</s:String>
+    <s:String x:Key="S.Capture.HintKeyboard">Qualquer tecla do teclado pode ser usada, inclusive Esc. Cancelar mantém a tecla antiga.</s:String>
     <s:String x:Key="S.Capture.Zone">Pressione uma tecla, clique com um botão do mouse dentro desta caixa ou gire a roda</s:String>
     <s:String x:Key="S.Capture.ZoneKeyboard">Pressione uma tecla</s:String>
     <s:String x:Key="S.Capture.Waiting">aguardando…</s:String>
@@ -196,13 +198,17 @@
     <!-- Aim page -->
     <s:String x:Key="S.Aim.Hint">Como seu mouse vira o analógico direito. Comece com o padrão e mude uma coisa de cada vez.</s:String>
     <s:String x:Key="S.Aim.SensTitle">Sensibilidade</s:String>
-    <s:String x:Key="S.Aim.SensHint">Quanto o analógico direito se move para cada movimento do mouse. Mais alto gira mais rápido.</s:String>
+    <s:String x:Key="S.Aim.SensHint">Quanto o analógico direito se move para cada pedacinho de movimento do mouse. Mais alto gira mais rápido. De 0,01 a 80 com 3 algarismos significativos, para que qualquer DPI até 32000 alcance a mesma velocidade de mira.</s:String>
     <s:String x:Key="S.Aim.SensX">Sensibilidade X (esquerda / direita)</s:String>
     <s:String x:Key="S.Aim.SensY">Sensibilidade Y (cima / baixo)</s:String>
     <s:String x:Key="S.Aim.SensLink">Vincular X e Y</s:String>
     <s:String x:Key="S.Tip.SensX">Velocidade horizontal. Aumente se virar para os lados parecer lento. O valor inicial é 12.</s:String>
     <s:String x:Key="S.Tip.SensY">Velocidade vertical. Alguns jogadores deixam um pouco abaixo de X para controlar melhor o recuo.</s:String>
     <s:String x:Key="S.Tip.SensLink">Quando ligado, mudar X também muda Y na mesma proporção.</s:String>
+    <s:String x:Key="S.Tip.SensSlider">Cada passo do controle deslizante muda a velocidade na mesma porcentagem, em qualquer DPI. Setas: 1% por toque; Page Up / Page Down: 10%. Digite um valor exato na caixa.</s:String>
+    <s:String x:Key="S.Aim.MouseDpi">DPI do mouse (definido no software do mouse)</s:String>
+    <s:String x:Key="S.Tip.MouseDpi">O DPI em que o mouse está configurado no software dele, de 100 a 32000. O P.E.M não consegue lê-lo do mouse; ele é usado na linha abaixo e pela calculadora de DPI. Sozinho, não muda a mira.</s:String>
+    <s:String x:Key="S.Aim.SensFeel">Em {0} DPI: DPI × sensibilidade = {1}. O analógico fica todo empurrado a uma velocidade da mão de {2} cm/s ({3} pol/s); mover mais rápido não gira mais rápido.</s:String>
     <s:String x:Key="S.Aim.DzTitle">Zona morta</s:String>
     <s:String x:Key="S.Aim.DzHint">Jogos ignoram movimentos muito pequenos do analógico. Estes ajustes definem onde seu movimento de mouse começa e termina no analógico.</s:String>
     <s:String x:Key="S.Aim.DzMin">Mínimo</s:String>
@@ -277,7 +283,7 @@
     <s:String x:Key="S.Profile.Export">Exportar</s:String>
     <s:String x:Key="S.Profile.Import">Importar</s:String>
     <s:String x:Key="S.Profile.AutoSwitch">Trocar automaticamente para este programa</s:String>
-    <s:String x:Key="S.Profile.AutoSwitchHint">Quando este programa vier para a frente, o P.E.M troca para este perfil sozinho. Exemplo: cod.exe. Deixe vazio para trocar manualmente.</s:String>
+    <s:String x:Key="S.Profile.AutoSwitchHint">Quando este programa vem para a frente, o P.E.M troca para este perfil sozinho. Exemplo: cod.exe. Um perfil escolhido à mão continua ativo quando você volta para o mesmo jogo; outro jogo com perfil próprio troca de novo. Deixe vazio para trocar à mão.</s:String>
     <s:String x:Key="S.Tip.ProfileList">Clique em um perfil para torná-lo o ativo.</s:String>
     <s:String x:Key="S.Tip.ProfileAdd">Criar um perfil novo com as teclas e ajustes padrão.</s:String>
     <s:String x:Key="S.Tip.ProfileDuplicate">Fazer uma cópia do perfil selecionado, para testar sem perder o original.</s:String>
@@ -324,7 +330,7 @@
     <s:String x:Key="S.Settings.StartTrayHint">O P.E.M abre como um ícone ao lado do relógio em vez de uma janela.</s:String>
     <s:String x:Key="S.Tip.StartTray">Útil se o P.E.M já estiver configurado e você só quiser ativá-lo no jogo.</s:String>
     <s:String x:Key="S.Settings.FilesTitle">Seus arquivos</s:String>
-    <s:String x:Key="S.Settings.FilesHint">Seus perfis e ajustes são salvos automaticamente no config.json desta pasta. Copie-o para fazer backup de tudo.</s:String>
+    <s:String x:Key="S.Settings.FilesHint">Seus ajustes são salvos automaticamente no config.json desta pasta, e cada perfil em um arquivo próprio na pasta Profiles dentro dela. Copie a pasta para fazer backup de tudo.</s:String>
     <s:String x:Key="S.Settings.OpenFolder">Abrir pasta</s:String>
     <s:String x:Key="S.Tip.OpenFolder">Abre no Explorador de Arquivos a pasta com config.json e crash.log.</s:String>
 
@@ -516,6 +522,12 @@ Ele pode estar escondido na bandeja do sistema, ao lado do relógio (clique na s
     <s:String x:Key="S.Profile.DefaultIs">★ Perfil padrão: {0}</s:String>
     <s:String x:Key="S.Profile.DefaultNone">Sem perfil padrão: o P.E.M abre com o último perfil usado.</s:String>
     <s:String x:Key="S.Tip.ProfileDefault">Ative para que o perfil selecionado seja sempre o inicial do P.E.M. Só um perfil pode ser o padrão.</s:String>
+    <s:String x:Key="S.Profile.FolderTitle">Arquivos de perfil</s:String>
+    <s:String x:Key="S.Profile.FolderHint">Cada perfil é salvo como um arquivo .json próprio nesta pasta. Copie um arquivo para fazer backup ou compartilhar; coloque um arquivo de perfil aqui e use Configurações › Recarregar para adicioná-lo.</s:String>
+    <s:String x:Key="S.Profile.OpenFolder">Abrir pasta de perfis</s:String>
+    <s:String x:Key="S.Tip.ProfileFolder">Abre no Explorer a pasta com seus arquivos de perfil.</s:String>
+    <s:String x:Key="S.Msg.ProfilesSkipped" xml:space="preserve">Alguns arquivos da pasta de perfis não puderam ser lidos e não foram carregados. Eles ficaram intactos em:
+{0}</s:String>
     <s:String x:Key="S.Aim.SmoothOn">Suavização</s:String>
     <s:String x:Key="S.Aim.SmoothOnHint">Desligada: o stick segue só os últimos relatórios do mouse (4 relatórios, 8 a 32 ms), então a mira para no instante em que o mouse para. A sensibilidade continua igual.</s:String>
     <s:String x:Key="S.Tip.SmoothOn">Ligada: a mira desliza conforme a velocidade de retorno abaixo. Desligada: a resposta mais direta que o P.E.M consegue dar.</s:String>
@@ -764,16 +776,16 @@ Ele pode estar escondido na bandeja do sistema, ao lado do relógio (clique na s
     <s:String x:Key="S.Notice.DefaultSet">Perfil padrão definido. O P.E.M abre com ele daqui em diante.</s:String>
     <s:String x:Key="S.Notice.DefaultCleared">Sem perfil padrão. O P.E.M abre com o último perfil usado.</s:String>
     <s:String x:Key="S.Notice.ConfigApplied">Configuração aplicada e salva.</s:String>
-    <s:String x:Key="S.Notice.Reloaded">Configurações e macros recarregadas da pasta de configuração.</s:String>
-    <s:String x:Key="S.Notice.ReloadedWithErrors">Recarregado, mas {0} arquivo(s) de macro não puderam ser lidos. A página Macros mostra quais.</s:String>
+    <s:String x:Key="S.Notice.Reloaded">Configurações, perfis e macros recarregados da pasta de configuração.</s:String>
+    <s:String x:Key="S.Notice.ReloadedWithErrors">Recarregado, mas {0} arquivo(s) de macro ou perfil não puderam ser lidos. Eles foram deixados como estão.</s:String>
     <s:String x:Key="S.Notice.CurveSaved">Curva “{0}” salva. Ela pode ser carregada em qualquer perfil.</s:String>
     <s:String x:Key="S.Notice.DpiApplied">Sensibilidade do P.E.M ajustada para {0}. Agora coloque o mouse em {1} DPI no software dele: a velocidade da mira só bate quando os dois forem trocados.</s:String>
     <s:String x:Key="S.Tip.NoticeClose">Esconde esta mensagem.</s:String>
     <s:String x:Key="S.Reload.Title">Recarregar configurações</s:String>
     <s:String x:Key="S.Reload.Failed">Não foi possível recarregar o arquivo de configuração.</s:String>
     <s:String x:Key="S.Reload.NoFile">O config.json não foi encontrado na pasta de configuração.</s:String>
-    <s:String x:Key="S.Settings.ReloadConfig">Recarregar configurações e macros</s:String>
-    <s:String x:Key="S.Tip.ReloadConfig">Lê de novo o config.json e a pasta de macros. Use depois de editar esses arquivos fora do P.E.M. Mudanças ainda não salvas na janela são trocadas pelo que está nos arquivos.</s:String>
+    <s:String x:Key="S.Settings.ReloadConfig">Recarregar configurações, perfis e macros</s:String>
+    <s:String x:Key="S.Tip.ReloadConfig">Lê de novo o config.json, a pasta de perfis e a pasta de macros. Use depois de editar ou adicionar esses arquivos fora do P.E.M. Mudanças ainda não salvas na janela são trocadas pelo que está nos arquivos.</s:String>
     <s:String x:Key="S.Settings.ArmSound">Som ao armar e desarmar</s:String>
     <s:String x:Key="S.Settings.ArmSoundHint">Um bipe subindo ao armar e um descendo ao desarmar, para saber o estado sem abrir a janela.</s:String>
     <s:String x:Key="S.Tip.ArmSound">Toca um bipe curto cada vez que a tecla de ativar arma ou desarma o P.E.M. Ao ligar esta opção, o bipe de armado toca uma vez como amostra.</s:String>
@@ -827,21 +839,24 @@ Ele pode estar escondido na bandeja do sistema, ao lado do relógio (clique na s
     <s:String x:Key="S.DpiGuide.Rules">Se até o seu movimento mais rápido gira devagar demais, aumente a sensibilidade do jogo. Se a mira normal está rápida ou lenta demais, mude a sensibilidade do P.E.M. Ao trocar o DPI, mantenha DPI × sensibilidade igual com a calculadora abaixo. A velocidade do ponteiro do Windows e “Aumentar precisão do ponteiro” não fazem efeito: o P.E.M lê as contagens brutas do mouse.</s:String>
     <s:String x:Key="S.DpiGuide.Example">Medido no MW4 (sensibilidade do jogo 4, Linear, curva raiz quadrada no P.E.M): a velocidade de giro máxima foi de cerca de 1600 °/s, e 800 DPI × 1,0 deu uns 25 cm de mouse por 360°. Dobrar DPI × sensibilidade corta essa distância pela metade.</s:String>
     <s:String x:Key="S.Dpi.Title">Mesma velocidade de mira em outro DPI</s:String>
-    <s:String x:Key="S.Dpi.Hint">Digite a sua sensibilidade do P.E.M, o DPI que você usa agora e o DPI que quer usar. O resultado mantém DPI × sensibilidade igual.</s:String>
+    <s:String x:Key="S.Dpi.Hint">Começa com a sensibilidade e o DPI do mouse do perfil ativo. Escolha ou digite o DPI que você quer; o resultado mantém DPI × sensibilidade igual, então a mira fica exatamente como antes. A maioria dos jogadores de FPS usa de 400 a 1600 DPI; o P.E.M funciona de 100 a 32000.</s:String>
     <s:String x:Key="S.Dpi.Sensitivity">Sensibilidade do P.E.M</s:String>
     <s:String x:Key="S.Dpi.CurrentDpi">DPI atual</s:String>
     <s:String x:Key="S.Dpi.NewDpi">DPI novo</s:String>
+    <s:String x:Key="S.Dpi.Presets">Novo DPI:</s:String>
+    <s:String x:Key="S.Dpi.SameDpi">Mesmo DPI: mantenha a sensibilidade em {0}.</s:String>
+    <s:String x:Key="S.Tip.DpiPresets">Valores de DPI comuns. Clique em um para usá-lo como novo DPI.</s:String>
     <s:String x:Key="S.Dpi.Apply">Usar esta sensibilidade no perfil ativo</s:String>
     <s:String x:Key="S.Dpi.Invalid">Digite uma sensibilidade acima de 0 e os dois valores de DPI.</s:String>
     <s:String x:Key="S.Dpi.InvalidRange">O DPI precisa estar entre {0} e {1}, e a sensibilidade acima de 0.</s:String>
     <s:String x:Key="S.Dpi.Edpi">DPI × sensibilidade: {0} agora, {1} depois.</s:String>
-    <s:String x:Key="S.Dpi.BelowMin">Necessário: {0}, abaixo do mínimo do P.E.M, que é {1}. Em {1} a mira fica {2}% diferente. Escolha um DPI menor ou baixe a sensibilidade do jogo.</s:String>
+    <s:String x:Key="S.Dpi.BelowMin">Necessário: {0}, abaixo do mínimo do P.E.M de {1}. Em {1} a mira fica {2}% mais rápida. Escolha um DPI menor.</s:String>
     <s:String x:Key="S.Dpi.AboveMax">Necessário: {0}, acima do máximo do P.E.M, que é {1}. Escolha um DPI maior.</s:String>
-    <s:String x:Key="S.Dpi.ResultRounded">Coloque a sensibilidade do P.E.M em {0} (exato: {1}; {2}% de diferença, porque o P.E.M usa uma casa decimal).</s:String>
-    <s:String x:Key="S.Dpi.Result">Coloque a sensibilidade do P.E.M em {0} para a mesma velocidade de mira.</s:String>
+    <s:String x:Key="S.Dpi.ResultRounded">Coloque a sensibilidade do P.E.M em {0} (exato: {1}; {2}% de diferença, porque o P.E.M guarda 3 algarismos significativos).</s:String>
+    <s:String x:Key="S.Dpi.Result">Coloque a sensibilidade do P.E.M em {0} e o mouse em {1} DPI para a mesma velocidade de mira.</s:String>
     <s:String x:Key="S.Dpi.Cap">Analógico todo empurrado a uma velocidade da mão de {0} pol/s ({1} cm/s) agora, {2} pol/s ({3} cm/s) depois.</s:String>
     <s:String x:Key="S.Tip.DpiSensitivity">Preenchido com a Sensibilidade X do perfil ativo.</s:String>
-    <s:String x:Key="S.Tip.DpiCurrent">O DPI que o mouse usa agora, ajustado no software dele.</s:String>
+    <s:String x:Key="S.Tip.DpiCurrent">O DPI que o mouse usa agora. Preenchido com o DPI do mouse do perfil ativo (página Mira).</s:String>
     <s:String x:Key="S.Tip.DpiNew">O DPI para o qual você quer trocar.</s:String>
-    <s:String x:Key="S.Tip.DpiApply">Coloca a Sensibilidade X e Y do perfil ativo no resultado. Troque o DPI do mouse você mesmo no software dele.</s:String>
+    <s:String x:Key="S.Tip.DpiApply">Ajusta a Sensibilidade X e Y do perfil ativo (as duas pelo mesmo fator) e o DPI do mouse dele. Mude o DPI do mouse você mesmo no software dele.</s:String>
 </ResourceDictionary>

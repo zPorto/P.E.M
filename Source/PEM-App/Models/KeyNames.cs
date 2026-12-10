@@ -5,6 +5,10 @@ internal static class KeyNames
 {
     public const ushort Extended = 0xE000;
 
+    // Ctrl, Shift and Alt (left and right).
+    public static bool IsModifier(ushort s) =>
+        s is 0x1D or 0x2A or 0x36 or 0x38 or (0x1D | Extended) or (0x38 | Extended);
+
     public static string FromScan(ushort s)
     {
         if ((s & Extended) != 0)

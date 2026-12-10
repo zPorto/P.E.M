@@ -123,7 +123,9 @@
     <s:String x:Key="S.BindEdit.Title">Keys</s:String>
     <s:String x:Key="S.BindEdit.RoleLine">In game: {0}</s:String>
     <s:String x:Key="S.BindEdit.RoleNone">What this input does depends on the game.</s:String>
-    <s:String x:Key="S.BindEdit.Help">Each row is a key that presses this input. The list is in priority order: if the same key is also used somewhere else, the row higher up wins. Choose how each key behaves in the Mode column.</s:String>
+    <s:String x:Key="S.BindEdit.Help">Each row is a key or key combination that presses this input. The list is in priority order: if the same key is also used somewhere else, the row higher up wins. Choose how each key behaves in the Mode column, and in the next column another input the key presses at the same time (for example LB + RB on one key).</s:String>
+    <s:String x:Key="S.BindEdit.AlsoNone">No second input</s:String>
+    <s:String x:Key="S.Tip.BindAlso">Another controller input this key presses at the same time, in the same mode. Example: LB + RB on one key.</s:String>
     <s:String x:Key="S.BindEdit.Empty">No keys yet. Click "Add key".</s:String>
     <s:String x:Key="S.BindEdit.Add">Add key</s:String>
     <s:String x:Key="S.BindEdit.Ms">ms</s:String>
@@ -172,8 +174,8 @@
     <s:String x:Key="S.Capture.Title">Choose a key</s:String>
     <s:String x:Key="S.Capture.ToggleTitle">Choose the toggle key</s:String>
     <s:String x:Key="S.Bind.Capture">Press a key or mouse button</s:String>
-    <s:String x:Key="S.Capture.Hint">Esc cancels. For a combination, hold Ctrl, Shift or Alt first, then press the key.</s:String>
-    <s:String x:Key="S.Capture.HintKeyboard">Esc cancels. Only keyboard keys can be used here.</s:String>
+    <s:String x:Key="S.Capture.Hint">Every key can be used, Esc too. For a combination, hold one or two keys and then press the last one (Shift + F, Q + E). Cancel keeps the old key.</s:String>
+    <s:String x:Key="S.Capture.HintKeyboard">Every keyboard key can be used, Esc too. Cancel keeps the old key.</s:String>
     <s:String x:Key="S.Capture.Zone">Press a key, click a mouse button inside this box, or scroll the wheel</s:String>
     <s:String x:Key="S.Capture.ZoneKeyboard">Press a key</s:String>
     <s:String x:Key="S.Capture.Waiting">waiting…</s:String>
@@ -196,13 +198,17 @@
     <!-- Aim page -->
     <s:String x:Key="S.Aim.Hint">How your mouse becomes the right stick. Start with the defaults and change one thing at a time.</s:String>
     <s:String x:Key="S.Aim.SensTitle">Sensitivity</s:String>
-    <s:String x:Key="S.Aim.SensHint">How far the right stick moves for each bit of mouse movement. Higher turns faster.</s:String>
+    <s:String x:Key="S.Aim.SensHint">How far the right stick moves for each bit of mouse movement. Higher turns faster. From 0.01 to 80 with 3 significant digits, so every DPI up to 32000 can reach the same aim speed.</s:String>
     <s:String x:Key="S.Aim.SensX">Sensitivity X (left / right)</s:String>
     <s:String x:Key="S.Aim.SensY">Sensitivity Y (up / down)</s:String>
     <s:String x:Key="S.Aim.SensLink">Link X and Y</s:String>
     <s:String x:Key="S.Tip.SensX">Horizontal speed. Raise it if turning left and right feels slow. The starting value is 12.</s:String>
     <s:String x:Key="S.Tip.SensY">Vertical speed. Some players keep it a little lower than X for steadier recoil control.</s:String>
     <s:String x:Key="S.Tip.SensLink">When on, changing X also changes Y by the same amount.</s:String>
+    <s:String x:Key="S.Tip.SensSlider">Each step of the slider changes the speed by the same percentage, at any DPI. Arrow keys: 1% per press; Page Up / Page Down: 10%. Type an exact value in the box.</s:String>
+    <s:String x:Key="S.Aim.MouseDpi">Mouse DPI (set in the mouse's software)</s:String>
+    <s:String x:Key="S.Tip.MouseDpi">The DPI your mouse is set to in its own software, 100 to 32000. P.E.M cannot read it from the mouse; it is used for the line below and by the DPI calculator. It does not change the aim by itself.</s:String>
+    <s:String x:Key="S.Aim.SensFeel">At {0} DPI: DPI × sensitivity = {1}. The stick is fully pushed at a hand speed of {2} cm/s ({3} in/s); faster movement turns no faster.</s:String>
     <s:String x:Key="S.Aim.DzTitle">Deadzone</s:String>
     <s:String x:Key="S.Aim.DzHint">Games ignore tiny stick movements. These settings decide where your mouse movement starts and stops on the stick.</s:String>
     <s:String x:Key="S.Aim.DzMin">Minimum</s:String>
@@ -277,7 +283,7 @@
     <s:String x:Key="S.Profile.Export">Export</s:String>
     <s:String x:Key="S.Profile.Import">Import</s:String>
     <s:String x:Key="S.Profile.AutoSwitch">Switch automatically for this program</s:String>
-    <s:String x:Key="S.Profile.AutoSwitchHint">When this program comes to the front, P.E.M switches to this profile by itself. Example: cod.exe. Leave empty to switch by hand.</s:String>
+    <s:String x:Key="S.Profile.AutoSwitchHint">When this program comes to the front, P.E.M switches to this profile by itself. Example: cod.exe. A profile you pick by hand stays active when you go back to the same game; another game with its own profile switches again. Leave empty to switch by hand.</s:String>
     <s:String x:Key="S.Tip.ProfileList">Click a profile to make it the active one.</s:String>
     <s:String x:Key="S.Tip.ProfileAdd">Create a new profile with the default keys and settings.</s:String>
     <s:String x:Key="S.Tip.ProfileDuplicate">Make a copy of the selected profile, to experiment without losing the original.</s:String>
@@ -324,7 +330,7 @@
     <s:String x:Key="S.Settings.StartTrayHint">P.E.M opens as an icon next to the clock instead of a window.</s:String>
     <s:String x:Key="S.Tip.StartTray">Useful if P.E.M is already set up and you only want to arm it in game.</s:String>
     <s:String x:Key="S.Settings.FilesTitle">Your files</s:String>
-    <s:String x:Key="S.Settings.FilesHint">Your profiles and settings are saved automatically in config.json in this folder. Copy it to back everything up.</s:String>
+    <s:String x:Key="S.Settings.FilesHint">Your settings are saved automatically in config.json in this folder, and each profile as its own file in the Profiles folder inside it. Copy the folder to back everything up.</s:String>
     <s:String x:Key="S.Settings.OpenFolder">Open folder</s:String>
     <s:String x:Key="S.Tip.OpenFolder">Opens the folder with config.json and crash.log in File Explorer.</s:String>
 
@@ -516,6 +522,12 @@ It may be hidden in the system tray, next to the clock (click the ^ arrow if you
     <s:String x:Key="S.Profile.DefaultIs">★ Default profile: {0}</s:String>
     <s:String x:Key="S.Profile.DefaultNone">No default profile: P.E.M opens with the profile used last.</s:String>
     <s:String x:Key="S.Tip.ProfileDefault">Turn on to make the selected profile the one P.E.M always starts with. Only one profile can be the default.</s:String>
+    <s:String x:Key="S.Profile.FolderTitle">Profile files</s:String>
+    <s:String x:Key="S.Profile.FolderHint">Every profile is saved as its own .json file in this folder. Copy a file to back it up or share it; put a profile file here and use Settings › Reload to add it.</s:String>
+    <s:String x:Key="S.Profile.OpenFolder">Open profile folder</s:String>
+    <s:String x:Key="S.Tip.ProfileFolder">Opens the folder with your profile files in Explorer.</s:String>
+    <s:String x:Key="S.Msg.ProfilesSkipped" xml:space="preserve">Some files in the profile folder could not be read, so they were not loaded. They were left untouched in:
+{0}</s:String>
     <s:String x:Key="S.Aim.SmoothOn">Smoothing</s:String>
     <s:String x:Key="S.Aim.SmoothOnHint">Off: the stick follows only the last few mouse reports (4 reports, 8 to 32 ms), so aim stops the moment the mouse stops. Sensitivity stays the same.</s:String>
     <s:String x:Key="S.Tip.SmoothOn">On: aim glides by the return speed below. Off: the most direct response P.E.M can give.</s:String>
@@ -764,16 +776,16 @@ It may be hidden in the system tray, next to the clock (click the ^ arrow if you
     <s:String x:Key="S.Notice.DefaultSet">Default profile set. P.E.M opens with it from now on.</s:String>
     <s:String x:Key="S.Notice.DefaultCleared">No default profile. P.E.M opens with the profile used last.</s:String>
     <s:String x:Key="S.Notice.ConfigApplied">Config applied and saved.</s:String>
-    <s:String x:Key="S.Notice.Reloaded">Settings and macros reloaded from the config folder.</s:String>
-    <s:String x:Key="S.Notice.ReloadedWithErrors">Reloaded, but {0} macro file(s) could not be read. The Macros page lists them.</s:String>
+    <s:String x:Key="S.Notice.Reloaded">Settings, profiles and macros reloaded from the config folder.</s:String>
+    <s:String x:Key="S.Notice.ReloadedWithErrors">Reloaded, but {0} macro or profile file(s) could not be read. They were left as they are.</s:String>
     <s:String x:Key="S.Notice.CurveSaved">Curve “{0}” saved. It can be loaded in every profile.</s:String>
     <s:String x:Key="S.Notice.DpiApplied">P.E.M sensitivity set to {0}. Now set your mouse to {1} DPI in its own software: the aim speed only matches once both are changed.</s:String>
     <s:String x:Key="S.Tip.NoticeClose">Hide this message.</s:String>
     <s:String x:Key="S.Reload.Title">Reload settings</s:String>
     <s:String x:Key="S.Reload.Failed">The config file could not be reloaded.</s:String>
     <s:String x:Key="S.Reload.NoFile">config.json was not found in the config folder.</s:String>
-    <s:String x:Key="S.Settings.ReloadConfig">Reload settings and macros</s:String>
-    <s:String x:Key="S.Tip.ReloadConfig">Reads config.json and the macro folder again. Use it after editing those files outside P.E.M. Changes not yet saved in the window are replaced by what is in the files.</s:String>
+    <s:String x:Key="S.Settings.ReloadConfig">Reload settings, profiles and macros</s:String>
+    <s:String x:Key="S.Tip.ReloadConfig">Reads config.json, the profile folder and the macro folder again. Use it after editing or adding those files outside P.E.M. Changes not yet saved in the window are replaced by what is in the files.</s:String>
     <s:String x:Key="S.Settings.ArmSound">Sound when arming and disarming</s:String>
     <s:String x:Key="S.Settings.ArmSoundHint">A rising beep when armed, a falling beep when disarmed, so you know the state without the window.</s:String>
     <s:String x:Key="S.Tip.ArmSound">Plays a short beep each time the toggle key arms or disarms P.E.M. Turning this on plays the armed beep once as a preview.</s:String>
@@ -827,21 +839,24 @@ It may be hidden in the system tray, next to the clock (click the ^ arrow if you
     <s:String x:Key="S.DpiGuide.Rules">If even your fastest flick turns too slowly, raise the in-game sensitivity. If normal aiming is too fast or too slow, change P.E.M's sensitivity. When you change DPI, keep DPI × sensitivity the same with the calculator below. Windows pointer speed and “Enhance pointer precision” have no effect: P.E.M reads the mouse's raw counts.</s:String>
     <s:String x:Key="S.DpiGuide.Example">Measured in MW4 (in-game sensitivity 4, Linear, P.E.M square-root curve): the top turn speed was about 1600 °/s, and 800 DPI × 1.0 gave roughly 25 cm of mouse travel per 360°. Doubling DPI × sensitivity halves that distance.</s:String>
     <s:String x:Key="S.Dpi.Title">Same aim speed at another DPI</s:String>
-    <s:String x:Key="S.Dpi.Hint">Enter your P.E.M sensitivity, the DPI you use now and the DPI you want. The result keeps DPI × sensitivity the same.</s:String>
+    <s:String x:Key="S.Dpi.Hint">Starts from the active profile's sensitivity and mouse DPI. Pick or type the DPI you want; the result keeps DPI × sensitivity the same, so the aim feels exactly as before. Most FPS players use 400 to 1600 DPI; P.E.M works from 100 to 32000.</s:String>
     <s:String x:Key="S.Dpi.Sensitivity">P.E.M sensitivity</s:String>
     <s:String x:Key="S.Dpi.CurrentDpi">Current DPI</s:String>
     <s:String x:Key="S.Dpi.NewDpi">New DPI</s:String>
+    <s:String x:Key="S.Dpi.Presets">New DPI:</s:String>
+    <s:String x:Key="S.Dpi.SameDpi">Same DPI: keep the sensitivity at {0}.</s:String>
+    <s:String x:Key="S.Tip.DpiPresets">Common DPI steps. Click one to use it as the new DPI.</s:String>
     <s:String x:Key="S.Dpi.Apply">Use this sensitivity in the active profile</s:String>
     <s:String x:Key="S.Dpi.Invalid">Enter a sensitivity above 0 and both DPI values.</s:String>
     <s:String x:Key="S.Dpi.InvalidRange">DPI must be between {0} and {1}, and sensitivity above 0.</s:String>
     <s:String x:Key="S.Dpi.Edpi">DPI × sensitivity: {0} now, {1} after.</s:String>
-    <s:String x:Key="S.Dpi.BelowMin">Needed: {0}, below P.E.M's minimum of {1}. At {1} the aim is {2}% off. Choose a lower DPI or lower the in-game sensitivity.</s:String>
+    <s:String x:Key="S.Dpi.BelowMin">Needed: {0}, below P.E.M's minimum of {1}. At {1} the aim is {2}% faster. Choose a lower DPI.</s:String>
     <s:String x:Key="S.Dpi.AboveMax">Needed: {0}, above P.E.M's maximum of {1}. Choose a higher DPI.</s:String>
-    <s:String x:Key="S.Dpi.ResultRounded">Set P.E.M sensitivity to {0} (exact: {1}; {2}% off, because P.E.M uses one decimal).</s:String>
-    <s:String x:Key="S.Dpi.Result">Set P.E.M sensitivity to {0} for the same aim speed.</s:String>
+    <s:String x:Key="S.Dpi.ResultRounded">Set P.E.M sensitivity to {0} (exact: {1}; {2}% off, because P.E.M keeps 3 significant digits).</s:String>
+    <s:String x:Key="S.Dpi.Result">Set P.E.M sensitivity to {0} and the mouse to {1} DPI for the same aim speed.</s:String>
     <s:String x:Key="S.Dpi.Cap">Stick fully pushed at a hand speed of {0} in/s ({1} cm/s) now, {2} in/s ({3} cm/s) after.</s:String>
     <s:String x:Key="S.Tip.DpiSensitivity">Filled in from the active profile's Sensitivity X.</s:String>
-    <s:String x:Key="S.Tip.DpiCurrent">The DPI your mouse uses now, as set in its own software.</s:String>
+    <s:String x:Key="S.Tip.DpiCurrent">The DPI your mouse uses now. Filled in from the active profile's Mouse DPI (Aim page).</s:String>
     <s:String x:Key="S.Tip.DpiNew">The DPI you want to switch to.</s:String>
-    <s:String x:Key="S.Tip.DpiApply">Sets Sensitivity X and Y of the active profile to the result. Change the mouse's DPI yourself in its software.</s:String>
+    <s:String x:Key="S.Tip.DpiApply">Sets the active profile's Sensitivity X and Y (both by the same factor) and its Mouse DPI. Change the mouse's DPI yourself in its software.</s:String>
 </ResourceDictionary>

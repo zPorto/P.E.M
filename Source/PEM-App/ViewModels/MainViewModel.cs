@@ -7,6 +7,7 @@ using System.Reflection;
 using System.Text.Json;
 using System.Windows;
 using System.Windows.Threading;
+using CodKbmBridge.Mapping;
 using CodKbmBridge.Models;
 using CodKbmBridge.Services;
 using CodKbmBridge.Views;
@@ -99,6 +100,7 @@ public partial class MainViewModel : ObservableObject
             UpdatePollingStatus();
             LoadSavedCurves();
             DpiCalc?.Refresh();
+            foreach (var p in Profiles) p.RefreshTexts();
             OnPropertyChanged(nameof(DefaultProfileText));
         };
 
@@ -412,7 +414,7 @@ public partial class MainViewModel : ObservableObject
                 c,
                 ControlText.Name(c, ActiveProfile.Brand),
                 ControlText.Role(c),
-                ControlText.Keys(p, c),
+                ControlText.Keys(p, c, ActiveProfile.Brand),
                 p.Binds.Any(b => b.Control == c && losers.ContainsKey(b))));
         }
         OnPropertyChanged(nameof(ControlRows));
@@ -725,13 +727,12 @@ public partial class MainViewModel : ObservableObject
             var info = new FileInfo(AppConfig.Path);
             if (!info.Exists) throw new FileNotFoundException(Loc.T("S.Reload.NoFile"), AppConfig.Path);
             if (info.Length > MaxConfigBytes) throw new InvalidDataException(Loc.T("S.Msg.FileTooLarge"));
-            ApplyConfig(AppConfig.FromJson(File.ReadAllText(AppConfig.Path)));
+            ApplyConfig(AppConfig.FromJson(File.ReadAllText(AppConfig.Path), readProfileFolder: true));
             App.Tray?.Relabel();
-            DebugLog.Write("app", "config and macros reloaded from disk");
-            ShowNotice(_macroLib.LoadErrors.Count > 0
-                           ? Loc.F("S.Notice.ReloadedWithErrors", _macroLib.LoadErrors.Count)
-                           : Loc.T("S.Notice.Reloaded"),
-                       _macroLib.LoadErrors.Count > 0);
+            DebugLog.Write("app", "config, profiles and macros reloaded from disk");
+            int skipped = _macroLib.LoadErrors.Count + ProfileFolder.LoadErrors.Count;
+            ShowNotice(skipped > 0 ? Loc.F("S.Notice.ReloadedWithErrors", skipped) : Loc.T("S.Notice.Reloaded"), skipped > 0);
+            if (ProfileFolder.LoadErrors.Count > 0) App.ShowSkippedProfiles();
         }
         catch (Exception ex)
         {
@@ -916,7 +917,8 @@ public partial class MainViewModel : ObservableObject
     [RelayCommand]
     private void ShowOptimalSettings()
     {
-        DpiCalc = new DpiCalculator(ActiveProfile?.SensitivityX ?? 1);
+        DpiCalc = new DpiCalculator(ActiveProfile?.Model.SensitivityX ?? SensitivityScale.Default,
+                                    ActiveProfile?.Model.MouseDpi ?? SensitivityScale.DefaultDpi);
         var w = new OptimalSettingsWindow { Owner = Application.Current.MainWindow, DataContext = this };
         w.ShowDialog();
     }
@@ -926,14 +928,18 @@ public partial class MainViewModel : ObservableObject
     private void ApplyDpiSensitivity()
     {
         if (ActiveProfile is null || DpiCalc is not { CanApply: true } calc) return;
-        double s = calc.Result.Rounded;
+        var p = ActiveProfile;
+        double ratio = calc.Ratio;
+        double yBefore = p.Model.SensitivityY;
         _lastProfileChange = null;
-        ActiveProfile.SensitivityX = s;
-        if (!ActiveProfile.LinkSensitivity) ActiveProfile.SensitivityY = s;
+        p.SensitivityX = calc.Result.Rounded;
+        // X and Y change by the same factor, so a different vertical speed keeps its proportion.
+        if (!p.LinkSensitivity) p.SensitivityY = SensitivityScale.Clean(yBefore * ratio);
         int dpi = calc.NewDpi;
-        ShowNotice(Loc.F("S.Notice.DpiApplied", ActiveProfile.Model.SensitivityX.ToString("0.0"), dpi), true);
+        p.MouseDpi = dpi;
+        ShowNotice(Loc.F("S.Notice.DpiApplied", SensitivityScale.Format(p.Model.SensitivityX), dpi), true);
         // The calculator now starts from the new pair, so it reads "no change needed".
-        calc.Sensitivity = ActiveProfile.Model.SensitivityX;
+        calc.Sensitivity = p.Model.SensitivityX;
         calc.CurrentDpi = dpi;
     }
 
@@ -950,6 +956,20 @@ public partial class MainViewModel : ObservableObject
     public event Action? CurveReset;
 
     [RelayCommand] private void SaveConfig() => SaveNow();
+
+    public string ProfileFolderPath => ProfileFolder.Path;
+
+    [RelayCommand]
+    private void OpenProfileFolder()
+    {
+        try
+        {
+            SaveNow();      // the files show the current settings
+            Directory.CreateDirectory(ProfileFolder.Path);
+            System.Diagnostics.Process.Start("explorer.exe", ProfileFolder.Path);
+        }
+        catch { }
+    }
 
     [RelayCommand]
     private void OpenConfigFolder()

@@ -61,6 +61,7 @@ public partial class App : Application
             if (AppConfig.LoadError is not null)
                 PemMessage.Show(Loc.F("S.Msg.ConfigBroken", AppConfig.Path + ".broken") + "\n\n" + AppConfig.LoadError,
                                 Loc.T("S.AppTitle"), PemMessageKind.Warning);
+            if (ProfileFolder.LoadErrors.Count > 0) ShowSkippedProfiles();
 
             // Missing drivers: stay off and show what is missing instead of an error.
             var req = MainVm.Requirements.CheckNow();
@@ -116,6 +117,15 @@ public partial class App : Application
             flat.Contains("xaml") || flat.Contains("baml")         ? Loc.T("S.Err.HintUi") :
                                                                      Loc.T("S.Err.HintUnknown");
         return ex.GetType().Name + ": " + msg + (string.IsNullOrEmpty(inner) ? "" : "\n\n" + inner) + "\n\n" + hint;
+    }
+
+    // Profile files that could not be read stay in the folder untouched; this says which.
+    public static void ShowSkippedProfiles()
+    {
+        var list = string.Join("\n", System.Linq.Enumerable.Take(ProfileFolder.LoadErrors, 6)) +
+                   (ProfileFolder.LoadErrors.Count > 6 ? "\n…" : "");
+        PemMessage.Show(Loc.F("S.Msg.ProfilesSkipped", ProfileFolder.Path) + "\n\n" + list,
+                        Loc.T("S.Nav.Profiles"), PemMessageKind.Warning);
     }
 
     public static void ShowMain()

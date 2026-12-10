@@ -72,6 +72,8 @@ public sealed class AppConfig
     public bool StartMinimizedToTray { get; set; } = false;
     public bool TrayHintShown { get; set; } = false;
 
+    // Saved one file per profile in ProfileFolder.Path. config.json lists them only if those
+    // files could not be written, and profiles in it are read once (from v0.1.6 and older).
     public List<Profile> Profiles { get; set; } = new();
     public string ActiveProfileName { get; set; } = "Call of Duty (default)";
 
@@ -111,6 +113,7 @@ public sealed class AppConfig
             cfg = new AppConfig();
             if (!existed) cfg.ConfigVersion = CurrentVersion;   // fresh install: nothing to migrate
         }
+        AddFolderProfiles(cfg);
         Migrate(cfg);
         EnsureInvariants(cfg);
         ApplyLanguageDefaults(cfg);
@@ -120,10 +123,12 @@ public sealed class AppConfig
     }
 
     // For the JSON editor: parses and repairs a config the same way loading does. Throws on invalid JSON.
-    public static AppConfig FromJson(string json)
+    // readProfileFolder: also read the profile folder, as when P.E.M starts (reload from disk).
+    public static AppConfig FromJson(string json, bool readProfileFolder = false)
     {
         var cfg = JsonSerializer.Deserialize<AppConfig>(json, JsonOptions)
                   ?? throw new InvalidDataException("empty");
+        if (readProfileFolder) AddFolderProfiles(cfg);
         Migrate(cfg);
         EnsureInvariants(cfg);
         cfg.Language = LocalizationService.Normalize(cfg.Language);
@@ -150,11 +155,26 @@ public sealed class AppConfig
         {
             EnsureInvariants(this);
             Directory.CreateDirectory(Folder);
+            // Profile files first: config.json drops the profiles only once they are on disk.
+            bool profilesSaved = ProfileFolder.Write(Profiles);
+            var node = JsonSerializer.SerializeToNode(this, JsonOptions)!.AsObject();
+            if (profilesSaved) node.Remove(nameof(Profiles));
             var tmp = Path + ".tmp";
-            File.WriteAllText(tmp, JsonSerializer.Serialize(this, JsonOptions));
+            File.WriteAllText(tmp, node.ToJsonString(JsonOptions));
             File.Move(tmp, Path, overwrite: true);
         }
         catch { }
+    }
+
+    // The profile folder's profiles, then any in config.json with a name not taken
+    // (written before v0.1.7, or kept there because the folder could not be written).
+    private static void AddFolderProfiles(AppConfig cfg)
+    {
+        var merged = ProfileFolder.Read();
+        foreach (var p in cfg.Profiles ?? new List<Profile>())
+            if (p is not null && !merged.Any(x => string.Equals(x.Name, p.Name, StringComparison.OrdinalIgnoreCase)))
+                merged.Add(p);
+        cfg.Profiles = merged;
     }
 
     public Profile ActiveProfile =>
@@ -201,7 +221,7 @@ public sealed class AppConfig
     {
         if (p.HipSensitivity is double hip)
         {
-            double s = Math.Round(Math.Clamp(hip / Mapping.AimMath.SensitivityUnit, 0.5, 80), 1);
+            double s = Mapping.SensitivityScale.Clean(hip / Mapping.AimMath.SensitivityUnit);
             p.SensitivityX = s;
             p.SensitivityY = s;
         }
@@ -221,6 +241,8 @@ public sealed class AppConfig
                 b.Control = PadControls.FromLegacy(b.Action);
             b.Action = PadAction.None;
             if (b.Mode == BindMode.Turbo) b.Mode = BindMode.RapidFire;
+            if (b.AlsoPress == b.Control || PadControls.IsMacro(b.AlsoPress) || !Enum.IsDefined(b.AlsoPress))
+                b.AlsoPress = PadControl.None;
             b.Trigger ??= new InputTrigger();
             b.Trigger.Modifiers ??= new List<ushort>();
         }
@@ -249,8 +271,9 @@ public sealed class AppConfig
             cfg.Profiles.Add(DefaultProfile.BuildCod());
         foreach (var p in cfg.Profiles)
         {
-            p.SensitivityX = Clean(p.SensitivityX, 0.5, 80, 12);
-            p.SensitivityY = Clean(p.SensitivityY, 0.5, 80, 12);
+            p.SensitivityX = Mapping.SensitivityScale.Clean(p.SensitivityX);
+            p.SensitivityY = Mapping.SensitivityScale.Clean(p.SensitivityY);
+            p.MouseDpi     = Mapping.SensitivityScale.CleanDpi(p.MouseDpi);
             p.DeadzoneMin  = Clean(p.DeadzoneMin, 0, 0.9, 0.14);
             p.DeadzoneMax  = Clean(p.DeadzoneMax, 0.1, 1, 1);
             p.AccumulatorDecayHz = Clean(p.AccumulatorDecayHz, 1, 120, 35);

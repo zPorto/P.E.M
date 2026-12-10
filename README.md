@@ -9,7 +9,7 @@ controller, while you play with mouse and keyboard.
 
 ## For players
 
-1. Get `PEMSetup-v0.1.6-BETA-win-x64.zip`, unzip it and run `PEMSetup.exe`.
+1. Get `PEMSetup-v0.1.7-BETA-win-x64.zip`, unzip it and run `PEMSetup.exe`.
 2. Pick your language and install folder, then click **Install**. The installer adds
    the .NET 8 runtime, the ViGEmBus driver (virtual controller) and the Interception
    driver (mouse and keyboard reader) when they are missing.
@@ -75,7 +75,8 @@ put the driver files in `Drivers`, then double-click `1-CHECK.cmd` and `2-BUILD.
 | What | Where |
 |---|---|
 | Program | The folder chosen in the installer (default `C:\Program Files\PEM`); a copy of the installer for uninstalling is in its `Uninstall` folder |
-| Your profiles and settings | `%LOCALAPPDATA%\PEM\config.json` |
+| Your settings | `%LOCALAPPDATA%\PEM\config.json` |
+| Your profiles (one file each) | `%LOCALAPPDATA%\PEM\Profiles` |
 | Installer and diagnostic logs | `C:\ProgramData\PEM\Logs` |
 
 Uninstalling keeps your profiles and settings.
@@ -95,7 +96,7 @@ um controle, enquanto você joga com mouse e teclado.
 
 ## Para quem vai jogar
 
-1. Pegue o `PEMSetup-v0.1.6-BETA-win-x64.zip`, descompacte e rode o `PEMSetup.exe`.
+1. Pegue o `PEMSetup-v0.1.7-BETA-win-x64.zip`, descompacte e rode o `PEMSetup.exe`.
 2. Escolha o idioma e a pasta de instalação e clique em **Instalar**. O instalador
    coloca o runtime do .NET 8, o driver ViGEmBus (controle virtual) e o driver
    Interception (leitor de mouse e teclado) quando estiverem faltando.
@@ -162,7 +163,8 @@ coloque os arquivos dos drivers em `Drivers` e dê dois cliques em `1-CHECK.cmd`
 | O quê | Onde |
 |---|---|
 | Programa | A pasta escolhida no instalador (padrão `C:\Program Files\PEM`); uma cópia do instalador para desinstalar fica na pasta `Uninstall` dela |
-| Seus perfis e ajustes | `%LOCALAPPDATA%\PEM\config.json` |
+| Seus ajustes | `%LOCALAPPDATA%\PEM\config.json` |
+| Seus perfis (um arquivo cada) | `%LOCALAPPDATA%\PEM\Profiles` |
 | Registros do instalador e do diagnóstico | `C:\ProgramData\PEM\Logs` |
 
 Desinstalar mantém seus perfis e ajustes.

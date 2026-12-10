@@ -42,7 +42,9 @@ static class Program
         Icons();
         Social();
         GuideImages();
-        File.Copy(sourceJpg, Path.Combine(Out, "source", "pem-logo-original.jpg"), true);
+        var keptJpg = Path.Combine(Out, "source", "pem-logo-original.jpg");
+        if (!string.Equals(Path.GetFullPath(sourceJpg), Path.GetFullPath(keptJpg), StringComparison.OrdinalIgnoreCase))
+            File.Copy(sourceJpg, keptJpg, true);     // the documented command passes the kept copy itself
         Console.WriteLine("done");
         return rc;
     }
@@ -254,7 +256,7 @@ static class Program
         }
         Card(Path.Combine("social", "github-social-preview.png"), 1280, 640, 520, 150,
              "Mouse & keyboard → virtual Xbox controller", "Windows  ·  .NET 8  ·  MIT", 40);
-        Card(Path.Combine("social", "readme-banner.png"), 1280, 400, 360, 70,
+        Card(Path.Combine("social", "readme-banner.png"), 1280, 460, 360, 64,
              "Mouse & keyboard → virtual Xbox controller", "Mouse e teclado → controle de Xbox virtual", 34);
     }
 

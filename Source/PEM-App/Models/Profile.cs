@@ -17,8 +17,13 @@ public sealed class Profile
 
     // Aim sensitivity, separate for horizontal (X) and vertical (Y) mouse movement.
     // User scale: stick push per mouse count = value * Mapping.AimMath.SensitivityUnit.
+    // Range and precision: Mapping.SensitivityScale (0.01 to 80, 3 significant digits).
     public double SensitivityX { get; set; } = 12.0;
     public double SensitivityY { get; set; } = 12.0;
+
+    // The mouse's DPI as set in its own software (P.E.M cannot read it from the mouse).
+    // Only for the Aim page readout and the DPI calculator; the aim itself uses raw counts.
+    public int MouseDpi { get; set; } = Mapping.SensitivityScale.DefaultDpi;
 
     // How fast the right stick returns to center when the mouse stops (per second).
     public double AccumulatorDecayHz { get; set; } = 35.0;

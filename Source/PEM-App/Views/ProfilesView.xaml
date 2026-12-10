@@ -83,6 +83,18 @@
                     </StackPanel>
                 </CheckBox>
                 <TextBlock Text="{Binding DefaultProfileText}" Foreground="{StaticResource CyanBrush}" Margin="30,8,0,0" TextWrapping="Wrap"/>
+
+                <Border Style="{StaticResource CardDivider}" Margin="0,18,0,14"/>
+                <TextBlock Style="{StaticResource FieldLabel}" Text="{DynamicResource S.Profile.FolderTitle}"/>
+                <TextBlock Style="{StaticResource CardHint}" Text="{DynamicResource S.Profile.FolderHint}" Margin="0,4,0,8" TextWrapping="Wrap"/>
+                <TextBlock Text="{Binding ProfileFolderPath, Mode=OneTime}" FontFamily="Cascadia Mono, Consolas" FontSize="12"
+                           Foreground="{StaticResource Fg1Brush}" TextWrapping="Wrap" Margin="0,0,0,10"/>
+                <Button Command="{Binding OpenProfileFolderCommand}" HorizontalAlignment="Left" ToolTip="{DynamicResource S.Tip.ProfileFolder}">
+                    <StackPanel Orientation="Horizontal">
+                        <Path Style="{StaticResource IconPathSmall}" Data="{StaticResource Icon.Folder}" Margin="0,0,6,0"/>
+                        <TextBlock Text="{DynamicResource S.Profile.OpenFolder}"/>
+                    </StackPanel>
+                </Button>
             </StackPanel>
         </Border>
     </Grid>

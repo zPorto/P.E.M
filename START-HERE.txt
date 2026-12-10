@@ -3,8 +3,8 @@
 ===========================================================
 
 JUST WANT TO PLAY? / SO QUER JOGAR?
-  Use Release\PEMSetup-v0.1.6-BETA-win-x64.zip -> PEMSetup.exe
-  Use o Release\PEMSetup-v0.1.6-BETA-win-x64.zip -> PEMSetup.exe
+  Use Release\PEMSetup-v0.1.7-BETA-win-x64.zip -> PEMSetup.exe
+  Use o Release\PEMSetup-v0.1.7-BETA-win-x64.zip -> PEMSetup.exe
   Windows warning? See README.txt in that zip.
   Aviso do Windows? Veja o README.txt dentro desse zip.
 

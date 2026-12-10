@@ -19,6 +19,8 @@ public partial class BindListDialog : PemWindow
     private readonly PadBrand _brand;
     private readonly List<Section> _sections = new();
 
+    internal PadBrand Brand => _brand;
+
     public BindListDialog(Profile profile, PadControl[] controls, string title, PadBrand brand)
     {
         InitializeComponent();
@@ -150,6 +152,14 @@ public partial class BindListDialog : PemWindow
 
     public sealed record ModeOption(BindMode Mode, string Name, string Tip);
 
+    // "Also press" choices for a row of this input: nothing, or any other controller input.
+    public sealed record AlsoOption(PadControl Control, string Name);
+
+    public static IReadOnlyList<AlsoOption> AlsoOptions(PadControl own, PadBrand brand) =>
+        new[] { new AlsoOption(PadControl.None, Loc.T("S.BindEdit.AlsoNone")) }
+            .Concat(PadControls.All.Where(c => c != own).Select(c => new AlsoOption(c, "+ " + ControlText.Name(c, brand))))
+            .ToList();
+
     public static IReadOnlyList<ModeOption> ModeOptions() => new[]
     {
         new ModeOption(BindMode.Hold,      Loc.T("S.Mode.Hold"),      Loc.T("S.Tip.Mode.Hold")),
@@ -183,6 +193,7 @@ public partial class BindListDialog : PemWindow
         public Section Section { get; }
         public Bind Model { get; }
         public IReadOnlyList<ModeOption> Modes { get; } = ModeOptions();
+        public IReadOnlyList<AlsoOption> Also { get; }
 
         [ObservableProperty] private int number;
         [ObservableProperty] private bool canMoveUp;
@@ -190,6 +201,7 @@ public partial class BindListDialog : PemWindow
         [ObservableProperty] private string triggerText = "";
         [ObservableProperty] private string conflictText = "";
         [ObservableProperty] private ModeOption? selectedMode;
+        [ObservableProperty] private AlsoOption? selectedAlso;
 
         public Row(Section section, Bind model)
         {
@@ -197,7 +209,11 @@ public partial class BindListDialog : PemWindow
             Model = model;
             if (model.Mode == BindMode.Turbo) model.Mode = BindMode.RapidFire;
             selectedMode = Modes.FirstOrDefault(m => m.Mode == model.Mode) ?? Modes[0];
+            Also = AlsoOptions(section.Control, section.Owner.Brand);
+            selectedAlso = Also.FirstOrDefault(a => a.Control == model.AlsoPress) ?? Also[0];
         }
+
+        partial void OnSelectedAlsoChanged(AlsoOption? value) => Model.AlsoPress = value?.Control ?? PadControl.None;
 
         public bool HasConflict => ConflictText.Length > 0;
         public bool ShowLongPress => Model.Mode == BindMode.LongPress;

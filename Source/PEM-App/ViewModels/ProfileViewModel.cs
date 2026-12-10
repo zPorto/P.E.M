@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using CodKbmBridge.Mapping;
 using CodKbmBridge.Models;
 using CommunityToolkit.Mvvm.ComponentModel;
 
@@ -17,6 +18,7 @@ public partial class ProfileViewModel : ObservableObject
     [ObservableProperty] private double sensitivityX;
     [ObservableProperty] private double sensitivityY;
     [ObservableProperty] private bool   linkSensitivity = true;
+    [ObservableProperty] private int    mouseDpi;
     [ObservableProperty] private double accumulatorDecayHz;
     [ObservableProperty] private double deadzoneMin;
     [ObservableProperty] private double deadzoneMax;
@@ -48,6 +50,7 @@ public partial class ProfileViewModel : ObservableObject
         sensitivityX = model.SensitivityX;
         sensitivityY = model.SensitivityY;
         linkSensitivity = Math.Abs(model.SensitivityX - model.SensitivityY) < 1e-9;
+        mouseDpi = model.MouseDpi;
         accumulatorDecayHz = model.AccumulatorDecayHz;
         deadzoneMin = model.DeadzoneMin;
         deadzoneMax = model.DeadzoneMax;
@@ -126,16 +129,39 @@ public partial class ProfileViewModel : ObservableObject
 
     partial void OnSensitivityXChanged(double value)
     {
-        Model.SensitivityX = Math.Round(Math.Clamp(value, 0.5, 80), 1);
+        Model.SensitivityX = SensitivityScale.Clean(value, Model.SensitivityX);
         if (LinkSensitivity && Math.Abs(SensitivityY - value) > 1e-9) SensitivityY = value;
+        OnPropertyChanged(nameof(FeelText));
         Changed?.Invoke();
     }
     partial void OnSensitivityYChanged(double value)
     {
-        Model.SensitivityY = Math.Round(Math.Clamp(value, 0.5, 80), 1);
+        Model.SensitivityY = SensitivityScale.Clean(value, Model.SensitivityY);
         if (LinkSensitivity && Math.Abs(SensitivityX - value) > 1e-9) SensitivityX = value;
+        OnPropertyChanged(nameof(FeelText));
         Changed?.Invoke();
     }
+    partial void OnMouseDpiChanged(int value)
+    {
+        Model.MouseDpi = SensitivityScale.CleanDpi(value);
+        if (value != Model.MouseDpi) { MouseDpi = Model.MouseDpi; return; }   // out of range: show what was kept
+        OnPropertyChanged(nameof(FeelText));
+        Changed?.Invoke();
+    }
+
+    // "At 800 DPI: DPI × sensitivity = 9600 ..." for the Aim page, from the stored values.
+    public string FeelText
+    {
+        get
+        {
+            double s = Model.SensitivityX;
+            double ips = SensitivityScale.FullStickInchesPerSecond(s, Model.MouseDpi);
+            return Services.Loc.F("S.Aim.SensFeel", Model.MouseDpi, Math.Round(s * Model.MouseDpi).ToString("0"),
+                                  (ips * 2.54).ToString("0.#"), ips.ToString("0.#"));
+        }
+    }
+
+    public void RefreshTexts() => OnPropertyChanged(nameof(FeelText));
     partial void OnLinkSensitivityChanged(bool value)
     {
         if (value && Math.Abs(SensitivityY - SensitivityX) > 1e-9) SensitivityY = SensitivityX;

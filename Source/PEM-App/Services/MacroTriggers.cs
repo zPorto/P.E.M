@@ -22,7 +22,9 @@ public sealed class MacroTriggers
         var keyed = usable.Where(m => m.Source == MacroSource.Key && !m.Key.IsEmpty).ToList();
         foreach (var g in keyed.Where(m => m.Key.Kind != InputKind.Chord).GroupBy(m => (m.Key.Kind, m.Key.Code)))
             _plain[g.Key] = g.ToArray();
-        foreach (var g in keyed.Where(m => m.Key.Kind == InputKind.Chord).GroupBy(m => m.Key.Code))
+        foreach (var g in keyed.Where(m => m.Key.Kind == InputKind.Chord)
+                               .SelectMany(m => BindResolver.ChordKeys(m.Key).Select(k => (Key: k, Macro: m)))
+                               .GroupBy(x => x.Key, x => x.Macro))
             _chords[g.Key] = g.ToArray();
 
         ByControl = usable
@@ -36,7 +38,7 @@ public sealed class MacroTriggers
     {
         if (kind == InputKind.Key && _chords.TryGetValue(code, out var chords))
         {
-            var held = chords.Where(m => m.Key.Modifiers.Count > 0 && m.Key.Modifiers.All(keysDown.Contains)).ToArray();
+            var held = BindResolver.HeldChords(chords, m => m.Key, keysDown);
             if (held.Length > 0) return held;
         }
         return _plain.TryGetValue((kind, code), out var list) ? list : Array.Empty<Macro>();
