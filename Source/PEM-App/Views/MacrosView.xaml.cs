@@ -88,14 +88,27 @@ public partial class MacrosView : UserControl
 
     private void BuildOptions()
     {
-        ControlOptions = MacroViewModel.ControlOptions(Brand);
-        ConditionOptions = new[]
+        // Built once, then only renamed, so the drop-downs keep each macro's inputs and condition.
+        if (ControlOptions is null)
+            ControlOptions = MacroViewModel.ControlOptions(Brand);
+        else
+            foreach (var o in ControlOptions) o.Name = ControlText.Name(o.Control, Brand);
+
+        ConditionOptions ??= new[]
         {
-            new ChoiceOption<MacroCondition>(MacroCondition.Always,      Loc.T("S.Macros.Cond.Always")),
-            new ChoiceOption<MacroCondition>(MacroCondition.AdsOnly,     Loc.T("S.Macros.Cond.Ads")),
-            new ChoiceOption<MacroCondition>(MacroCondition.WhileFiring, Loc.T("S.Macros.Cond.Firing")),
-            new ChoiceOption<MacroCondition>(MacroCondition.NotFiring,   Loc.T("S.Macros.Cond.NotFiring")),
+            new ChoiceOption<MacroCondition>(MacroCondition.Always,      ""),
+            new ChoiceOption<MacroCondition>(MacroCondition.AdsOnly,     ""),
+            new ChoiceOption<MacroCondition>(MacroCondition.WhileFiring, ""),
+            new ChoiceOption<MacroCondition>(MacroCondition.NotFiring,   ""),
         };
+        foreach (var o in ConditionOptions)
+            o.Name = Loc.T(o.Value switch
+            {
+                MacroCondition.AdsOnly     => "S.Macros.Cond.Ads",
+                MacroCondition.WhileFiring => "S.Macros.Cond.Firing",
+                MacroCondition.NotFiring   => "S.Macros.Cond.NotFiring",
+                _                          => "S.Macros.Cond.Always",
+            });
     }
 
     // ---- list -----------------------------------------------------------------------

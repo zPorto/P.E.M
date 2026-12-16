@@ -140,16 +140,20 @@ public sealed class MacroLibrary
         }
     }
 
-    // Adds the built-in macros once (first start of v0.1.3 or a new install).
+    // Adds each built-in macro once: all of them on a new install, and on an update only
+    // the ones added since the version that last ran (v0.2.0 adds the A+D macro).
     public void EnsureDefaults()
     {
-        if (_cfg.DefaultMacrosAdded) return;
-        foreach (var m in DefaultMacros.Build())
+        int seen = _cfg.DefaultMacrosAdded ? Math.Max(_cfg.DefaultMacrosVersion, 1) : 0;
+        if (seen >= DefaultMacros.Version) return;
+        foreach (var (m, since) in DefaultMacros.Build())
         {
+            if (since <= seen) continue;
             if (Items.Any(x => string.Equals(x.Name, m.Name, StringComparison.OrdinalIgnoreCase))) continue;
             try { Save(m); } catch (Exception ex) { LoadErrors.Add($"{m.Name}: {ex.Message}"); }
         }
         _cfg.DefaultMacrosAdded = true;
+        _cfg.DefaultMacrosVersion = DefaultMacros.Version;
         _cfg.Save();
     }
 

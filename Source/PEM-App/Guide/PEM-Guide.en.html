@@ -38,7 +38,7 @@
   <main style="padding:0 24px">
     <svg class="logo" viewBox="0 0 512 273" role="img" aria-label="P.E.M"><path fill="#FFFFFF" fill-rule="evenodd" d="M0,0 L154,0 L205,51 L205,111 L154,162 L51,162 L51,235 L13,273 L0,273 Z M51,51 L137,51 L153,67 L153,95 L137,111 L101,111 L51,161 Z"/><path fill="#00E3FD" d="M226,112 L307,112 L307,162 L205,162 L205,222 L320,222 L358,273 L154,273 L154,184 L163,184 L226,121 Z"/><path fill="#0062FD" d="M185,0 L319,0 L390,95 L461,0 L512,0 L512,273 L499,273 L461,235 L461,84 L390,179 L294,51 L225,51 L225,40 Z"/></svg>
     <h1>P.E.M user guide</h1>
-    <p>Mouse and keyboard as a virtual Xbox controller · version 0.1.7 beta · <a href="PEM-Guide.pt-BR.html">Versão em português</a></p>
+    <p>Mouse and keyboard as a virtual Xbox controller · version 0.2.0 · <a href="PEM-Guide.pt-BR.html">Versão em português</a></p>
   </main>
 </header>
 <div class="tribar"></div>
@@ -206,6 +206,8 @@
 </ul>
 <h3>Built-in parachute look macros</h3>
 <p>P.E.M adds four macros on the arrow keys: while <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> is held, the right stick is pushed all the way in that direction, so the camera turns at the game's fastest controller look speed. This helps where a game makes looking around very slow with mouse input, such as while parachuting. Change or switch them off on the Macros page like any other macro.</p>
+<h3>Built-in A+D rotational aim assist macro</h3>
+<p>While the right mouse button is held (aiming), the left stick moves 30% to the left and to the right in turn (40 ms each, 20 ms apart), a small strafe that keeps the game's rotational aim assist active, as when a controller player taps A and D. Tested in Call of Duty MW4. Change its key, speed or strength, or switch it off, on the Macros page. Updating from an earlier version adds it once; if you delete it, it is not added again.</p>
 
 <h2 id="profiles">10. Profiles</h2>
 <p>A profile holds binds, aim settings and the controller brand. On the <b>Profiles</b> page you can create, duplicate, rename, import, export and delete profiles.</p>
@@ -288,6 +290,6 @@
 <p>For scripts: <code>PEMSetup.exe /install /only=vigem /quiet</code> or <code>/uninstall /only=interception /quiet</code>. Parts: <code>dotnet</code>, <code>vigem</code>, <code>interception</code>, <code>app</code> (comma-separated). Exit code 0 = done, 3010 = restart Windows, 1 = failed, 2 = nothing done.</p>
 
 </main>
-<footer>P.E.M 0.1.7 beta</footer>
+<footer>P.E.M 0.2.0</footer>
 </body>
 </html>

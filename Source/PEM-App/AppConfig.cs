@@ -59,6 +59,8 @@ public sealed class AppConfig
     // Macro files live here. null = C:\ProgramData\PEM\Macros.
     public string? MacroFolder { get; set; }
     public bool DefaultMacrosAdded { get; set; }
+    // Newest DefaultMacros.Version already added (0 with DefaultMacrosAdded = version 1).
+    public int DefaultMacrosVersion { get; set; }
 
     public bool DebugMode { get; set; } = false;
 

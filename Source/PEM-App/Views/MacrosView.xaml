@@ -223,7 +223,7 @@
                             </StackPanel>
                         </RadioButton>
                         <ComboBox Margin="30,8,0,0" HorizontalAlignment="Left" MinWidth="240" IsEnabled="{Binding IsControllerSource}"
-                                  ItemsSource="{Binding ControlOptions, ElementName=Page}" SelectedValuePath="Control"
+                                  ItemsSource="{Binding ControlOptions, ElementName=Page}" SelectedValuePath="Control" DisplayMemberPath="Name"
                                   SelectedValue="{Binding TriggerControl}" ToolTip="{DynamicResource S.Tip.MacroControl}"/>
 
                         <TextBlock Style="{StaticResource FieldLabel}" Text="{DynamicResource S.MacroEd.ActivationTitle}" Margin="0,18,0,6"/>
@@ -257,7 +257,7 @@
                                     <TextBlock Style="{StaticResource FieldLabel}" Text="{DynamicResource S.Macros.Condition}"/>
                                     <ContentControl Style="{StaticResource HelpDot}" ToolTip="{DynamicResource S.Tip.MacroCondition}"/>
                                 </StackPanel>
-                                <ComboBox ItemsSource="{Binding ConditionOptions, ElementName=Page}" SelectedValuePath="Value"
+                                <ComboBox ItemsSource="{Binding ConditionOptions, ElementName=Page}" SelectedValuePath="Value" DisplayMemberPath="Name"
                                           SelectedValue="{Binding Condition}" ToolTip="{DynamicResource S.Tip.MacroCondition}"/>
                             </StackPanel>
                             <StackPanel Grid.Column="2">
@@ -309,7 +309,7 @@
                                                 <TextBlock DockPanel.Dock="Left" Text="{Binding Number}" FontWeight="Bold" Foreground="{StaticResource CyanBrush}"
                                                            FontFamily="Cascadia Mono, Consolas" VerticalAlignment="Center" Width="28"/>
                                                 <ComboBox DockPanel.Dock="Left" Width="210" ItemsSource="{Binding ControlOptions, ElementName=Page}"
-                                                          SelectedValuePath="Control" SelectedValue="{Binding Control}" ToolTip="{DynamicResource S.Tip.MacroStepControl}"/>
+                                                          SelectedValuePath="Control" DisplayMemberPath="Name" SelectedValue="{Binding Control}" ToolTip="{DynamicResource S.Tip.MacroStepControl}"/>
                                                 <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" Margin="12,0,0,0"
                                                             Visibility="{Binding UsesPercent, Converter={StaticResource BoolToVisibility}}">
                                                     <TextBox Style="{StaticResource NumBox}" Width="56" Text="{Binding Percent, UpdateSourceTrigger=LostFocus}"

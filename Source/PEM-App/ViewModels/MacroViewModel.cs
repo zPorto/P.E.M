@@ -9,13 +9,24 @@ using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace CodKbmBridge.ViewModels;
 
-public sealed record ControlOption(PadControl Control, string Name)
+// Items of the macro editor's drop-down lists. A new language or controller brand only
+// renames them (Name raises PropertyChanged): if the list were replaced by new objects, every
+// open drop-down would lose its selection and show an empty step or trigger.
+public sealed class ControlOption : ObservableObject
 {
+    private string _name;
+    public ControlOption(PadControl control, string name) { Control = control; _name = name; }
+    public PadControl Control { get; }
+    public string Name { get => _name; set => SetProperty(ref _name, value); }
     public override string ToString() => Name;
 }
 
-public sealed record ChoiceOption<T>(T Value, string Name)
+public sealed class ChoiceOption<T> : ObservableObject
 {
+    private string _name;
+    public ChoiceOption(T value, string name) { Value = value; _name = name; }
+    public T Value { get; }
+    public string Name { get => _name; set => SetProperty(ref _name, value); }
     public override string ToString() => Name;
 }
 

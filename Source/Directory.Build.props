@@ -1,14 +1,16 @@
 <Project>
   <!-- The one place the P.E.M version lives (app, setup and preflight).
-       Numbering: 0.1.N BETA, where N counts the builds released so far.
+       PemStage is "beta" for a test build (0.1.4 to 0.1.7 BETA) and empty for a stable
+       build (0.2.0 was the first stable version).
        2-BUILD.cmd reads InformationalVersion from here for the zip names. -->
   <PropertyGroup>
-    <PemVersion>0.1.7</PemVersion>
-    <PemStage>beta</PemStage>
+    <PemVersion>0.2.0</PemVersion>
+    <PemStage></PemStage>
     <Version>$(PemVersion)</Version>
     <AssemblyVersion>$(PemVersion).0</AssemblyVersion>
     <FileVersion>$(PemVersion).0</FileVersion>
-    <InformationalVersion>$(PemVersion)-$(PemStage)</InformationalVersion>
+    <InformationalVersion>$(PemVersion)</InformationalVersion>
+    <InformationalVersion Condition="'$(PemStage)' != ''">$(PemVersion)-$(PemStage)</InformationalVersion>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
   </PropertyGroup>
 </Project>

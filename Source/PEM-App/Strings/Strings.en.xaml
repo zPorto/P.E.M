@@ -685,6 +685,8 @@ It may be hidden in the system tray, next to the clock (click the ^ arrow if you
     <s:String x:Key="S.DefMacro.ParachuteRight">Parachute look → (right arrow)</s:String>
     <s:String x:Key="S.DefMacro.ParachuteUp">Parachute look ↑ (up arrow)</s:String>
     <s:String x:Key="S.DefMacro.ParachuteDown">Parachute look ↓ (down arrow)</s:String>
+    <s:String x:Key="S.DefMacro.RotAssist">A+D Rotational Aim Assist</s:String>
+    <s:String x:Key="S.DefMacro.RotAssistDesc">Alternating left and right micro strafe on the left stick, keeping small movements while aiming to trigger rotational aim assist in MW4 2026.</s:String>
     <s:String x:Key="S.DefMacro.ParachuteDesc">While the arrow key is held, the right stick is pushed all the way in that direction, so the camera turns at the game's fastest controller look speed. Useful where the game makes mouse aim very slow, such as while parachuting.</s:String>
     <s:String x:Key="S.Opt.8.Title">Steam Input for this game</s:String>
     <s:String x:Key="S.Opt.8.Value">Off</s:String>

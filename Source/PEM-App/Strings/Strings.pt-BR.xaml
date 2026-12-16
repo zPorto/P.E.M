@@ -685,6 +685,8 @@ Ele pode estar escondido na bandeja do sistema, ao lado do relógio (clique na s
     <s:String x:Key="S.DefMacro.ParachuteRight">Paraquedas olhar → (seta direita)</s:String>
     <s:String x:Key="S.DefMacro.ParachuteUp">Paraquedas olhar ↑ (seta para cima)</s:String>
     <s:String x:Key="S.DefMacro.ParachuteDown">Paraquedas olhar ↓ (seta para baixo)</s:String>
+    <s:String x:Key="S.DefMacro.RotAssist">A+D Rotational Aim Assist</s:String>
+    <s:String x:Key="S.DefMacro.RotAssistDesc">Micro strafe lateral alternado para esquerda e direita utilizando o analógico esquerdo, mantendo pequenos movimentos durante a mira para estimular o rotational aim assist no MW4 2026.</s:String>
     <s:String x:Key="S.DefMacro.ParachuteDesc">Enquanto a seta é segurada, o stick direito é empurrado até o fim naquela direção, então a câmera gira na velocidade máxima de visão por controle do jogo. Útil quando o jogo deixa a mira com mouse muito lenta, como durante o paraquedas.</s:String>
     <s:String x:Key="S.Opt.8.Title">Steam Input para este jogo</s:String>
     <s:String x:Key="S.Opt.8.Value">Desligado</s:String>

@@ -4,10 +4,36 @@ All notable changes to this project are kept in this file. The format is based o
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-**Version numbers.** Since 0.1.4 every build is numbered 0.1.N BETA, where N counts the
-builds released so far. The three earlier builds were first published as 0.1.0, 0.2.0 and
-0.2.1; they are listed below under their new numbers 0.1.1, 0.1.2 and 0.1.3. Settings
-files from any of them load unchanged.
+**Version numbers.** From 0.1.4 to 0.1.7 every build was a test build numbered 0.1.N BETA,
+where N counts the builds released so far. 0.2.0 is the first stable version. The three
+earliest builds were first published as 0.1.0, 0.2.0 and 0.2.1; they are listed below under
+their new numbers 0.1.1, 0.1.2 and 0.1.3, and have nothing to do with today's 0.2.0.
+Settings files from any of them load unchanged.
+
+## [0.2.0] — 2026-12-16
+
+First stable version. Apart from the changes below, the app is the same as 0.1.7 BETA,
+which has now been played in Call of Duty MW4 for several days and matches with no
+problems found.
+
+### Added
+- **A+D Rotational Aim Assist macro**, one more built-in macro: while the right mouse button
+  is held (aiming), the left stick moves 30% left and right in turn (40 ms each, 20 ms apart),
+  a small strafe that keeps the game's rotational aim assist active. Updating from an earlier
+  version adds it once to the macro folder (`DefaultMacrosVersion` in `config.json`); a
+  deleted or renamed copy is not added again.
+
+### Changed
+- **Version 0.2.0**, the first stable number. Shown without BETA in the app, the installer
+  and the zip names (`PEMSetup-v0.2.0-win-x64.zip`).
+
+### Fixed
+- **Macro inputs went blank after changing the language.** Switching the app's language (or
+  the active profile's controller brand) emptied the macro editor's drop-downs: each step's
+  controller input, the controller trigger and the condition showed nothing, so the macro on
+  screen looked like it had lost its commands. The lists are now renamed in the new language
+  instead of being rebuilt, so every macro, built-in, created or imported, keeps its steps,
+  inputs and condition and shows them translated.
 
 ## [0.1.7-beta] — 2026-12-10
 
